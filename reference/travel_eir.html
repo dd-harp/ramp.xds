@@ -12,14 +12,16 @@ the average daily EIR experienced during travel by each population stratum
 
 
 
-"><meta property="og:description" content="
+
+The travel EIR is used to compute travel malaria."><meta property="og:description" content="
 
 travel_eir or \(E_\delta\)
 the average daily EIR experienced during travel by each population stratum
 
 
 
-"></head><body>
+
+The travel EIR is used to compute travel malaria."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -96,7 +98,7 @@ the average daily EIR experienced during travel by each population stratum
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Travel EIR</h1>
-      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/travel-info.R" class="external-link"><code>R/travel-info.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/travel_eir.R" class="external-link"><code>R/travel_eir.R</code></a></small>
       <div class="d-none name"><code>travel_eir.Rd</code></div>
     </div>
 
@@ -106,16 +108,22 @@ the average daily EIR experienced during travel by each population stratum
 <dd><p>the average daily EIR experienced during travel by each population stratum</p></dd>
 
 
-</dl></div>
+</dl><p>The travel EIR is used to compute <a href="travel_malaria.html">travel malaria</a>.</p>
+    </div>
 
 
     <div class="section level2">
+    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
+    <p>Use <a href="setup_travel_eir.html">setup_travel_eir</a> to modify the travel EIR.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><a href="setup_travel_eir.html">setup_travel_eir</a>, <a href="get_travel_eir.html">get_travel_eir</a>, <a href="change_travel_EIR.html">change_travel_eir</a>,
+    <div class="dont-index"><p><a href="setup_travel_eir.html">setup_travel_eir</a>, <a href="get_travel_eir.html">get_travel_eir</a>,
 <a href="time_away.html">time_away</a>, <a href="travel_malaria.html">travel_malaria</a>, <a href="malaria_importation.html">malaria_importation</a></p></div>
     </div>
 
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Advanced setup for ramp.xds — xds_advanced_setup"><meta name="description" content="Advanced setup options for progressive elaboration after basic setup (see xds_basic_setup)"><meta property="og:description" content="Advanced setup options for progressive elaboration after basic setup (see xds_basic_setup)"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Advanced setup for ramp.xds — xds_advanced_setup"><meta name="description" content="Advanced setup implements progressive elaboration after basic setup (see xds_basic_setup)"><meta property="og:description" content="Advanced setup implements progressive elaboration after basic setup (see xds_basic_setup)"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -82,84 +82,135 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Advanced setup for <strong><code>ramp.xds</code></strong></h1>
-      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/xds_info_advanced_setup.R" class="external-link"><code>R/xds_info_advanced_setup.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/advanced_setup.R" class="external-link"><code>R/advanced_setup.R</code></a></small>
       <div class="d-none name"><code>xds_advanced_setup.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Advanced setup options for progressive elaboration after basic setup (see <a href="xds_basic_setup.html">xds_basic_setup</a>)</p>
+    <p>Advanced setup implements <em>progressive elaboration</em> after basic setup (see <a href="xds_basic_setup.html">xds_basic_setup</a>)</p>
     </div>
 
 
     <div class="section level2">
+    <h2 id="humans-hosts-xh-">Humans / Hosts (<strong>XH</strong>)<a class="anchor" aria-label="anchor" href="#humans-hosts-xh-"></a></h2>
+
+
+<ul><li><p><strong>Human Mobility</strong></p><ul><li><p>Residency — <a href="residence_vector.html">residence_vector</a></p></li>
+<li><p><a href="time_spent_matrix.html">Time Spent Matrix</a> — <a href="setup_TimeSpent.html">setup_timespent</a></p></li>
+<li><p><a href="time_away.html">Time Away</a> — <a href="setup_time_away.html">setup_time_away</a></p></li>
+</ul></li>
+<li><p><strong>Human Demography</strong></p><ul><li><p>Births — <a href="setup_births.html">setup_births</a></p></li>
+<li><p>Deaths — <a href="setup_deaths.html">setup_deaths</a></p></li>
+<li><p>Migration</p></li>
+<li><p>Stratify by Age</p></li>
+</ul></li>
+<li><p><strong>Care Seeking and Treatment</strong></p><ul><li><p>Heterogeneous Care Seeking</p></li>
+<li><p>Mass Drug Administration — setup_mda</p></li>
+<li><p>Mass Screen and Treat  — setup_msat</p></li>
+</ul></li>
+<li><p><strong>Travel Malaria</strong></p><ul><li><p><a href="time_away.html">Time Away</a> — <a href="setup_time_away.html">setup_time_away</a></p></li>
+<li><p><a href="travel_eir.html">Travel EIR</a> — <a href="setup_travel_eir.html">setup_travel_eir</a></p></li>
+<li><p>Heterogeneous Travel</p></li>
+</ul></li>
+<li><p><strong>Heterogeneity</strong> — Progressive Stratification</p><ul><li><p>Stratify by Age</p></li>
+<li><p>Heterogeneous Biting</p></li>
+<li><p>Heterogeneous Travel</p></li>
+<li><p>Heterogeneous Care Seeking</p></li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
+    <h2 id="adult-mosquitoes-my-">Adult Mosquitoes (<strong>MY</strong>)<a class="anchor" aria-label="anchor" href="#adult-mosquitoes-my-"></a></h2>
+
+
+<ul><li><p><strong>Blood Feeding</strong></p><ul><li><p>\(f\) — <a href="setup_f.html">setup_f</a> or <a href="setup_f.html">setup_blood_feeding_rates</a></p></li>
+<li><p>\(q\) — <a href="setup_q.html">setup_q</a> or <a href="setup_q.html">setup_human_fraction</a></p></li>
+</ul></li>
+<li><p><strong>Survival and Dispersal</strong></p><ul><li><p>\(g\) — <a href="setup_g.html">setup_g</a> or <a href="setup_g.html">setup_mosquito_mortality</a></p></li>
+<li><p>\(\sigma\) — <a href="setup_sigma.html">setup_sigma</a> or <a href="setup_sigma.html">setup_mosy_emigration</a></p></li>
+<li><p>\(\mu\) — <a href="setup_mu.html">setup_mu</a> or <a href="setup_mu.html">setup_emigration_loss</a></p></li>
+<li><p>\(K\) — <a href="setup_K_matrix.html">setup_K_matrix</a></p></li>
+</ul></li>
+<li><p><strong>Egg Laying</strong></p><ul><li><p>\(\nu\) — <a href="setup_nu.html">setup_nu</a> | <a href="setup_nu.html">setup_egg_batch_rates</a></p></li>
+<li><p>\(\Gamma\) — eggs per batch (use <a href="change_MY_pars.html">change_MY_pars</a>)</p></li>
+</ul></li>
+<li><p><strong>Extrinsic Incubation Period</strong> or \(\tau\) — <a href="setup_eip.html">setup_eip</a></p></li>
+<li><p><strong>Daily Activity Pattern</strong> or \(F_c(t)\) —  <a href="setup_F_circadian.html">setup_F_circadian</a></p></li>
+<li><p><strong>Resources</strong></p><ul><li><p><strong>Vertebrate Hosts / Blood</strong></p><ul><li><p>Search Weights: <a href="setup_blood_search_weights.html">setup_blood_search_weights</a></p></li>
+<li><p>Other Blood Hosts: <a href="setup_other_blood_hosts.html">setup_other_blood_hosts</a></p></li>
+<li><p>Blood Traps: <a href="setup_blood_traps.html">setup_blood_traps</a></p></li>
+</ul></li>
+<li><p><strong>Aquatic Habitats</strong></p><ul><li><p>Habitat Vector — <a href="habitat_vector.html">habitat_vector</a></p></li>
+<li><p>Search Weights: <a href="setup_habitat_search_weights.html">setup_habitat_search_weights</a></p></li>
+<li><p>Unsuitable Habitats: <a href="setup_bad_habitats.html">setup_bad_habitats</a></p></li>
+<li><p>Ovitraps: <a href="setup_ovitraps.html">setup_ovitraps</a></p></li>
+</ul></li>
+<li><p><strong>Sugar Sources</strong> — setup_sugar</p></li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
+    <h2 id="trivial-modules">Trivial Modules<a class="anchor" aria-label="anchor" href="#trivial-modules"></a></h2>
+
+
+<ul><li><p><a href="change_mean_forcing.html">change_mean_forcing</a></p></li>
+<li><p><strong>Seasonality</strong> <a href="change_season.html">change_season</a></p></li>
+<li><p><strong>Trend</strong> <a href="change_season.html">change_season</a></p></li>
+<li><p><strong>Shock</strong> <a href="change_season.html">change_season</a></p></li>
+</ul></div>
+    <div class="section level2">
     <h2 id="spatial-dynamics">Spatial Dynamics<a class="anchor" aria-label="anchor" href="#spatial-dynamics"></a></h2>
 
 
-
-<p><strong>Mosquito Dispersal</strong></p><ul><li><p>Dispersal Kernel — <a href="setup_K_matrix.html">setup_K_matrix</a></p></li>
-<li><p>Patch Emigration — <a href="setup_sigma.html">setup_mosy_emigration</a> | <a href="setup_mu.html">setup_emigration_loss</a></p></li>
-<li><p><strong>Blood</strong> —  <a href="setup_blood_search_weights.html">setup_blood_search_weights</a> | <a href="setup_other_blood_hosts.html">setup_other_blood_hosts</a> | <a href="setup_blood_traps.html">setup_blood_traps</a></p></li>
-<li><p><strong>Habitats</strong> —  <a href="setup_habitat_search_weights.html">setup_habitat_search_weights</a> | <a href="setup_bad_habitats.html">setup_bad_habitats</a> | <a href="setup_ovitraps.html">setup_ovitraps</a></p></li>
-<li><p><strong>Sugar</strong> — ramp.forcing::setup_sugar</p></li>
-</ul><p><strong>Human Mobility</strong></p><ul><li><p><a href="setup_TimeSpent.html">setup_timespent</a></p></li>
-<li><p><a href="setup_F_circadian.html">setup_F_circadian</a></p></li>
+<ul><li><p><strong>Human Mobility</strong></p><ul><li><p>Residency — <a href="residence_vector.html">residence_vector</a></p></li>
+<li><p><a href="time_spent_matrix.html">Time Spent Matrix</a> — <a href="setup_TimeSpent.html">setup_timespent</a></p></li>
+<li><p><a href="time_away.html">Time Away</a> — <a href="setup_time_away.html">setup_time_away</a></p></li>
+</ul></li>
+<li><p><strong>Mosquito Dispersal</strong></p><ul><li><p><a href="xds_info_mosquito_dispersal.html">Mosquito Dispersal Matrix</a> — <a href="setup_K_matrix.html">setup_K_matrix</a></p></li>
+<li><p>Mosquito Emigration:</p><ul><li><p>Patch Emigration Rates — <a href="setup_sigma.html">setup_mosy_emigration</a></p></li>
+<li><p>Emigration Loss — <a href="setup_mu.html">setup_emigration_loss</a></p></li>
+</ul></li>
+</ul></li>
 </ul></div>
     <div class="section level2">
-    <h2 id="human-demography">Human Demography<a class="anchor" aria-label="anchor" href="#human-demography"></a></h2>
+    <h2 id="heterogeneous-exposure">Heterogeneous Exposure<a class="anchor" aria-label="anchor" href="#heterogeneous-exposure"></a></h2>
 
 
-<ul><li><p><a href="setup_births.html">setup_births</a> | <a href="setup_deaths.html">setup_deaths</a></p></li>
-</ul></div>
-    <div class="section level2">
-    <h2 id="blood-feeding-exposure-and-transmission">Blood Feeding, Exposure, and Transmission<a class="anchor" aria-label="anchor" href="#blood-feeding-exposure-and-transmission"></a></h2>
-
-
-<ul><li><p><a href="setup_blood_search_weights.html">setup_blood_search_weights</a></p></li>
-<li><p><a href="setup_f.html">setup_blood_feeding_rates</a> | <a href="setup_q.html">setup_human_fraction</a></p></li>
-<li><p>Resources: <a href="setup_other_blood_hosts.html">setup_other_blood_hosts</a> | <a href="setup_blood_traps.html">setup_blood_traps</a></p></li>
-</ul></div>
-    <div class="section level2">
-    <h2 id="exposure">Exposure<a class="anchor" aria-label="anchor" href="#exposure"></a></h2>
-
-
-<ul><li><p><a href="setup_exposure.html">setup_exposure</a></p></li>
-<li><p></p></li>
+<ul><li><p><strong>Environmental Heterogeneity</strong> — <a href="setup_exposure.html">setup_exposure</a></p></li>
+<li><p><strong>Heterogeneous Biting</strong></p></li>
+<li><p><a href="travel_malaria.html"><strong>Travel Malaria</strong></a></p><ul><li><p><a href="time_away.html">Time Away</a> — <a href="setup_time_away.html">setup_time_away</a></p></li>
+<li><p><a href="travel_eir.html">Travel EIR</a> — <a href="setup_travel_eir.html">setup_travel_eir</a></p></li>
+<li><p>Heterogeneous Travel</p></li>
+</ul></li>
 </ul></div>
     <div class="section level2">
     <h2 id="malaria-importation">Malaria Importation<a class="anchor" aria-label="anchor" href="#malaria-importation"></a></h2>
 
 
-<ul><li><p><a href="setup_time_away.html">setup_time_away</a> | <a href="setup_travel_eir.html">setup_travel_eir</a></p></li>
-<li><p><a href="setup_visitors.html">setup_visitors</a> | <a href="setup_vis_kappa.html">setup_vis_kappa</a></p></li>
-</ul></div>
-    <div class="section level2">
-    <h2 id="mosquito-bionomics">Mosquito Bionomics<a class="anchor" aria-label="anchor" href="#mosquito-bionomics"></a></h2>
-
-
-<ul><li><p>\(f\) — <a href="setup_f.html">setup_f</a> | <a href="setup_f.html">setup_blood_feeding_rates</a></p></li>
-<li><p>\(q\) — <a href="setup_q.html">setup_q</a> | <a href="setup_q.html">setup_human_fraction</a></p></li>
-<li><p>\(g\) — <a href="setup_g.html">setup_g</a> | <a href="setup_g.html">setup_mosquito_mortality</a></p></li>
-<li><p>\(\sigma\) — <a href="setup_sigma.html">setup_sigma</a> | <a href="setup_sigma.html">setup_mosy_emigration</a></p></li>
-<li><p>\(\mu\) — <a href="setup_mu.html">setup_mu</a> | <a href="setup_mu.html">setup_emigration_loss</a></p></li>
-<li><p>\(\nu\) — <a href="setup_nu.html">setup_nu</a> | <a href="setup_nu.html">setup_egg_batch_rates</a></p></li>
-<li><p>\(\tau\) — <a href="setup_eip.html">setup_eip</a></p></li>
+<ul><li><p><a href="travel_malaria.html"><strong>Travel Malaria</strong></a></p><ul><li><p><a href="time_away.html">Time Away</a> — <a href="setup_time_away.html">setup_time_away</a></p></li>
+<li><p><a href="travel_eir.html">Travel EIR</a> — <a href="setup_travel_eir.html">setup_travel_eir</a></p></li>
+</ul></li>
+<li><p><strong>Visitors</strong></p><ul><li><p><a href="visitor_availability.html">Visitor Availability</a> — <a href="setup_visitors.html">setup_visitors</a></p></li>
+<li><p><a href="visitor_infectiousness.html">Visitor Infectiousness</a> — <a href="setup_vis_kappa.html">setup_vis_kappa</a></p></li>
+</ul></li>
 </ul></div>
     <div class="section level2">
     <h2 id="weather">Weather<a class="anchor" aria-label="anchor" href="#weather"></a></h2>
 
 
-<ul><li><p>ramp.forcing::setup_temperature</p></li>
-<li><p></p></li>
+<ul><li><p>Temperature ramp.forcing::setup_temperature</p></li>
+<li><p>Rainfall</p></li>
+<li><p>Humidity</p></li>
 </ul></div>
     <div class="section level2">
-    <h2 id="resources">Resources<a class="anchor" aria-label="anchor" href="#resources"></a></h2>
+    <h2 id="vector-control">Vector Control<a class="anchor" aria-label="anchor" href="#vector-control"></a></h2>
 
 
-
-<p><a href="xds_info_resources.html">xds_info_resources</a></p>
-    </div>
+<ul><li><p>Indoor Residual Spraying</p></li>
+<li><p>Bed Nets</p></li>
+<li><p>Larval Source Management</p></li>
+<li><p>Attractive Toxic Sugar Baits</p></li>
+</ul></div>
     <div class="section level2">
-    <h2 id="habitats-and-egg-laying">Habitats and Egg Laying<a class="anchor" aria-label="anchor" href="#habitats-and-egg-laying"></a></h2>
+    <h2 id="habitat-dynamics">Habitat Dynamics<a class="anchor" aria-label="anchor" href="#habitat-dynamics"></a></h2>
 
 
 <ul><li><p><a href="xds_info_aquatic_habitats.html">xds_info_aquatic_habitats</a></p></li>

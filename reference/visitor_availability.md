@@ -9,11 +9,16 @@ mosquitoes, alongside resident hosts, other blood hosts, and blood
 traps. In transmission, it is used with resident-host availability to
 compute the local fraction.
 
+## Note
+
+Use
+[setup_visitors](https://dd-harp.github.io/ramp.xds/reference/setup_visitors.md)
+to modify visitor availability.
+
 ## See also
 
 [setup_visitors](https://dd-harp.github.io/ramp.xds/reference/setup_visitors.md),
 [get_visitors](https://dd-harp.github.io/ramp.xds/reference/get_visitors.md),
-[change_visitors](https://dd-harp.github.io/ramp.xds/reference/change_visitors.md),
 [update_visitors](https://dd-harp.github.io/ramp.xds/reference/update_visitors.md),
 [visitor_infectiousness](https://dd-harp.github.io/ramp.xds/reference/visitor_infectiousness.md),
 [available_blood_hosts](https://dd-harp.github.io/ramp.xds/reference/available_blood_hosts.md),

@@ -26,4 +26,6 @@ check_vis_kappa(vis_kappa, nP)
 
 ## See also
 
-[xds_info_blood_feeding](https://dd-harp.github.io/ramp.xds/reference/blood_feeding.md)
+[visitor_infectiousness](https://dd-harp.github.io/ramp.xds/reference/visitor_infectiousness.md),
+[change_vis_kappa](https://dd-harp.github.io/ramp.xds/reference/change_vis_kappa.md),
+[setup_vis_kappa](https://dd-harp.github.io/ramp.xds/reference/setup_vis_kappa.md)

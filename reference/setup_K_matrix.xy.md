@@ -1,8 +1,8 @@
 # Setup a Kernel-Based Mosquito Dispersal Matrix
 
 Set up a mosquito dispersal matrix from a set of \\x,y\\ coordinates and
-a *kernel,* a function that assigns weights by distance. The fractions
-leaving from each patch that arrive at other patches form the vector of
+a *kernel,* a function that assigns weights by distance. The fraction
+leaving from each patch that arrive at other patch is the vector of
 normalized weights.
 
 ## Usage

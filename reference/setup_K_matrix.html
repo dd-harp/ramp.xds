@@ -94,7 +94,7 @@ Available methods are:
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Setup a mosquito dispersal matrix</h1>
-      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/mosquito-dispersal.R" class="external-link"><code>R/mosquito-dispersal.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/MY-port-dispersal.R" class="external-link"><code>R/MY-port-dispersal.R</code></a></small>
       <div class="d-none name"><code>setup_K_matrix.Rd</code></div>
     </div>
 
@@ -140,10 +140,10 @@ Available methods are:
 <li><p>if <code>name</code> is a matrix, then <code>as_matrix</code> is dispatched</p></li>
 <li><p><code>options</code> is a named list that sets method-specific parameters</p></li>
 </ul><p>Pre-dispatch cases were developed to make the function call more flexible: any
-matrix can be passed as the first argument, or the user could set up an options list
-and pass it
+matrix can be passed as the first argument: or the user could set up an options list
+ansd pass it
 (<em>e.g.</em> <code>Koptions</code> is passed to <code>setup_K_matrix</code> in <code>xds_setup</code>). The pre-dispatch
-parsing:</p><ul><li><p>if <code>name</code> is a method name, set <code>class(options) = name</code></p></li>
+parsing:</p><ul><li><p>if <code>name</code> is a method name, set <code>class(options) = "name"</code></p></li>
 <li><p>if <code>name</code> is a matrix, set <code>class(options) = "as_matrix"</code></p></li>
 <li><p>if <code>name</code> is a list of options, then <code>list</code> is dispatched</p></li>
 </ul><p>Several methods are used during basic setup:</p><ul><li><p>"list" — for options lists</p></li>

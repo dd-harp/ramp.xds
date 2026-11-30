@@ -1,8 +1,6 @@
 # Mosquito bionomics for `macdonald` (**MY**)
 
-Evaluate the dispersal-matrix port into `K_matrix_t` and reset
-`es_K_matrix` to 1. Scalar parameters have no ports and remain
-unchanged.
+Return `xds_obj` unchanged. This module has no bionomic ports.
 
 ## Usage
 

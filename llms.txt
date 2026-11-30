@@ -1305,6 +1305,9 @@ Specialized methods to set up blood feeding rates and the human fraction
 - [`setup_blood_feeding_interface()`](https://dd-harp.github.io/ramp.xds/reference/setup_blood_feeding_interface.md)
   : Setup the Blood Feeding Interface
 
+- [`circadian_pattern`](https://dd-harp.github.io/ramp.xds/reference/circadian_pattern.md)
+  : Circadian Pattern Function
+
 - [`setup_F_circadian()`](https://dd-harp.github.io/ramp.xds/reference/setup_F_circadian.md)
   : Setup a circadian pattern function
 

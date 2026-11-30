@@ -56,8 +56,8 @@ interface](https://dd-harp.github.io/ramp.xds/articles/BloodFeeding.md).
 
 The bite distribution matrix is:
 
-\\\beta = \left\<w (1-\delta)\right\> \cdot \Psi^T \cdot \left\<
-\frac{1}{W_H} \right\> \\
+\\\beta = \left\<w\right\> \cdot \Psi^T \cdot \left\< \frac{1}{W_H}
+\right\> \\
 
 **The EIR**
 

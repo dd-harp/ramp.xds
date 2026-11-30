@@ -182,10 +182,9 @@ for distribution among aquatic habitats.
 
 ## Note
 
-Scalar parameters have no ports for exogenous forcing or vector control.
-Use the `GeM` module for those capabilities. The standard
-dispersal-matrix port follows the shared bionomics and effect-size
-convention.
+This module has no bionomic ports for exogenous forcing or vector
+control, including for the dispersal matrix. Use the `GeM` module for
+those capabilities.
 
 ## References
 

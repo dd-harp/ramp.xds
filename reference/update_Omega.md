@@ -1,6 +1,6 @@
-# Update the mosquito demographic matrix (**MY**)
+# Change Omega
 
-Retain or recompute the demographic matrix.
+Update a static demographic matrix
 
 ## Usage
 
@@ -21,8 +21,3 @@ update_Omega(xds_obj, s)
 ## Value
 
 an **`xds`** model object
-
-## Note
-
-Dispatch on the class of the port object `Omega_obj` to retain or
-recompute the demographic matrix.

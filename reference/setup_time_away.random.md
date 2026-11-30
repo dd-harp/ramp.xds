@@ -4,9 +4,9 @@
 
   the fraction of time spent outside the modeled area
 
-Time away weights travel exposure in
-[travel_malaria](https://dd-harp.github.io/ramp.xds/reference/travel_malaria.md)
-and is used to calculate the availability of resident hosts.
+Time away is used to model [travel
+malaria](https://dd-harp.github.io/ramp.xds/reference/travel_malaria.md)
+and the availability of resident hosts.
 
 ## Usage
 

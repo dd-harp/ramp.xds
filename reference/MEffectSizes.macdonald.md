@@ -1,7 +1,7 @@
 # Apply effect sizes for `macdonald` (**MY**)
 
-Set `K_matrix = K_matrix_t * es_K_matrix` and recompute demographic and
-survival matrices. Scalar parameters remain unchanged.
+Return `xds_obj` unchanged. This module does not apply bionomic effect
+sizes.
 
 ## Usage
 

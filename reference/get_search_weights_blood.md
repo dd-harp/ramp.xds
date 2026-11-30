@@ -25,4 +25,4 @@ get_search_weights_blood(xds_obj, s = 1, i = 1)
 ## Value
 
 a [numeric](https://rdrr.io/r/base/numeric.html) vector of length
-`nStrata`
+`nStrata[i]`

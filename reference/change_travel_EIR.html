@@ -5,7 +5,9 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Change the travel eir — change_travel_eir"><meta name="description" content="Update the travel eir for the \(i^{th}\) host species"><meta property="og:description" content="Update the travel eir for the \(i^{th}\) host species"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Change the travel eir — change_travel_eir"><meta name="description" content="Validate the travel_eir vector and set it as a static port
+value for the \(i^{th}\) host species."><meta property="og:description" content="Validate the travel_eir vector and set it as a static port
+value for the \(i^{th}\) host species."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -82,12 +84,13 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Change the travel eir</h1>
-      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/travel-travel_eir.R" class="external-link"><code>R/travel-travel_eir.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/travel_eir.R" class="external-link"><code>R/travel_eir.R</code></a></small>
       <div class="d-none name"><code>change_travel_EIR.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p>Update the travel eir for the \(i^{th}\) host species</p>
+    <p>Validate the <code>travel_eir</code> vector and set it as a static port
+value for the \(i^{th}\) host species.</p>
     </div>
 
     <div class="section level2">
@@ -116,8 +119,14 @@
     <p>an <strong><code>xds</code></strong> model object</p>
     </div>
     <div class="section level2">
+    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
+    <p>Travel EIR is a <a href="xds_info_port.html">port</a>. Use <a href="setup_travel_eir.html">setup_travel_eir</a> to modify
+<code>travel_eir</code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><a href="travel_eir.html">travel_eir</a>, <a href="setup_travel_eir.html">setup_travel_eir</a>, <a href="get_travel_eir.html">get_travel_eir</a>,
+    <div class="dont-index"><p><a href="travel_eir.html">travel_eir</a>, <a href="check_travel_eir.html">check_travel_eir</a>, <a href="setup_travel_eir.html">setup_travel_eir</a>,
+<a href="get_travel_eir.html">get_travel_eir</a>,
 <a href="malaria_importation.html">malaria_importation</a></p></div>
     </div>
 

@@ -119,16 +119,15 @@
     <h2 id="mixing-matrix">Mixing Matrix<a class="anchor" aria-label="anchor" href="#mixing-matrix"></a></h2>
 
 
+
 <p>The mixing matrix maps mosquito biting density in patches to per-capita
 biting rates in human/host population strata.
 It uses the same search weights and time at risk as <a href="available_blood_hosts.html">available_blood_hosts</a>.</p>
 <p>For a host species, the mixing matrix is an <code>nStrata</code> \(\times\)
 <code>nPatches</code> matrix:
 $$\beta =
-\mbox{diag}(w(1-\delta)) \cdot \Psi^T \cdot \mbox{diag}(1/W_H)$$
-The product \(w(1-\delta)\) is element-wise, with \(\delta\)
-denoting the fraction of time away for each stratum.
-Here, \(W_H\) is total local host availability, summed over host species.
+\mbox{diag}(w) \cdot \Psi^T \cdot \mbox{diag}\left(\frac {1}{\textstyle{W_H}}\right)$$</p>
+<p>Here, \(W_H\) is total local host availability, summed over host species.
 F_beta replaces zero entries of \(W_H\) with one before dividing,
 to avoid division by zero.</p>
 <p>For one host species, the fraction of bites on local hosts in patch

@@ -37,12 +37,12 @@ weights and time at risk as
 [available_blood_hosts](https://dd-harp.github.io/ramp.xds/reference/available_blood_hosts.md).
 
 For a host species, the mixing matrix is an `nStrata` \\\times\\
-`nPatches` matrix: \$\$\beta = \mbox{diag}(w(1-\delta)) \cdot \Psi^T
-\cdot \mbox{diag}(1/W_H)\$\$ The product \\w(1-\delta)\\ is
-element-wise, with \\\delta\\ denoting the fraction of time away for
-each stratum. Here, \\W_H\\ is total local host availability, summed
-over host species. F_beta replaces zero entries of \\W_H\\ with one
-before dividing, to avoid division by zero.
+`nPatches` matrix: \$\$\beta = \mbox{diag}(w) \cdot \Psi^T \cdot
+\mbox{diag}\left(\frac {1}{\textstyle{W_H}}\right)\$\$
+
+Here, \\W_H\\ is total local host availability, summed over host
+species. F_beta replaces zero entries of \\W_H\\ with one before
+dividing, to avoid division by zero.
 
 For one host species, the fraction of bites on local hosts in patch
 \\j\\ received by stratum \\i\\ is \\H_i \beta\_{i,j}\\. The entries of

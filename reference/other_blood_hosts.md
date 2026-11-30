@@ -4,11 +4,6 @@
 
   the availability of other vertebrate hosts
 
-- `blood_traps` or \\W_T\\:
-
-  the availability of traps that attact and catch blood feeding
-  mosquitoes
-
 Availability of vertebrate hosts that are not represented by an **XH**
 module or by visitors.
 

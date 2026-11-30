@@ -5,6 +5,9 @@
   the average daily EIR experienced during travel by each population
   stratum
 
+The travel EIR is used to compute [travel
+malaria](https://dd-harp.github.io/ramp.xds/reference/travel_malaria.md).
+
 ## Usage
 
 ``` r
