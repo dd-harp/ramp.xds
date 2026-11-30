@@ -1,4 +1,4 @@
-# Recompute the mosquito demographic matrix for dts (**MY**)
+# Change Omega
 
 Update the demographic matrix for discrete time systems
 

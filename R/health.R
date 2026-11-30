@@ -1,14 +1,14 @@
 # X
 
-#' @title Health  
-#' 
+# Health ----
+
+#' @title Health
+#'
 #' @description
 #' Health is a junction to implement health-based interventions.
-#'  
-#' @name xds_info_health  
+#'
+#' @name xds_info_health
 NULL
-
-# Functions to setup malaria control are found in ramp.control
 
 #' @title Set the values of variables for health-based malaria control
 #' @description Set the values of

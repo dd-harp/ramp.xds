@@ -17,10 +17,15 @@ change_vis_kappa(vis_kappa, xds_obj, s = 1)
 an \strong{\code{xds}} model object
 }
 \description{
-Update the vis_kappa for the \eqn{s^{th}} vector species, and
-trigger updates for the \code{XY} interface.
+Validate the \code{vis_kappa} vector, set it as a static port value for the
+\eqn{s^{th}} vector species, and update net infectiousness.
+}
+\note{
+Visitor infectiousness is a \link[=xds_info_port]{port}. Use
+\link{setup_vis_kappa} to modify \code{vis_kappa}.
 }
 \seealso{
-\link{visitor_infectiousness}, \link{setup_vis_kappa}, \link{get_vis_kappa},
+\link{visitor_infectiousness}, \link{check_vis_kappa}, \link{setup_vis_kappa},
+\link{get_vis_kappa},
 \link{malaria_importation}
 }

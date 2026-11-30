@@ -1,6 +1,6 @@
-# Leave the static demographic matrix unchanged (**MY**)
+# Change Omega
 
-Return the model object without changing the demographic matrix.
+Update a static demographic matrix
 
 ## Usage
 

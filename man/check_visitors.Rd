@@ -19,5 +19,5 @@ Check that
 }
 }
 \seealso{
-\link{xds_info_blood_feeding}
+\link{visitor_availability}, \link{change_visitors}, \link{setup_visitors}
 }

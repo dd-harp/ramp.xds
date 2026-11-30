@@ -1,5 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://dd-harp.github.io/ramp.xds/404.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/Artzy-Randrup-2015-model-equations.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/CLAUDE.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/LICENSE-text.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/LICENSE.html</loc></url>
@@ -576,6 +577,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_travel_eir.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_vis_kappa.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_visitors.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/circadian_pattern.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/compute_EIR.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/compute_EIR_full.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/compute_HTC.html</loc></url>

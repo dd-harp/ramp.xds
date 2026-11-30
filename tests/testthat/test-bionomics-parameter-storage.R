@@ -8,7 +8,7 @@ test_that("MY ports separate baselines from realized parameters", {
     copy_package_function("change_K_matrix.K", env)
     ports <- if (module == "macdonald") character() else c("f", "q", "g", "sigma", "mu", "nu")
     if (module %in% c("GeM", "SI")) ports <- c(ports, "eip")
-    ports <- c(ports, "K_matrix")
+    if (module != "macdonald") ports <- c(ports, "K_matrix")
     for (npatches in c(1L, 3L)) {
       for (s in 1:2) {
         object <- env[[constructor]](npatches)
@@ -54,6 +54,9 @@ test_that("MY ports separate baselines from realized parameters", {
         }
         expect_identical(result$MY_obj[[s]]$unported, original$unported)
         if (module == "macdonald") {
+          expect_identical(baseline, model)
+          expect_identical(neutral, model)
+          expect_identical(result, model)
           for (par in c("f", "q", "g", "sigma", "mu", "nu", "eip")) {
             expect_identical(result$MY_obj[[s]][[par]], original[[par]])
           }

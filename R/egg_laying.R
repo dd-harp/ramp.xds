@@ -1,5 +1,84 @@
 # X 
 
+# The laying matrix ----
+
+#' @title The laying matrix
+#'
+#' @description
+#' \describe{
+#'   \item{\eqn{\mathbf{U}}}{The laying matrix}
+#' }
+#'
+#' @section Laying Matrix:
+#'
+#' The egg laying matrix \eqn{(\mathbf {U})} distributes
+#' the eggs laid by the adult mosquitoes in each patch
+#' among the aquatic habitats in that
+#' patch by relative availability.
+#'
+#' The algorithm is motivated by *searching* for aquatic habitat.
+#' Each habitat is assigned a *search weight* \eqn{(w).} Habitat
+#' availability \eqn{(Q)} sums the search weights by patch.
+#' Of the eggs laid in productive habitats in the \eqn{j^{th}} patch,
+#' the fraction laid in the \eqn{i^{th}} habitat is \eqn{w_i / Q_j.}
+#'
+#' This is computed by constructing the laying matrix, \eqn{\mathbf U},
+#' an `nHabitats` \eqn{\times} `nPatches` matrix. To
+#' avoid division-by-zero errors
+#' for patches with no available habitats, a quantity
+#' \eqn{\epsilon = 1e-14} is added
+#' to availability:
+#' \deqn{
+#' \mathbf{U}=
+#' \mbox{diag}\left( w \right)
+#' \cdot \mathbf{N}^T \cdot
+#' \mbox{diag} \left( \frac{1}{\textstyle{Q + \epsilon}} \right)
+#' }
+#'
+#' @seealso [habitat_availability]
+#'
+#' @name laying_matrix
+#' @aliases xds_info_laying_matrix
+NULL
+
+# Egg Laying in ramp.xds ----
+
+#' @title Egg Laying in **`ramp.xds`**
+#'
+#' @description
+#'
+#' \describe{
+#'   \item{\eqn{\eta}}{The number of eggs laid in each habitat each day}
+#'   \item{\eqn{G}}{Number of eggs laid by adult mosquitoes in each patch, each day}
+#'   \item{\eqn{\zeta}}{Fraction of eggs laid in a suitable habitat}
+#'   \item{\eqn{\mathbf{U}}}{The laying matrix}
+#' }
+#'
+#' @section Egg Laying:
+#'
+#' **Egg Laying in Patches** --- The number of eggs laid by adult mosquitoes in each patch \eqn{(G)}
+#' is computed by an **MY** component function [F_eggs], typically:
+#' \deqn{G = F_G(M).}
+#'
+#' **Habitats and Traps** --- Aquatic habitats compete with "bad habitats" (*i.e.*, water bodies where eggs
+#' are laid that are not productive) and ovitraps for eggs laid. The availability
+#' of each one in the patch is given by:
+#' + \eqn{Q} --- habitat availability (see [habitat_availability])
+#' + \eqn{W} --- availability of unsuitable habitats
+#' + \eqn{O} --- availability of ovitraps
+#'
+#' \deqn{\zeta = \frac{\textstyle{Q}}{\textstyle{Q+W+O}}}
+#'
+#' **Laying in Habitats** --- eggs laid in habitats are distributed by the
+#' laying matrix \eqn{(\mathbf{U})}.
+#'
+#' \deqn{\eta = \mathbf{U} \cdot \zeta G }
+#'
+#' @seealso [F_eggs], [habitat_availability], [laying_matrix]
+#' @name egg_laying
+#' @aliases xds_info_egg_laying
+NULL
+
 #' @title Compute eggs laid in aquatic habitats
 #'
 #' @description Compute the number of 
@@ -62,6 +141,8 @@ egg_laying_dynamics = function(t, y, xds_obj){
 
 #' @title Compute egg laying
 #' 
+
+
 #' @description Computes eggs laid in aquatic habitats.
 #'
 #' @param t time

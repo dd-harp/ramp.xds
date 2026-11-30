@@ -1,5 +1,32 @@
 # X
 
+
+# Visitor Availability ----
+
+#' @title Visitor Availability
+#' 
+#' @description
+#' 
+#' \describe{
+#'   \item{`visitors` or \eqn{W_V}}{the availability of non-resident humans in each patch}
+#' }
+#'
+#' Visitor availability contributes to total availability for searching mosquitoes,
+#' alongside resident hosts, other blood hosts, and blood traps. In transmission,
+#' it is used with resident-host availability to compute the local fraction.
+#'
+#' @note Use [setup_visitors] to modify visitor availability.
+#'
+#' @seealso [setup_visitors], [get_visitors],
+#'   [update_visitors], [visitor_infectiousness], [available_blood_hosts],
+#'   [blood_feeding], [xds_info_transmission], [xds_info_local_fraction],
+#'   [malaria_importation]
+#'
+#' @name visitor_availability
+#' @aliases xds_info_visitors
+NULL
+
+
 #' @title Check visitors
 #' 
 #' @description
@@ -11,7 +38,7 @@
 #' @param visitors the availability of visitors
 #' @param nP the number of patches
 #' 
-#' @seealso [xds_info_blood_feeding]
+#' @seealso [visitor_availability], [change_visitors], [setup_visitors]
 #' @export
 check_visitors = function(visitors, nP){
   stopifnot(is.numeric(visitors))
@@ -22,12 +49,18 @@ check_visitors = function(visitors, nP){
 #' @title Change the visitors
 
 #' @description
-#' Update the visitors for the \eqn{s^{th}} vector species. 
+#' Validate the `visitors` vector, set it as a static port value for the
+#' \eqn{s^{th}} vector species, and update the local fraction and transmission
+#' terms.
+#'
+#' @note Visitor availability is a [port][xds_info_port]. Use [setup_visitors]
+#'   to modify `visitors`.
 #' 
 #' @param visitors the availability of visitors
 #' @param xds_obj an **`xds`** model object
 #' @param s the vector species index
-#' @seealso [visitor_availability], [setup_visitors], [get_visitors],
+#' @seealso [visitor_availability], [check_visitors], [setup_visitors],
+#'   [get_visitors],
 #'   [malaria_importation]
 #'
 #' @return an **`xds`** model object

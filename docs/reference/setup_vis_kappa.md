@@ -38,7 +38,10 @@ an **`xds`** model object
 ## Note
 
 Visitor net infectiousness is stored in
-`xds_obj$patches$vis_kappa[[s]]`.
+`xds_obj$patches$vis_kappa[[s]]`. Setup methods call
+[change_vis_kappa](https://dd-harp.github.io/ramp.xds/reference/change_vis_kappa.md)
+to validate the value and update the static port values. This change
+function is intended for use by setup methods, not for direct use.
 
 ## Setup methods
 

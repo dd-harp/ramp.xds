@@ -1,6 +1,8 @@
 # Change the visitors
 
-Update the visitors for the \\(s^{th}\\) vector species.
+Validate the `visitors` vector, set it as a static port value for the
+\\(s^{th}\\) vector species, and update the local fraction and
+transmission terms.
 
 ## Usage
 
@@ -26,9 +28,18 @@ change_visitors(visitors, xds_obj, s = 1)
 
 an **`xds`** model object
 
+## Note
+
+Visitor availability is a
+[port](https://dd-harp.github.io/ramp.xds/reference/xds_info_port.md).
+Use
+[setup_visitors](https://dd-harp.github.io/ramp.xds/reference/setup_visitors.md)
+to modify `visitors`.
+
 ## See also
 
 [visitor_availability](https://dd-harp.github.io/ramp.xds/reference/visitor_availability.md),
+[check_visitors](https://dd-harp.github.io/ramp.xds/reference/check_visitors.md),
 [setup_visitors](https://dd-harp.github.io/ramp.xds/reference/setup_visitors.md),
 [get_visitors](https://dd-harp.github.io/ramp.xds/reference/get_visitors.md),
 [malaria_importation](https://dd-harp.github.io/ramp.xds/reference/malaria_importation.md)

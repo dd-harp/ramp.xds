@@ -4,9 +4,9 @@
 
   the fraction of time spent outside the modeled area
 
-Time away weights travel exposure in
-[travel_malaria](https://dd-harp.github.io/ramp.xds/reference/travel_malaria.md)
-and is used to calculate the availability of resident hosts.
+Time away is used to model [travel
+malaria](https://dd-harp.github.io/ramp.xds/reference/travel_malaria.md)
+and the availability of resident hosts.
 
 ## Usage
 
@@ -38,7 +38,11 @@ an **`xds`** model object
 
 ## Note
 
-Time away is stored in `xds_obj$XH_obj[[i]]$time_away`.
+Time away is stored in `xds_obj$XH_obj[[i]]$time_away`. Setup methods
+call
+[change_time_away](https://dd-harp.github.io/ramp.xds/reference/change_time_away.md)
+to validate the value and update the static port values. This change
+function is intended for use by setup methods, not for direct use.
 
 ## Setup methods
 

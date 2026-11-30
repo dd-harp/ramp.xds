@@ -1,3 +1,21 @@
+# Blood Search Weights ----
+
+#' @title Blood Search Weights
+#'
+#' @description
+#'
+#' Blood feeding is an interaction among humans and mosquitoes:
+#' in this model, humans are spending time, and
+#' mosquitoes are searching. To model exposure, each human (or host)
+#' population stratum is assigned a *search weight,* a
+#' number used to weigh *time spent* and get a measure of
+#' *availability.*
+#' Search weights for blood feeding thus play a key role in modeling blood feeding.
+#'
+#' @seealso [xds_info_blood_feeding]
+#' @name xds_info_search_weights_blood
+NULL
+
 #' @title Check the blood search weights
 #' 
 #' @description
@@ -197,4 +215,16 @@ update_blood_search_weights.static <- function(t, y, xds_obj, i) { return(xds_ob
 #' @export
 get_blood_search_weights = function(xds_obj, i=1){
   return(xds_obj$XH_obj[[i]]$search_weights)
+}
+
+#' @title Get Blood Feeding Search Weights
+#'
+#' @param xds_obj an **`xds`** model object
+#' @param s the vector species index
+#' @param i the host species index
+#'
+#' @return a [numeric] vector of length `nStrata[i]`
+#' @export
+get_search_weights_blood = function(xds_obj, s=1, i=1){
+  return(xds_obj$XH_obj[[i]]$search_weights[[s]])
 }

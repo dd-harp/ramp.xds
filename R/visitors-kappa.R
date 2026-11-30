@@ -1,5 +1,28 @@
 # X
 
+
+# Visitor Infectiousness ----
+
+#' @title Visitor Infectiousness
+#'
+#' @description
+#'
+#' \describe{
+#'   \item{`vis_kappa` or \eqn{\kappa_V}}{the net infectiousness of visitors to mosquitoes}
+#' }
+#'
+#' Visitor infectiousness represents the probability that a mosquito becomes
+#' infected after blood feeding on a visitor.
+#'
+#' @note Use [setup_vis_kappa] to modify visitor infectiousness.
+#'
+#' @seealso [setup_vis_kappa], [get_vis_kappa],
+#'   [update_vis_kappa], [visitor_availability], [malaria_importation]
+#'
+#' @name visitor_infectiousness
+#' @aliases xds_info_vis_kappa
+NULL
+
 #' @title Check vis_kappa
 #' 
 #' @description
@@ -11,7 +34,7 @@
 #' @param vis_kappa net infectiousness of the visitor population
 #' @param nP the number of patches
 #' 
-#' @seealso [xds_info_blood_feeding]
+#' @seealso [visitor_infectiousness], [change_vis_kappa], [setup_vis_kappa]
 #' @export
 check_vis_kappa = function(vis_kappa, nP){
   stopifnot(is.numeric(vis_kappa))
@@ -23,13 +46,17 @@ check_vis_kappa = function(vis_kappa, nP){
 #' @title Change the vis_kappa
 
 #' @description
-#' Update the vis_kappa for the \eqn{s^{th}} vector species, and 
-#' trigger updates for the `XY` interface. 
+#' Validate the `vis_kappa` vector, set it as a static port value for the
+#' \eqn{s^{th}} vector species, and update net infectiousness.
+#'
+#' @note Visitor infectiousness is a [port][xds_info_port]. Use
+#'   [setup_vis_kappa] to modify `vis_kappa`.
 #' 
 #' @param vis_kappa the net infectiousness of the visitor population
 #' @param xds_obj an **`xds`** model object
 #' @param s the vector species index
-#' @seealso [visitor_infectiousness], [setup_vis_kappa], [get_vis_kappa],
+#' @seealso [visitor_infectiousness], [check_vis_kappa], [setup_vis_kappa],
+#'   [get_vis_kappa],
 #'   [malaria_importation]
 #'
 #' @return an **`xds`** model object

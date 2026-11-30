@@ -5,7 +5,7 @@ test_that("non-trivial MY skillsets identify the implemented bionomic ports", {
     basicM = c("f", "q", "g", "sigma", "mu", "nu", "K_matrix"),
     SI = c("f", "q", "g", "sigma", "mu", "nu", "eip", "K_matrix"),
     GeM = c("f", "q", "g", "sigma", "mu", "nu", "eip", "K_matrix"),
-    macdonald = "K_matrix",
+    macdonald = character(),
     RMdts = character()
   )
   for (module in names(ports)) {

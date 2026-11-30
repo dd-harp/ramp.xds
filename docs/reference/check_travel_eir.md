@@ -26,4 +26,6 @@ check_travel_eir(teir, Nh)
 
 ## See also
 
-[xds_info_time_spent](https://dd-harp.github.io/ramp.xds/reference/time_spent_matrix.md)
+[travel_eir](https://dd-harp.github.io/ramp.xds/reference/travel_eir.md),
+[change_travel_eir](https://dd-harp.github.io/ramp.xds/reference/change_travel_eir.md),
+[setup_travel_eir](https://dd-harp.github.io/ramp.xds/reference/setup_travel_eir.md)

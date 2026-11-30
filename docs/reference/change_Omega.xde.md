@@ -1,4 +1,4 @@
-# Recompute the mosquito demographic matrix for xde (**MY**)
+# Change Omega
 
 Update the demographic matrix for differential equations
 

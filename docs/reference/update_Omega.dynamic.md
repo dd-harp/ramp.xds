@@ -1,7 +1,6 @@
-# Update the dynamic demographic matrix (**MY**)
+# Change Omega
 
-Recompute the demographic matrix using
-[change_Omega](https://dd-harp.github.io/ramp.xds/reference/change_Omega.md).
+Update a static demographic matrix
 
 ## Usage
 

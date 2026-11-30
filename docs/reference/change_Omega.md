@@ -1,7 +1,6 @@
-# Recompute the mosquito demographic matrix (**MY**)
+# Change Omega
 
-Recompute the mosquito demographic matrix and call
-[change_Upsilon](https://dd-harp.github.io/ramp.xds/reference/change_Upsilon.md).
+Update a static demographic matrix
 
 ## Usage
 

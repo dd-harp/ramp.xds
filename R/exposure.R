@@ -1,38 +1,5 @@
 # X
 
-#' @title Exposure 
-#' 
-#' @description
-#' The EIR computed by [xds_info_transmission] is a measure of *local* risk: it is 
-#' the expected number of infective
-#' bites, per person, and it is computed for every population stratum. In 
-#' **exposure,** the daily local EIR is converted into a measure
-#' of the population FoI in three steps: 
-#' + local and travel exposure are evaluated separately;
-#' + the distribution of the number of bites per person is computed under a 
-#' model of environmental heterogeneity;
-#' + local and travel FoI are computed under a model of partial immunity
-#' and combined using time here *vs.* time away.
-#' 
-#' @section Environmental Heterogeneity:
-#' While EIR is an expected value, the expected value can have a distribution
-#' in a human population stratum. For example, if the expectation has a Gamma
-#' distribution, then the expected number of bites per person would be negatively
-#' binomially distributed. For more, see [xds_info_environmental_heterogeneity].
-#'  
-#' @section Travel Malaria:
-#' Travel malaria is defined by exposure to malaria while spending
-#' time outside of the spatial domain represented by the patches.
-#' See [xds_info_travel_malaria].
-#' 
-#' @section Pre-Erythrocytic Immunity:
-#' Depending on the X module, a parameter called \eqn{b} describes the probability
-#' of infection per infectious bite.  
-#'  
-#' @seealso [xds_info_environmental_heterogeneity] | [xds_info_travel_malaria] 
-#' 
-#' @name xds_info_exposure
-NULL
 
 
 #' @title Set Up Exposure

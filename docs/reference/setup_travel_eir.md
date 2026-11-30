@@ -5,6 +5,9 @@
   the average daily EIR experienced during travel by each population
   stratum
 
+The travel EIR is used to compute [travel
+malaria](https://dd-harp.github.io/ramp.xds/reference/travel_malaria.md).
+
 ## Usage
 
 ``` r
@@ -35,7 +38,11 @@ an **`xds`** model object
 
 ## Note
 
-Travel EIR is stored in `xds_obj$XH_obj[[i]]$travel_eir`.
+Travel EIR is stored in `xds_obj$XH_obj[[i]]$travel_eir`. Setup methods
+call
+[change_travel_eir](https://dd-harp.github.io/ramp.xds/reference/change_travel_eir.md)
+to validate the value and update the static port values. This change
+function is intended for use by setup methods, not for direct use.
 
 ## Setup methods
 

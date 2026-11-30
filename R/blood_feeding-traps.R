@@ -1,3 +1,27 @@
+
+# Blood Traps ----
+
+#' @title Blood Traps
+#' 
+#' @description
+#'
+#' \describe{
+#'   \item{`blood_traps` or \eqn{W_T}}{the availability of traps that attact and catch blood feeding mosquitoes}
+#' }
+#'
+#' Availability of traps that attract blood-seeking mosquitoes.
+#'
+#' @section Blood Traps:
+#' The blood-feeding interface has a port for blood trap availability.
+#' It contributes to total availability \eqn{B} and is initialized to zero
+#' in each patch. Values are configured for each vector species through
+#' [setup_blood_traps].
+#'
+#' @seealso [available_blood_hosts], [xds_info_mosquito_traps], [update_blood_traps]
+#' @name xds_port_blood_traps
+NULL
+
+
 #' @title Check blood trap availability
 #' 
 #' @description

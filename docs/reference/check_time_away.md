@@ -8,7 +8,7 @@ Check that
 
 - all elements are at most 1
 
-- the length is `Nh`
+- it has the right length
 
 ## Usage
 
@@ -28,4 +28,6 @@ check_time_away(TA, Nh)
 
 ## See also
 
-[xds_info_time_spent](https://dd-harp.github.io/ramp.xds/reference/time_spent_matrix.md)
+[time_away](https://dd-harp.github.io/ramp.xds/reference/time_away.md),
+[change_time_away](https://dd-harp.github.io/ramp.xds/reference/change_time_away.md),
+[setup_time_away](https://dd-harp.github.io/ramp.xds/reference/setup_time_away.md)

@@ -1,3 +1,27 @@
+# Other Blood Hosts ----
+
+#' @title Other Blood Hosts
+#'
+#' @description
+#' \describe{
+#'   \item{`other_blood_hosts` or \eqn{W_O}}{the availability of other vertebrate hosts}
+#' }
+#'
+#' Availability of vertebrate hosts that are not represented by an **XH**
+#' module or by visitors.
+#'
+#' @section Other Blood Host Availability:
+#' Other blood hosts attract blood-seeking mosquitoes and contribute to total
+#' blood host availability \eqn{(B)}, but not to local human/host availability
+#' \eqn{(W_H)}. The availability vector is initialized to zero and configured
+#' by vector species using [setup_other_blood_hosts].
+#'
+#' @seealso [available_blood_hosts], [update_other_blood_hosts]
+#' @name other_blood_hosts
+#' @aliases xds_port_other_blood_hosts
+NULL
+
+
 #' @title Check other blood host availability
 #' 
 #' @description
