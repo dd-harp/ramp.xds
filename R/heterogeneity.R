@@ -1,5 +1,7 @@
 # X
 
+# Environmental Heterogeneity ----
+
 #' @title Environmental Heterogeneity 
 #' 
 #' @description
@@ -15,6 +17,8 @@
 #'   
 #' @name xds_info_environmental_heterogeneity 
 NULL
+
+# Heterogeneity ----
 
 #' @title Heterogeneity 
 #' 
@@ -35,6 +39,8 @@ NULL
 #' 
 #' @name xds_info_heterogeneity
 NULL
+
+# Heterogeneous Biting Rates ----
 
 #' @title Heterogeneous Biting Rates 
 #' 
@@ -65,6 +71,8 @@ NULL
 #' @name xds_info_heterogeneous_biting_rates
 NULL
 
+
+# Relative Biting Rate ----
 
 #' @title Relative Biting Rate
 #' 

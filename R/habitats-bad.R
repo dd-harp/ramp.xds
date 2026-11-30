@@ -1,5 +1,25 @@
 # X
 
+# Unproductive Aquatic Habitats ----
+
+#' @title Unproductive Aquatic Habitats
+#'
+#' @description
+#' Availability of unproductive aquatic habitats.
+#'
+#' @section Unproductive Aquatic Habitats:
+#' To model egg laying, a port
+#' was developed to model the availability
+#' of unproductive aquatic habitats: water
+#' where mosquitoes
+#' lay eggs, but no mature adults ever emerge.
+#'
+#' @name bad_habitats
+#' @aliases xds_port_bad_habitats
+NULL
+
+
+
 #' @title Check bad habitat availability
 #' 
 #' @description

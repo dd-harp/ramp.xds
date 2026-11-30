@@ -1,5 +1,21 @@
 # X 
 
+# Emergence in ramp.xds ----
+
+#' @title Emergence in **`ramp.xds`**
+#'
+#' @description
+#'
+#' Adult mosquitoes emerge from pupae in aquatic habitats. The process
+#' is handled through the habitat interface.
+#'
+#' @inheritSection Emergence Emergence
+#'
+#' @seealso [get_habitat_matrix], [make_habitat_matrix]
+#'
+#' @name xds_info_emergence
+NULL
+
 #' @title Compute emerging adults
 #' 
 #' @description Compute emerging adults at time \eqn{t}.

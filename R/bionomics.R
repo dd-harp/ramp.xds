@@ -1,25 +1,27 @@
 # X
 
-#' @title Mosquito Bionomics 
-#' 
+# Mosquito Bionomics ----
+
+#' @title Mosquito Bionomics
+#'
 #' @description
-#' 
+#'
 #' The values of some mosquito bionomic parameters (generically, \eqn{x}) are
 #' computed in two stages, with vector control effect sizes computed between them:
-#' 
+#'
 #' + [MosquitoBionomics] computes a *baseline* value, \eqn{x_b}
-#' 
+#'
 #' + Vector control functions compute and store the *net effect size,* \eqn{e_x}
-#' 
+#'
 #' + [VectorControlEffectSizes] computes the realized value \deqn{x = x_b \times e_x}
 #'
-#' The parameter values can be modified by vector control through one 
-#' of two distinct approaches, called *integrated effects* or *independent 
-#' effect sizes*. 
-#' 
+#' The parameter values can be modified by vector control through one
+#' of two distinct approaches, called *integrated effects* or *independent
+#' effect sizes*.
+#'
 #' In models with integrated effects, \eqn{x_b} could include
-#' some effects of vector control, so it may not be correct to call it a 
-#' baseline, strictly speaking. 
+#' some effects of vector control, so it may not be correct to call it a
+#' baseline, strictly speaking.
 #'
 #' @seealso [xds_info_port]
 #' @name xds_info_mosquito_bionomics

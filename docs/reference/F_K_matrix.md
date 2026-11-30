@@ -1,6 +1,7 @@
 # Compute the mosquito dispersal matrix (**MY**)
 
-Compute the mosquito dispersal matrix.
+Compute the mosquito dispersal matrix by dispatching on the class of the
+port object `K_obj`.
 
 ## Usage
 
@@ -29,4 +30,4 @@ dimensions `nPatches` by `nPatches`
 
 ## Note
 
-The port object is called `K_obj` and dispatch is on its class.
+The port object is called `K_obj`

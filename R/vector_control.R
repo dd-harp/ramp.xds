@@ -1,12 +1,15 @@
 # X
 
-#' @title Vector Control 
-#' 
+# Vector Control ----
+
+#' @title Vector Control
+#'
 #' @description
 #' Vector Control is a junction.
-#'  
+#'
 #' @name xds_info_vector_control
 NULL
+
 
 #' @title Setup the Vector Control Junction
 #'

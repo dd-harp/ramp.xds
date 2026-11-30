@@ -1,5 +1,10 @@
 # Blood Traps
 
+- `blood_traps` or \\(W_T\\):
+
+  the availability of traps that attact and catch blood feeding
+  mosquitoes
+
 Availability of traps that attract blood-seeking mosquitoes.
 
 ## Blood Traps

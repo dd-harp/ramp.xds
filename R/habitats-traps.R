@@ -1,5 +1,21 @@
 # X
 
+# Ovitraps ----
+
+#' @title Ovitraps
+#'
+#' @description
+#' Availability of ovitraps.
+#'
+#' @section Ovitraps:
+#' To simulate ovitraps, a port
+#' was developed to model the availability
+#' of the ovitraps.
+#'
+#' @name ovitraps
+#' @aliases xds_port_ovitraps
+NULL
+
 #' @title Check ovitraps
 #' 
 #' @description

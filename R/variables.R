@@ -13,6 +13,8 @@
 #' 
 #' + the **dependent variables** or *state variables* describe the *state* of the system 
 
+# variables ----
+
 #'       - most dependent variables are computed as part of a **Core Dynamical Component**
 #'       
 #'       - **other state variables** can be set up and computed along with state variables (see [Other_State_Variables])
@@ -21,6 +23,8 @@
 #'  
 #' @name variables 
 NULL
+
+# Other State Variables ----
 
 #' @title Other State Variables 
 #' 

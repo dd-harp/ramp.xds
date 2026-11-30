@@ -20,5 +20,5 @@ Check that
 }
 }
 \seealso{
-\link{xds_info_blood_feeding}
+\link{visitor_infectiousness}, \link{change_vis_kappa}, \link{setup_vis_kappa}
 }

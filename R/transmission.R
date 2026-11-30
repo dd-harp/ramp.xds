@@ -1,30 +1,6 @@
 # X
 
-#' @title Transmission 
-#' 
-#' @description
-#' In transmission, a quantity called the *local fraction* gets computed, and then
-#' the model computes terms describing parasite transmission: 
-#' + `beta` -- the bite distribution matrix  
-#' + `eir` -- the daily EIR  
-#' + `kappa` -- the net infectiousness 
-#' 
-#' @seealso [xds_info_local_fraction]
-#' @name xds_info_transmission 
-NULL
 
-#' @title The Local Fraction 
-#' 
-#' @description
-#' The blood feeding and transmission interface is set up to ensure 
-#' mathematical consistency: all mosquito blood feeding should
-#' be accounted for. In models with visitors, the visitor population
-#' contributes to local host availability and absorbs a fraction of 
-#' blood feeding. The fraction on local hosts is computed as `local_frac` 
-#' 
-#'  
-#' @name xds_info_local_fraction 
-NULL
 
 # Methods to compute mixing and parasite / pathogen transmission during blood feeding
 
@@ -80,8 +56,6 @@ setup_transmission <- function(xds_obj){
   return(xds_obj)
 }
 
-
-
 #' @title Compute beta, the biting distribution matrix
 #' @inheritSection mixing_matrix Mixing Matrix
 #' @param W human / host availability in the patches
@@ -113,7 +87,7 @@ compute_beta <- function(t, y, xds_obj){with(xds_obj,{
       W = terms$W[[s]]
       wts = XH_obj[[i]]$search_weights
       TaR = xds_obj$terms$TaR[[s]][[i]]
-      xds_obj$terms$beta[[s]][[i]] <- F_beta(W, wts*(1-time_away), TaR)
+      xds_obj$terms$beta[[s]][[i]] <- F_beta(W, wts, TaR)
     }
   }
   return(xds_obj)

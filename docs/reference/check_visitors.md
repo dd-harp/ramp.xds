@@ -24,4 +24,6 @@ check_visitors(visitors, nP)
 
 ## See also
 
-[xds_info_blood_feeding](https://dd-harp.github.io/ramp.xds/reference/blood_feeding.md)
+[visitor_availability](https://dd-harp.github.io/ramp.xds/reference/visitor_availability.md),
+[change_visitors](https://dd-harp.github.io/ramp.xds/reference/change_visitors.md),
+[setup_visitors](https://dd-harp.github.io/ramp.xds/reference/setup_visitors.md)

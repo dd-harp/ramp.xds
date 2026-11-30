@@ -1,3 +1,5 @@
+# Glossary for ramp.xds ----
+
 #' @title Glossary for **`ramp.xds`**
 #'
 #' @description

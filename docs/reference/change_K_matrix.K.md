@@ -1,7 +1,8 @@
 # Change Mosquito Dispersal Matrix
 
 Run
-[check_K_matrix](https://dd-harp.github.io/ramp.xds/reference/check_K_matrix.md).
+[check_K_matrix](https://dd-harp.github.io/ramp.xds/reference/check_K_matrix.md)
+then
 
 After passing checks, `xds_obj` is updated.
 

@@ -116,10 +116,10 @@ reference:
   - xds_setup_human
   - xds_setup_eir
   - xds_basic_setup
-  - xds_info_change_parameters
-  - xds_info_initial_conditions
+  - xds_change_parameters
+  - xds_initial_conditions
   - xds_info_demographic_change
-  - xds_info_advanced_setup
+  - xds_advanced_setup
   - xds_object 
 - subtitle: Dynamical Modules 
   desc: | 
@@ -145,7 +145,7 @@ reference:
   - xds_info_search_weights 
   - xds_info_heterogeneous_biting_rates
   - xds_info_mosquito_dispersal 
-  - xds_info_time_spent
+  - time_spent_matrix
 - subtitle: Adding Features 
   desc: | 
     Forcing, Malaria Control 
@@ -390,8 +390,8 @@ reference:
   desc: |
     Utilities for Time Spent Matrices
   contents:
-  - xds_info_time_spent
-  - xds_info_time_at_risk
+  - time_spent_matrix
+  - time_at_risk
   - residence_vector
   - residence_matrix
   - setup_timespent
@@ -424,9 +424,9 @@ reference:
 - title: Malaria Landscapes (XY)
   desc:  
   contents:
-  - xds_info_blood_feeding
+  - blood_feeding
   - xds_info_local_fraction 
-  - xds_info_available_blood_hosts 
+  - available_blood_hosts
   - xds_info_search_weights 
   - xds_info_relative_biting_rates 
   - xds_info_transmission
@@ -447,8 +447,7 @@ reference:
 - subtitle: Other blood hosts
   desc: "The ports for resources\n"
   contents:
-  - xds_port_other_blood_hosts
-  - setup_other_blood_hosts
+  - other_blood_hosts
   - setup_other_blood_hosts
   - change_other_blood_hosts
   - check_other_blood_hosts
@@ -457,7 +456,6 @@ reference:
   desc: "The ports for resources\n"
   contents:
   - xds_port_blood_traps
-  - setup_blood_traps
   - setup_blood_traps
   - change_blood_traps
   - check_blood_traps
@@ -497,18 +495,15 @@ reference:
     Specialized methods to set up mosquito mortality and emigration 
   contents:
   - setup_g
-  - setup_mosquito_mortality
   - setup_F_g
   - check_g
   - make_F_g_random
   - setup_sigma
-  - setup_mosy_emigration
   - setup_F_sigma
   - check_sigma
   - make_F_sigma_random
   - make_F_sigma_type2
   - setup_mu
-  - setup_emigration_loss
   - setup_F_mu
   - check_mu
   - make_F_mu_random
@@ -516,18 +511,16 @@ reference:
   desc: |
     Specialized methods to set up blood feeding rates and the human fraction 
   contents:
-  - xds_info_blood_feeding 
+  - blood_feeding
   - setup_blood_feeding_interface
+  - circadian_pattern
   - setup_F_circadian
   - setup_f
-  - setup_blood_feeding_rates
   - setup_F_f
   - check_f
   - make_F_f_random
   - make_F_f_type2
   - setup_q
-  - setup_human_fractions
-  - setup_human_fraction
   - setup_F_q
   - check_q
   - make_F_q_random
@@ -545,7 +538,6 @@ reference:
     Specialized methods to set up the egg laying model 
   contents:
   - setup_nu
-  - setup_egg_batch_rates
   - setup_F_nu
   - check_nu
   - make_F_nu_random
@@ -574,7 +566,7 @@ reference:
 - subtitle: Bad Habitats
   desc: Water where mosquitoes lay eggs that won't mature
   contents:
-  - xds_port_bad_habitats 
+  - bad_habitats
   - setup_bad_habitats
   - change_bad_habitats
   - check_bad_habitats 
@@ -582,7 +574,7 @@ reference:
 - subtitle: Ovitraps
   desc: Traps that attract and catch egg laying mosquitoes
   contents:
-  - xds_port_ovitraps 
+  - ovitraps
   - setup_ovitraps
   - change_ovitraps
   - check_ovitraps
@@ -625,7 +617,7 @@ reference:
   contents:
   - xds_info_resources
   - xds_info_availability 
-  - xds_info_available_blood_hosts
+  - available_blood_hosts
   - habitat_availability
   - xds_info_search_weights_habitat
   - xds_info_available_sugar 

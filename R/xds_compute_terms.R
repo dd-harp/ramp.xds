@@ -44,8 +44,9 @@ xds_compute_terms.full <- function(t, y, xds_obj) {
   xds_obj <- VectorControl2(t, y, xds_obj)
   # Apply vector control effect sizes
   xds_obj <- VectorControlEffectSizes(t, y, xds_obj)
-  # ML_interface: egg laying and emergence
-  xds_obj <- ML_interface(t, y, xds_obj)
+  # ML Interface
+  xds_obj <- Emergence(t, y, xds_obj)
+  xds_obj <- EggLaying(t, y, xds_obj)
   # transmission: beta, EIR, and kappa
   xds_obj <- Transmission(t, y, xds_obj)
   # compute the FoI
@@ -113,8 +114,9 @@ xds_compute_terms.mosy <- function(t, y, xds_obj){
   xds_obj <- VectorControl2(t, y, xds_obj)
   # Apply vector control effect sizes
   xds_obj <- VectorControlEffectSizes(t, y, xds_obj)
-  # ML_interface: compute Lambda
-  xds_obj <- ML_interface(t, y, xds_obj)
+  # ML Interface
+  xds_obj <- Emergence(t, y, xds_obj)
+  xds_obj <- EggLaying(t, y, xds_obj)
   return(xds_obj)
 }
 

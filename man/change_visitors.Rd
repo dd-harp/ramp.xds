@@ -17,9 +17,16 @@ change_visitors(visitors, xds_obj, s = 1)
 an \strong{\code{xds}} model object
 }
 \description{
-Update the visitors for the \eqn{s^{th}} vector species.
+Validate the \code{visitors} vector, set it as a static port value for the
+\eqn{s^{th}} vector species, and update the local fraction and transmission
+terms.
+}
+\note{
+Visitor availability is a \link[=xds_info_port]{port}. Use \link{setup_visitors}
+to modify \code{visitors}.
 }
 \seealso{
-\link{visitor_availability}, \link{setup_visitors}, \link{get_visitors},
+\link{visitor_availability}, \link{check_visitors}, \link{setup_visitors},
+\link{get_visitors},
 \link{malaria_importation}
 }

@@ -39,7 +39,11 @@ an **`xds`** model object
 
 ## Note
 
-Visitor availability is stored in `xds_obj$patches$visitors[[s]]`.
+Visitor availability is stored in `xds_obj$patches$visitors[[s]]`. Setup
+methods call
+[change_visitors](https://dd-harp.github.io/ramp.xds/reference/change_visitors.md)
+to validate the value and update the static port values. This change
+function is intended for use by setup methods, not for direct use.
 
 ## Setup methods
 

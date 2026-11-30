@@ -1,5 +1,18 @@
 # X
 
+# Habitat Search Weights ----
+
+#' @title Habitat Search Weights
+#'
+#' @description
+#' Each aquatic habitat is assigned a search weight that contributes to its
+#' availability to mosquitoes and the allocation of eggs among habitats.
+#' See [setup_habitat_search_weights] for configuration.
+#'
+#' @seealso [xds_info_blood_feeding], [xds_info_transmission], and [xds_info_egg_laying]
+#' @name xds_info_search_weights_habitat
+NULL
+
 #' @title Check habitat search weights
 #' 
 #' @description
