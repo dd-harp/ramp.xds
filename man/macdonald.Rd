@@ -138,5 +138,5 @@ including for the dispersal matrix. Use the \code{GeM} module for those capabili
 }
 }
 \seealso{
-\link{make_MY_obj_macdonald}, \link{setup_MY_obj.macdonald}, \link{dMYdt.macdonald}
+\link{MY_module_list}, \link{make_MY_obj_macdonald}, \link{setup_MY_obj.macdonald}, \link{dMYdt.macdonald}
 }

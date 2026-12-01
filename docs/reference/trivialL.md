@@ -74,6 +74,8 @@ constant-one forcing functions.
 
 ## See also
 
+- [L_module_list](https://dd-harp.github.io/ramp.xds/reference/L_module_list.md)
+
 - [get_L_pars](https://dd-harp.github.io/ramp.xds/reference/get_L_pars.md),
   [get_mean_forcing](https://dd-harp.github.io/ramp.xds/reference/get_mean_forcing.md),
   [get_season](https://dd-harp.github.io/ramp.xds/reference/get_season.md),

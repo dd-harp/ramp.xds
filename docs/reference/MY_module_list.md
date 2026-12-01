@@ -5,36 +5,39 @@ and **`ramp.library`**
 
 ## In **`ramp.xds`**
 
-- `trivialMY` - the trivial module: see
-  [trivialMY](https://dd-harp.github.io/ramp.xds/reference/trivialMY.md)
+- [`trivialMY`](https://dd-harp.github.io/ramp.xds/reference/trivialMY.md) -
+  the trivial module
 
-- `SI` - an *SI* compartmental model: see
-  [SI](https://dd-harp.github.io/ramp.xds/reference/SI.md)
+- [`SI`](https://dd-harp.github.io/ramp.xds/reference/SI.md) - an *SI*
+  compartmental model
 
-- `macdonald` - an implementation of Macdonald's model: see
-  [macdonald](https://dd-harp.github.io/ramp.xds/reference/macdonald.md)
+- [`macdonald`](https://dd-harp.github.io/ramp.xds/reference/macdonald.md) -
+  an implementation of Macdonald's model
 
-- `GeM` - A generalized Macdonald model: see
-  [GeM](https://dd-harp.github.io/ramp.xds/reference/GeM.md)
+- [`GeM`](https://dd-harp.github.io/ramp.xds/reference/GeM.md) - A
+  generalized Macdonald model
 
-- `basicM` - A basic model for mosquito ecology: see
-  [basicM](https://dd-harp.github.io/ramp.xds/reference/basicM.md)
+- [`basicM`](https://dd-harp.github.io/ramp.xds/reference/basicM.md) - A
+  basic model for mosquito ecology
 
-- `RMdts` - A Discrete Time Macdonald model: see
-  [RMdts](https://dd-harp.github.io/ramp.xds/reference/RMdts.md)
+- [`RMdts`](https://dd-harp.github.io/ramp.xds/reference/RMdts.md) - A
+  Discrete Time Macdonald model
 
 ## In **`ramp.library`**
 
 `ramp.library` [source code](https://github.com/dd-harp/ramp.library) &
 [github.io](https://dd-harp.github.io/ramp.library)
 
-- `SEI` - A compartmental model
+- [`SEI`](https://dd-harp.github.io/ramp.xds/reference/SEI.html) - A
+  compartmental model
 
-- `BQ` - A behavioral state model with blood feeding, egg laying, and
-  infection dynamics
+- [`BQ`](https://dd-harp.github.io/ramp.xds/reference/BQ.html) - A
+  behavioral state model with blood feeding, egg laying, and infection
+  dynamics
 
-- `BQm` - A behavioral state model with blood feeding & egg laying
-  (**M** only)
+- [`BQm`](https://dd-harp.github.io/ramp.xds/reference/BQm.html) - A
+  behavioral state model with blood feeding & egg laying (**M** only)
 
-- `BRQS` - A behavioral state model with blood feeding, egg laying,
-  resting, sugar feeding and infection dynamics
+- [`BRQS`](https://dd-harp.github.io/ramp.xds/reference/BRQS.html) - A
+  behavioral state model with blood feeding, egg laying, resting, sugar
+  feeding and infection dynamics

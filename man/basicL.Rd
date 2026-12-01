@@ -72,5 +72,5 @@ that model is recovered by setting \eqn{\xi=0.}
 {\insertRef{SmithDL2013LarvalDynamics}{ramp.xds} }
 }
 \seealso{
-\link{make_L_obj_basicL}, \link{setup_L_obj.basicL}
+\link{L_module_list}, \link{make_L_obj_basicL}, \link{setup_L_obj.basicL}
 }

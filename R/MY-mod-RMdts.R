@@ -47,6 +47,7 @@
 #' [F_eggs.RMdts] returns this quantity before distribution among aquatic
 #' habitats by [EggLaying].
 #'
+#' @seealso [MY_module_list]
 #' @name RMdts
 #' @rdname RMdts
 NULL

@@ -17,27 +17,34 @@ A List of Modules for the **XH**-Component
 
 - **Malaria**
 
-  - `garki` - an implementation of the Garki Model for malaria
+  - [`garki`](https://dd-harp.github.io/ramp.xds/reference/garki.html) -
+    an implementation of the Garki Model for malaria
 
-  - `SIP` - a compartmental model with treatment and chemoprotection
+  - [`SIP`](https://dd-harp.github.io/ramp.xds/reference/SIP.html) - a
+    compartmental model with treatment and chemoprotection
 
-  - `SIPd` - a compartmental model with a fixed delay for
-    chemoprotection
+  - [`SIPd`](https://dd-harp.github.io/ramp.xds/reference/SIPd.html) - a
+    compartmental model with a fixed delay for chemoprotection
 
 - **Compartmental Models**
 
-  - `SIR` - an **SIR** compartmental model
+  - [`SIR`](https://dd-harp.github.io/ramp.xds/reference/SIR.html) - an
+    **SIR** compartmental model
 
-  - `SIRS` - an **SIRS** compartmental model
+  - [`SIRS`](https://dd-harp.github.io/ramp.xds/reference/SIRS.html) -
+    an **SIRS** compartmental model
 
-  - `SEIR` - an **SEIR** compartmental model
+  - [`SEIR`](https://dd-harp.github.io/ramp.xds/reference/SEIR.html) -
+    an **SEIR** compartmental model
 
-  - `SEIRV` - an **SEIRV** compartmental model
+  - [`SEIRV`](https://dd-harp.github.io/ramp.xds/reference/SEIRV.html) -
+    an **SEIRV** compartmental model
 
-  - `SEIS` - an **SEIS** compartmental model
+  - [`SEIS`](https://dd-harp.github.io/ramp.xds/reference/SEIS.html) -
+    an **SEIS** compartmental model
 
-  - `SEISd` - an **SEIS** compartmental model, as a delay differential
-    equation
+  - [`SEISd`](https://dd-harp.github.io/ramp.xds/reference/SEISd.html) -
+    an **SEIS** compartmental model, as a delay differential equation
 
 **`ramp.library`** — [source
 code](https://github.com/dd-harp/ramp.library) &

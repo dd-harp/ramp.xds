@@ -37,6 +37,7 @@
 #' constant-one forcing functions.
 #' 
 #' @seealso
+#' + [L_module_list]
 #' 
 #' + [get_L_pars], [get_mean_forcing], [get_season], [get_trend], [get_shock]
 #' + [show_season], [show_trend], [show_shock]

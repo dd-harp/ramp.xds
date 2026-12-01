@@ -105,6 +105,7 @@
 #' the same matrix, and resident-bite fraction to compute stratum-level `HBR`.
 #'
 #' @seealso
+#' + [MY_module_list]
 #' + Basic setup: [make_MY_obj_GeM], [setup_MY_obj.GeM]
 #' + Dynamics: [dMYdt.GeM]
 #' + Biting and eggs: [F_fqZ.GeM], [F_fqM.GeM], [F_eggs.GeM]

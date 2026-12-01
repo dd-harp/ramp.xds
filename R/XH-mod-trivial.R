@@ -100,6 +100,7 @@
 #' with length `nStrata[i]`.
 #' 
 #'
+#' @seealso [XH_module_list]
 #' @name trivialXH
 #' @rdname trivialXH
 NULL

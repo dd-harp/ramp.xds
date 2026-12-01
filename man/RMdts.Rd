@@ -61,3 +61,6 @@ and \code{eggsPerBatch} is the number of eggs per batch.
 habitats by \link{EggLaying}.
 }
 
+\seealso{
+\link{MY_module_list}
+}

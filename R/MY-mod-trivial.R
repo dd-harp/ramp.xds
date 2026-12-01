@@ -32,7 +32,7 @@
 #'   \item{`q`}{the human fraction}
 #'   \item{`F_season`}{a seasonal pattern function, \eqn{{F_S(t,V_s)}}}
 #'   \item{`F_trend`}{a trend function, \eqn{F_T(t,V_t)}}
-#'   \item{`F_shock`}{a shock function, \eqn{F_K(t,V_k)}}
+#'   \item{`F_shock`}{a shock function, \eqn{F_K(t,V_k n)}}
 #' }
 #' 
 #' By default, `season_par`, `trend_par`, and `shock_par` configure
@@ -40,7 +40,7 @@
 #' 
 #' For the bionomic parameters, `f=q=Z=eggs=1`. 
 #' 
-#' @seealso [make_MY_obj_trivial]
+#' @seealso [MY_module_list], [make_MY_obj_trivial]
 #' 
 #' @note
 #' \describe{

@@ -8,9 +8,9 @@
 #' 
 #' @section In **`ramp.xds`**: 
 #'  
-#' + `trivialL` - the trivial module: see [trivialL]
+#' + [`trivialL`] - the trivial module
 #' 
-#' + `basicL` - a model of aquatic mosquito ecology with density-dependent mortality and delayed maturation: see [basicL]
+#' + [`basicL`] - a model of aquatic mosquito ecology with density-dependent mortality and delayed maturation
 #' 
 #' @section In **`ramp.library`**: 
 #'  

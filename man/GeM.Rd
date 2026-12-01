@@ -136,6 +136,7 @@ the same matrix, and resident-bite fraction to compute stratum-level \code{HBR}.
 }
 \seealso{
 \itemize{
+\item \link{MY_module_list}
 \item Basic setup: \link{make_MY_obj_GeM}, \link{setup_MY_obj.GeM}
 \item Dynamics: \link{dMYdt.GeM}
 \item Biting and eggs: \link{F_fqZ.GeM}, \link{F_fqM.GeM}, \link{F_eggs.GeM}
