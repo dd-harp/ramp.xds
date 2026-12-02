@@ -111,7 +111,7 @@
 #' This module has no bionomic ports for exogenous forcing or vector control,
 #' including for the dispersal matrix. Use the `GeM` module for those capabilities.
 #'
-#' @seealso [make_MY_obj_macdonald], [setup_MY_obj.macdonald], [dMYdt.macdonald]
+#' @seealso [MY_module_list], [make_MY_obj_macdonald], [setup_MY_obj.macdonald], [dMYdt.macdonald]
 #'
 #' @references
 #' + Macdonald G (1952) The analysis of the sporozoite rate. Tropical Diseases Bulletin 49:569-586.

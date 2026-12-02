@@ -19,20 +19,20 @@
 #'  
 #' + **Malaria** 
 #' 
-#'      + `garki` - an implementation of the Garki Model for malaria
+#'      + [`garki`][ramp.library::garki] - an implementation of the Garki Model for malaria
 #'      
-#'      + `SIP`   - a compartmental model with treatment and chemoprotection 
+#'      + [`SIP`][ramp.library::SIP]   - a compartmental model with treatment and chemoprotection
 #'      
-#'      + `SIPd`  -  a compartmental model with a fixed delay for chemoprotection
+#'      + [`SIPd`][ramp.library::SIPd]  -  a compartmental model with a fixed delay for chemoprotection
 #'
 #' + **Compartmental Models** 
 #' 
-#'      + `SIR` - an **SIR** compartmental model 
-#'      + `SIRS` - an **SIRS** compartmental model 
-#'      + `SEIR` - an **SEIR** compartmental model 
-#'      + `SEIRV` - an **SEIRV** compartmental model 
-#'      + `SEIS` - an **SEIS** compartmental model 
-#'      + `SEISd` - an **SEIS** compartmental model, as a delay differential equation
+#'      + [`SIR`][ramp.library::SIR] - an **SIR** compartmental model
+#'      + [`SIRS`][ramp.library::SIRS] - an **SIRS** compartmental model
+#'      + [`SEIR`][ramp.library::SEIR] - an **SEIR** compartmental model
+#'      + [`SEIRV`][ramp.library::SEIRV] - an **SEIRV** compartmental model
+#'      + [`SEIS`][ramp.library::SEIS] - an **SEIS** compartmental model
+#'      + [`SEISd`][ramp.library::SEISd] - an **SEIS** compartmental model, as a delay differential equation
 #' 
 #' 
 #'  **`ramp.library`** --- [source code](https://github.com/dd-harp/ramp.library) & [github.io](https://dd-harp.github.io/ramp.library)

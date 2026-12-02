@@ -20,18 +20,18 @@ A List of Modules for the \strong{XH}-Component
 \itemize{
 \item \strong{Malaria}
 \itemize{
-\item \code{garki} - an implementation of the Garki Model for malaria
-\item \code{SIP}   - a compartmental model with treatment and chemoprotection
-\item \code{SIPd}  -  a compartmental model with a fixed delay for chemoprotection
+\item \code{\link[ramp.library:garki]{garki}} - an implementation of the Garki Model for malaria
+\item \code{\link[ramp.library:SIP]{SIP}}   - a compartmental model with treatment and chemoprotection
+\item \code{\link[ramp.library:SIPd]{SIPd}}  -  a compartmental model with a fixed delay for chemoprotection
 }
 \item \strong{Compartmental Models}
 \itemize{
-\item \code{SIR} - an \strong{SIR} compartmental model
-\item \code{SIRS} - an \strong{SIRS} compartmental model
-\item \code{SEIR} - an \strong{SEIR} compartmental model
-\item \code{SEIRV} - an \strong{SEIRV} compartmental model
-\item \code{SEIS} - an \strong{SEIS} compartmental model
-\item \code{SEISd} - an \strong{SEIS} compartmental model, as a delay differential equation
+\item \code{\link[ramp.library:SIR]{SIR}} - an \strong{SIR} compartmental model
+\item \code{\link[ramp.library:SIRS]{SIRS}} - an \strong{SIRS} compartmental model
+\item \code{\link[ramp.library:SEIR]{SEIR}} - an \strong{SEIR} compartmental model
+\item \code{\link[ramp.library:SEIRV]{SEIRV}} - an \strong{SEIRV} compartmental model
+\item \code{\link[ramp.library:SEIS]{SEIS}} - an \strong{SEIS} compartmental model
+\item \code{\link[ramp.library:SEISd]{SEISd}} - an \strong{SEIS} compartmental model, as a delay differential equation
 }
 }
 

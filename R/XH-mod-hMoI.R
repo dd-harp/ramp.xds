@@ -69,6 +69,7 @@
 #' \deqn{c_2 x_2 + c_1 (x_1 - x_2)}
 #' so the infectious density is \deqn{\left(c_2 x_2 + c_1 (x_1 - x_2)\right) H}
 #' 
+#' @seealso [XH_module_list]
 #' @name hMoI
 #' @rdname hMoI
 NULL

@@ -75,5 +75,6 @@ environments.” *PLoS ONE*, **8**(8), e71247.
 
 ## See also
 
+[L_module_list](https://dd-harp.github.io/ramp.xds/reference/L_module_list.md),
 [make_L_obj_basicL](https://dd-harp.github.io/ramp.xds/reference/make_L_obj_basicL.md),
 [setup_L_obj.basicL](https://dd-harp.github.io/ramp.xds/reference/setup_L_obj.basicL.md)

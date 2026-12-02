@@ -157,7 +157,8 @@
 #'   \item{`msat(t)` or \eqn{\Xi(t)}}{mass screen and treat}
 #' }
 #' 
-#' @seealso 
+#' @seealso
+#' + [XH_module_list]
 #' 
 #' + Basic Setup:  [make_XH_obj_SIS], [setup_XH_obj.SIS]
 #' + Dynamics: [dXHdt.SIS], [Update_XHt.SIS]

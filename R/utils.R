@@ -117,6 +117,7 @@ approx_equal <- function(a, b, tol = sqrt(.Machine$double.eps)) {
 #' @export
 checkIt = function(x, lng, type = "numeric", fixit=TRUE){
   stopifnot(is.numeric(x))
+  stopifnot(x>=0)
   if(type == "integer") x = as.integer(x)
   if(length(x)==1 & fixit) x=rep(x, lng)
   stopifnot(length(x)==lng)

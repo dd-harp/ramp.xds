@@ -9,12 +9,12 @@ A List of Available Modules for the \strong{MY}-Component from \strong{\code{ram
 \section{In \strong{\code{ramp.xds}}}{
 
 \itemize{
-\item \code{trivialMY} - the trivial module: see \link{trivialMY}
-\item \code{SI} - an \emph{SI} compartmental model: see \link{SI}
-\item \code{macdonald} - an implementation of Macdonald's model: see \link{macdonald}
-\item \code{GeM} - A generalized Macdonald model: see \link{GeM}
-\item \code{basicM} - A basic model for mosquito ecology: see \link{basicM}
-\item \code{RMdts} - A Discrete Time Macdonald model: see \link{RMdts}
+\item \code{\link{trivialMY}}  - the trivial module
+\item \code{\link{SI}} - an \emph{SI} compartmental model
+\item \code{\link{macdonald}} - an implementation of Macdonald's model
+\item \code{\link{GeM}} - A generalized Macdonald model
+\item \code{\link{basicM}} - A basic model for mosquito ecology
+\item \code{\link{RMdts}} - A Discrete Time Macdonald model
 }
 }
 
@@ -23,10 +23,10 @@ A List of Available Modules for the \strong{MY}-Component from \strong{\code{ram
 
 \code{ramp.library} \href{https://github.com/dd-harp/ramp.library}{source code} & \href{https://dd-harp.github.io/ramp.library}{github.io}
 \itemize{
-\item \code{SEI} - A compartmental model
-\item \code{BQ} - A behavioral state model with blood feeding, egg laying, and infection dynamics
-\item \code{BQm} - A behavioral state model with blood feeding & egg laying (\strong{M} only)
-\item \code{BRQS} - A behavioral state model with blood feeding, egg laying, resting, sugar feeding and infection dynamics
+\item \code{\link[ramp.library:SEI]{SEI}} - A compartmental model
+\item \code{\link[ramp.library:BQ]{BQ}} - A behavioral state model with blood feeding, egg laying, and infection dynamics
+\item \code{\link[ramp.library:BQm]{BQm}} - A behavioral state model with blood feeding & egg laying (\strong{M} only)
+\item \code{\link[ramp.library:BRQS]{BRQS}} - A behavioral state model with blood feeding, egg laying, resting, sugar feeding and infection dynamics
 }
 }
 

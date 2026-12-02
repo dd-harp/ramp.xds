@@ -89,7 +89,7 @@ any user-defined function. If so, the user should use `saveRDS` and
 
 - `F_shock`:
 
-  a shock function, \\(F_K(t,V_k)\\)
+  a shock function, \\(F_K(t,V_k n)\\)
 
 By default, `season_par`, `trend_par`, and `shock_par` configure
 constant-one forcing functions.
@@ -98,4 +98,5 @@ For the bionomic parameters, `f=q=Z=eggs=1`.
 
 ## See also
 
+[MY_module_list](https://dd-harp.github.io/ramp.xds/reference/MY_module_list.md),
 [make_MY_obj_trivial](https://dd-harp.github.io/ramp.xds/reference/make_MY_obj_trivial.md)

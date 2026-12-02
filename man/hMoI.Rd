@@ -84,3 +84,6 @@ some transmission does occur from the older infections:
 so the infectious density is \deqn{\left(c_2 x_2 + c_1 (x_1 - x_2)\right) H}
 }
 
+\seealso{
+\link{XH_module_list}
+}

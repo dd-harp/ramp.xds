@@ -204,6 +204,7 @@ that are found in each patch.
 
 \seealso{
 \itemize{
+\item \link{MY_module_list}
 \item Basic Setup: \link{make_MY_obj_SI}, \link{setup_MY_obj.SI}
 \item Dynamics: \link{dMYdt.SI}
 \item Parameters: \link{get_MY_pars.SI}, \link{change_MY_pars.SI}

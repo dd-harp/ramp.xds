@@ -117,5 +117,5 @@ distribution among aquatic habitats.
 }
 
 \seealso{
-\link{make_M_obj_basicM}, \link{setup_MY_obj.basicM}, \link{dMYdt.basicM}
+\link{MY_module_list}, \link{make_M_obj_basicM}, \link{setup_MY_obj.basicM}, \link{dMYdt.basicM}
 }

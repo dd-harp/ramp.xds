@@ -95,7 +95,7 @@
 #' [F_eggs.basicM] computes \eqn{G}, which is passed to [EggLaying] for
 #' distribution among aquatic habitats.
 #'
-#' @seealso [make_M_obj_basicM], [setup_MY_obj.basicM], [dMYdt.basicM]
+#' @seealso [MY_module_list], [make_M_obj_basicM], [setup_MY_obj.basicM], [dMYdt.basicM]
 #'
 #' @name basicM
 #' @rdname basicM

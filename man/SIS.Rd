@@ -180,6 +180,7 @@ Mass treatment is either:
 
 \seealso{
 \itemize{
+\item \link{XH_module_list}
 \item Basic Setup:  \link{make_XH_obj_SIS}, \link{setup_XH_obj.SIS}
 \item Dynamics: \link{dXHdt.SIS}, \link{Update_XHt.SIS}
 \item Parameters: \link{get_XH_pars.SIS}, \link{change_XH_pars.SIS}

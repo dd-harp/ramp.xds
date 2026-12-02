@@ -53,7 +53,7 @@
 #' that model is recovered by setting \eqn{\xi=0.}
 #'
 #' @references{\insertRef{SmithDL2013LarvalDynamics}{ramp.xds} }
-#' @seealso [make_L_obj_basicL], [setup_L_obj.basicL]
+#' @seealso [L_module_list], [make_L_obj_basicL], [setup_L_obj.basicL]
 #' @name basicL
 #' @rdname basicL
 NULL

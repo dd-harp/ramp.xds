@@ -9,8 +9,8 @@ A list of modules for the \strong{L} component
 \section{In \strong{\code{ramp.xds}}}{
 
 \itemize{
-\item \code{trivialL} - the trivial module: see \link{trivialL}
-\item \code{basicL} - a model of aquatic mosquito ecology with density-dependent mortality and delayed maturation: see \link{basicL}
+\item \code{\link{trivialL}} - the trivial module
+\item \code{\link{basicL}} - a model of aquatic mosquito ecology with density-dependent mortality and delayed maturation
 }
 }
 

@@ -194,6 +194,7 @@
 #' that are found in each patch.
 #'
 #' @seealso
+#' + [MY_module_list]
 #' 
 #' + Basic Setup: [make_MY_obj_SI], [setup_MY_obj.SI]
 #' + Dynamics: [dMYdt.SI]
