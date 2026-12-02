@@ -15,7 +15,7 @@ parse_L_terms(xds_obj, s = 1)
 an \strong{\code{xds}} model object
 }
 \description{
-Pull the stored values of the
-alpha and eta.
+Pull the stored values of alpha and eta per modeled habitat.
+Both terms are per physical copy.
 }
 \keyword{internal}

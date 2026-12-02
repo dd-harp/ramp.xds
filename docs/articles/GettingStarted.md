@@ -111,18 +111,17 @@ for its names.
 \
 [`names`](https://rdrr.io/r/base/names.html)`(``model``)`
 
-    ##  [1] "membership"         "nPatches"           "nHabitats"         
-    ##  [4] "nStrata"            "nVectorSpecies"     "nHostSpecies"      
-    ##  [7] "model_name"         "xds"                "xde"               
-    ## [10] "frame"              "forced_by"          "patches"           
-    ## [13] "habitats"           "terms"              "blood_feeding_obj" 
-    ## [16] "import_obj"         "transmission_obj"   "env_het_obj"       
-    ## [19] "XHname"             "XH_obj"             "MYname"            
-    ## [22] "MY_obj"             "Lname"              "L_obj"             
-    ## [25] "variables"          "nOtherVariables"    "V_obj"             
-    ## [28] "resources_obj"      "forcing_obj"        "health_obj"        
-    ## [31] "vector_control_obj" "outputs"            "analysis"          
-    ## [34] "max_ix"
+    ##  [1] "nPatches"           "nHabitats"          "nStrata"           
+    ##  [4] "nVectorSpecies"     "nHostSpecies"       "model_name"        
+    ##  [7] "xds"                "xde"                "frame"             
+    ## [10] "forced_by"          "patches"            "habitats"          
+    ## [13] "terms"              "blood_feeding_obj"  "import_obj"        
+    ## [16] "transmission_obj"   "env_het_obj"        "XHname"            
+    ## [19] "XH_obj"             "MYname"             "MY_obj"            
+    ## [22] "Lname"              "L_obj"              "variables"         
+    ## [25] "nOtherVariables"    "V_obj"              "resources_obj"     
+    ## [28] "forcing_obj"        "health_obj"         "vector_control_obj"
+    ## [31] "outputs"            "analysis"           "max_ix"
 
 The \\(19^{th}\\) item is `XHname`:
 

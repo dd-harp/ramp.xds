@@ -19,8 +19,14 @@ F_emerge(t, y, xds_obj, s)
 a \link{numeric} vector of length \code{nHabitats}
 }
 \description{
-Return adult female mosquito emergence per habitat.
-This is a rate for differential equations or a number for discrete-time systems.
+\describe{
+\item{\eqn{\alpha} or \code{alpha}}{the number of adults emerging from each aquatic habitat, per day}
+}
+Compute the number of emergent adults per aquatic habitat as:
+\itemize{
+\item a daily rate for differential equations
+\item a number for discrete-time systems
+}
 }
 \note{
 Dispatch on the module object at \code{xds_obj$L_obj[[s]]}.

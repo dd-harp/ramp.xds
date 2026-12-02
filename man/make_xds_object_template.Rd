@@ -8,8 +8,9 @@ make_xds_object_template(
   xds = "xde",
   frame = "full",
   nPatches = 1,
-  membership = 1,
-  residence = 1
+  residence = 1,
+  habitat_membership = 1,
+  habitat_multiplicity = 1
 )
 }
 \arguments{
@@ -19,9 +20,11 @@ make_xds_object_template(
 
 \item{nPatches}{is the number of patches}
 
-\item{membership}{the patch where each aquatic habitat is found}
-
 \item{residence}{the patch where each stratum resides}
+
+\item{habitat_membership}{the patch where each modeled aquatic habitat is found}
+
+\item{habitat_multiplicity}{the number of habitat replicates}
 }
 \value{
 an \strong{\code{xds}} model object
@@ -41,7 +44,7 @@ core objects used by \strong{\code{ramp.xds}}.
 Second, the function sets the values of the \strong{structural parameters}:
 \itemize{
 \item \strong{\code{nPatches}} or \eqn{N_p} is the number of patches
-\item \strong{\code{nHabitats}} or \eqn{N_q}, the number of aquatic habitats, is set to \code{length(membership)}
+\item \strong{\code{nHabitats}} or \eqn{N_q}, the number of modeled aquatic habitats, is set to \code{length(habitat_membership)}
 \item \strong{\code{nStrata}} or \eqn{N_h}, the number of human/host population strata, is set to \code{length(residence)}
 \item \strong{\code{nVectorSpecies}} or \eqn{N_s}, the number of vector species is set to 1;
 \item \strong{\code{nHostSpecies}} or \eqn{N_i}, the number of host species is set to 1;

@@ -4,12 +4,12 @@
 \alias{make_habitat_matrix}
 \title{Make the habitat matrix}
 \usage{
-make_habitat_matrix(nPatches, membership)
+make_habitat_matrix(nPatches, habitat_membership)
 }
 \arguments{
 \item{nPatches}{the number of patches}
 
-\item{membership}{a habitat vector (see \link{habitat_vector})}
+\item{habitat_membership}{a habitat vector (see \link{habitat_vector})}
 }
 \value{
 the habitat matrix
@@ -20,8 +20,8 @@ Make the habitat matrix \eqn{(\mathbf{N})} from the habitat vector.
 \section{Habitat Vector}{
 
 
-A habitat vector \eqn{(V)} indexes
-the patches where each aquatic habitat can be found.
+A \code{habitat_membership} vector \eqn{(V)} indexes
+the patches where each modeled aquatic habitat can be found.
 
 If the \eqn{i^{th}}
 habitat is located in the \eqn{j^{th}} patch, then \eqn{V_i = j.}

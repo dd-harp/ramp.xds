@@ -1,6 +1,7 @@
 # Compute adult mosquito emergence for `basicL` (**L**)
 
-Return adult female mosquito emergence per habitat.
+Return adult female mosquito emergence per modeled habitat, per physical
+copy.
 
 ## Usage
 
@@ -34,8 +35,9 @@ a [numeric](https://rdrr.io/r/base/numeric.html) vector of length
 
 ## Emergence
 
-The emergence rate of adult female mosquitoes from each habitat is
-computed by F_emerge.basicL: \$\$\alpha = \psi e^{-\xi L} L\$\$
+The per-copy emergence rate of adult female mosquitoes from each modeled
+habitat is computed by F_emerge.basicL: \$\$\alpha = \psi e^{-\xi L}
+L\$\$
 
 ## See also
 

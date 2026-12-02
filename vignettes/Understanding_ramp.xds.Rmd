@@ -112,7 +112,7 @@ Each model has several parameters that describe the structure of a model:
 
 + Immature Mosquitoes are found in **Aquatic Habitats.** A parameter `pars$nHabitats` is the number of distinct aquatic habitats in a model. Additional information is needed to configure the model for *egg laying* (see below):  
 
-    - a `membership` vector is required: the $i^{th}$ element of the membership matrix, $\cal N,$ identifies the patch to which it belongs. 
+    - a `habitat_membership` vector is required: its $i^{th}$ element identifies the patch containing the $i^{th}$ modeled habitat.
 
     - a `searchQ` vector is required: the $i^{th}$ element gives the habitat *search weight* to compute the egg laying matrix, $\cal U$
 
@@ -177,8 +177,7 @@ If `nPatches`$>1$ or if `nStrata`$>1$, then it is necessary to supply some addit
 
 A description of the locations of aquatic habitats and a *model* for **egg laying** and **emergence.** 
 
-+ A *membership* vector must be provided: the $i^{th}$ element is the index of the patch where the habitat is found 
++ A *habitat_membership* vector must be provided: the $i^{th}$ element is the index of the patch where the modeled habitat is found.
 
 + A *search* vector must be provided: the $i^{th}$ element is the index of the patch where the habitat is found 
-
 

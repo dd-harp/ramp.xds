@@ -1,6 +1,12 @@
-# Get the habitat membership vector
+# Get habitats
 
-Inspect the habitat membership vector.
+Get the stored information about habitats, including
+
+- the habitat membership vector
+
+- habitat multiplicity
+
+- habitat features
 
 ## Usage
 
@@ -16,8 +22,4 @@ get_habitats(xds_obj)
 
 ## Value
 
-the patch membership for aquatic habitats, a numeric vector
-
-## See also
-
-[habitat_vector](https://dd-harp.github.io/ramp.xds/reference/habitat_vector.md)
+a list with stored habitat information

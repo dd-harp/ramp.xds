@@ -121,13 +121,13 @@ for a vocabulary guide.
 - [xds_info_egg_laying](https://dd-harp.github.io/ramp.xds/reference/egg_laying.md)
   – egg laying
 
-- [xds_info_emergence](https://dd-harp.github.io/ramp.xds/reference/xds_info_emergence.md)
+- [xds_info_emergence](https://dd-harp.github.io/ramp.xds/reference/emerging_adults.md)
   – emergence
 
 - [xds_info_aquatic_habitats](https://dd-harp.github.io/ramp.xds/reference/xds_info_aquatic_habitats.md)
   – aquatic habitats
 
-- [xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_habitat.md)
+- [xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md)
   – habitat search weights
 
 - [xds_info_available_habitats](https://dd-harp.github.io/ramp.xds/reference/habitat_availability.md)

@@ -4,12 +4,14 @@
 \alias{F_available_habitat}
 \title{Compute habitat availability}
 \usage{
-F_available_habitat(habitat_matrix, search_weights)
+F_available_habitat(habitat_matrix, search_weights, habitat_multiplicity = 1)
 }
 \arguments{
 \item{habitat_matrix}{the membership matrix, \eqn{N}}
 
-\item{search_weights}{the habitat search weights, \eqn{w}}
+\item{search_weights}{the per-habitat search weights, \eqn{w}}
+
+\item{habitat_multiplicity}{the number of habitat replicates}
 }
 \value{
 a \link{vector} describing habitat availability, \eqn{Q}, of length \code{nPatches}
@@ -20,7 +22,8 @@ This function computes habitat availability.
 \details{
 The availability of the habitats that we have defined in the model, denoted \eqn{Q}, sums search weights, \eqn{w}, by patch
 using the habitat membership matrix, \eqn{N}, and we can compute
-\deqn{Q = {N} \cdot w.}
+\deqn{Q = {N} \cdot (m \odot w),}
+where \code{m} is habitat multiplicity and \code{w} is the per-habitat search weight.
 }
 \seealso{
 This function is called by \link{update_all_available_water}

@@ -1438,25 +1438,39 @@ Aquatic habitats and egg laying
 
   Egg Laying in **`ramp.xds`**
 
-- [`xds_info_emergence`](https://dd-harp.github.io/ramp.xds/reference/xds_info_emergence.md)
-  :
-
-  Emergence in **`ramp.xds`**
+- [`emerging_adults`](https://dd-harp.github.io/ramp.xds/reference/emerging_adults.md)
+  [`xds_info_emergence`](https://dd-harp.github.io/ramp.xds/reference/emerging_adults.md)
+  : Adult Mosquito Emergence
 
 - [`setup_egg_laying_interface()`](https://dd-harp.github.io/ramp.xds/reference/setup_egg_laying_interface.md)
   : Setup the Habitat Interface for Egg Laying and Emergence
 
 - [`get_habitats()`](https://dd-harp.github.io/ramp.xds/reference/get_habitats.md)
-  : Get the habitat membership vector
+  : Get habitats
+
+- [`get_habitat_membership()`](https://dd-harp.github.io/ramp.xds/reference/get_habitat_membership.md)
+  : Get habitat membership
 
 - [`get_habitat_matrix()`](https://dd-harp.github.io/ramp.xds/reference/get_habitat_matrix.md)
   : Get habitat matrix, \\(N\\)
+
+### Habitat Multiplicity
+
+- [`habitat_multiplicity`](https://dd-harp.github.io/ramp.xds/reference/habitat_multiplicity.md)
+  : Habitat Multiplicity
+- [`get_habitat_multiplicity()`](https://dd-harp.github.io/ramp.xds/reference/get_habitat_multiplicity.md)
+  : Get habitat multiplicity
+- [`change_habitat_multiplicity()`](https://dd-harp.github.io/ramp.xds/reference/change_habitat_multiplicity.md)
+  : Change habitat multiplicity
 
 ### Habitat Search Weights
 
 Searching for Habitats
 
-- [`xds_info_search_weights_habitat`](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_habitat.md)
+- [`searching_for_habitats`](https://dd-harp.github.io/ramp.xds/reference/searching_for_habitats.md)
+  : Searching for Aquatic Habitats
+- [`habitat_search_weights`](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md)
+  [`xds_info_search_weights_habitat`](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md)
   : Habitat Search Weights
 - [`setup_habitat_search_weights()`](https://dd-harp.github.io/ramp.xds/reference/setup_habitat_search_weights.md)
   : Set up habitat search weights
@@ -1595,7 +1609,8 @@ The ports for resources
 - [`habitat_availability`](https://dd-harp.github.io/ramp.xds/reference/habitat_availability.md)
   [`xds_info_available_habitats`](https://dd-harp.github.io/ramp.xds/reference/habitat_availability.md)
   : Available habitats
-- [`xds_info_search_weights_habitat`](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_habitat.md)
+- [`habitat_search_weights`](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md)
+  [`xds_info_search_weights_habitat`](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md)
   : Habitat Search Weights
 - [`xds_info_available_sugar`](https://dd-harp.github.io/ramp.xds/reference/xds_info_available_sugar.md)
   : Sugar Availability

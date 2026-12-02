@@ -5,7 +5,7 @@ This function computes habitat availability.
 ## Usage
 
 ``` r
-F_available_habitat(habitat_matrix, search_weights)
+F_available_habitat(habitat_matrix, search_weights, habitat_multiplicity = 1)
 ```
 
 ## Arguments
@@ -16,7 +16,11 @@ F_available_habitat(habitat_matrix, search_weights)
 
 - search_weights:
 
-  the habitat search weights, \\(w\\)
+  the per-habitat search weights, \\(w\\)
+
+- habitat_multiplicity:
+
+  the number of habitat replicates
 
 ## Value
 
@@ -28,7 +32,8 @@ availability, \\(Q\\), of length `nPatches`
 The availability of the habitats that we have defined in the model,
 denoted \\(Q\\), sums search weights, \\(w\\), by patch using the
 habitat membership matrix, \\(N\\), and we can compute \$\$Q = {N} \cdot
-w.\$\$
+(m \odot w),\$\$ where `m` is habitat multiplicity and `w` is the
+per-habitat search weight.
 
 ## See also
 

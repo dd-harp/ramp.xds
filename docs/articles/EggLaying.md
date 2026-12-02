@@ -13,20 +13,32 @@
 
 The **ML**-interface handles aquatic habitats, including egg laying by
 adult mosquitoes and emergence from aquatic habitats. During basic
-setup, the interface is configured by passing a habitat membership
-vector, which gives the index of the patch in which each habitat is
-found.
+setup, the interface is configured by passing a `habitat_membership`
+vector, which gives the index of the patch in which each modeled habitat
+is found. `habitat_multiplicity` optionally specifies how many identical
+physical habitats each modeled habitat represents.
 
-From the membership vector, the software creates and stores the *habitat
-matrix* \\(\mathbf N\\): if the \\(i^{th}\\) habitat is in the
+For example, one modeled habitat in patch 1 can represent three
+identical physical habitats, while a second modeled habitat in patch 2
+represents one:
+
+\
+`model`` ``<-`` `[`xds_setup`](https://dd-harp.github.io/ramp.xds/reference/xds_setup.md)`(`\
+`  nPatches ``=`` ``2``,`\
+`  habitat_membership ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``,`\
+`  habitat_multiplicity ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``3``, ``1``)`\
+`)`
+
+From the habitat_membership vector, the software creates and stores the
+*habitat matrix* \\(\mathbf N\\): if the \\(i^{th}\\) habitat is in the
 \\(j^{th}\\) patch then the \\(i,j^{th}\\) element of \\(\textbf{N}\\)
 is 1, and otherwise it is zero.
 
 For example:
 
 \
-`membership`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``,``1``,``1``,``2``,``2``)`\
-`ramp.xds``::`[`make_habitat_matrix`](https://dd-harp.github.io/ramp.xds/reference/make_habitat_matrix.md)`(``3``, ``membership``)`` ``->`` ``N`\
+`habitat_membership`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``,``1``,``1``,``2``,``2``)`\
+`ramp.xds``::`[`make_habitat_matrix`](https://dd-harp.github.io/ramp.xds/reference/make_habitat_matrix.md)`(``3``, ``habitat_membership``)`` ``->`` ``N`\
 `N`
 
     ##      [,1] [,2] [,3] [,4] [,5]
@@ -36,8 +48,8 @@ For example:
 
 Sums are done as dot products: for example, emerging adults from the
 habitats (\\(\alpha\\)) are aggregated by patch and added to the adult
-mosquito population. \\\[\Lambda = \mathbf{N} \cdot \alpha\\\] The
-**MY** component uses \\(\Lambda\\) to model recruitment.
+mosquito population. \\\[\Lambda = \mathbf{N} \cdot (m \odot \alpha)\\\]
+The **MY** component uses \\(\Lambda\\) to model recruitment.
 
 ## Searching
 
@@ -125,3 +137,36 @@ each patch among all the habitats.
     ## [3,]  0.7  0.0    0
     ## [4,]  0.0  0.2    0
     ## [5,]  0.0  0.8    0
+
+### Habitat Multiplicity
+
+To test habitat multiplicity, we set up a simple model with two
+identical habitats in patch 1, computed independently and two identical
+habitats in patch 2, computed as a class with multiplicity 2.
+
+\
+`hm`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``,``1``,``2``)`\
+`mod`` ``<-`` `[`xds_setup_mosy`](https://dd-harp.github.io/ramp.xds/reference/xds_setup_mosy.md)`(``Lname``=``"basicL"``, MYname ``=`` ``"SI"``, nPatches ``=`` ``2``, habitat_membership ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``,``1``,``2``)``, habitat_multiplicity ``=`` ``hm``, searchQ ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``1``, ``1``)``)`\
+`mod`` ``<-`` `[`xds_solve`](https://dd-harp.github.io/ramp.xds/reference/xds_solve.md)`(``mod``)`
+
+We set G to an arbitrary number and use \\(\mathbf U\\) to distribute
+them, and we see that they all get the same number of eggs:
+
+\
+`G`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(``10``, ``2``)`\
+`U`` ``<-`` ``mod``$``habitats``$``laying_matrix``[[``1``]``]`\
+`eta`` ``<-`` ``U`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``G`\
+`eta`
+
+    ##      [,1]
+    ## [1,]    5
+    ## [2,]    5
+    ## [3,]    5
+
+the sum of eggs laid in the patches is the sum of the eggs laid in the
+habitats.
+
+\
+[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`sum`](https://rdrr.io/r/base/sum.html)`(``G``)`` ``-`` `[`sum`](https://rdrr.io/r/base/sum.html)`(``eta``*``hm``)``)`` ``<`` ``1e-6`
+
+    ## [1] TRUE

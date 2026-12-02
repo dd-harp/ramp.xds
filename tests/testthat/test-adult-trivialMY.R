@@ -22,7 +22,7 @@ test_that("trivialMY preserves its constructor and limits legacy dispatch", {
 })
 
 test_that("trivialMY aliases create equivalent canonical models", {
-  args <- list(nPatches=2, membership=1:2, residence=1:2, Lname="basicL",
+  args <- list(nPatches=2, habitat_membership=1:2, residence=1:2, Lname="basicL",
                MYoptions=list(f=c(0.2, 0.3), q=c(0.5, 0.8), Z=c(2, 4), eggs=c(10, 20)))
   model <- do.call(xds_setup, c(list(MYname="trivialMY"), args))
   expect_no_warning(compat <- do.call(xds_setup, c(list(MYname="trivial"), args)))

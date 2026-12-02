@@ -17,7 +17,15 @@ compute_eggs_laid(t, y, xds_obj)
 an \strong{\code{xds}} model object
 }
 \description{
-Computes eggs laid in aquatic habitats.
+\describe{
+\item{\eqn{\eta} or \code{eta}}{eggs laid, per habitat}
+}
+
+Compute \eqn{\eta}:
+\itemize{
+\item for discrete time systems, the number of eggs laid in each aquatic habitat on a day
+\item for differential equations, the rate that eggs are laid in each aquatic habitat, per day
+}
 }
 \seealso{
 \link{compute_eggs_laid}

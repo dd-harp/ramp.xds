@@ -1,13 +1,14 @@
 # The habitat vector
 
-Each aquatic habitat is located in a patch.
+Each modeled aquatic habitat is located in a patch and can represent
+multiple identical physical habitats through `habitat_multiplicity`.
 
 The habitat vector is passed to a basic setup function through the
-argument `membership`.
+argument `habitat_membership`.
 
-- `membership` is a vector of positive integers
+- `habitat_membership` is a vector of positive integers
 
-- `nHabitats <- length(membership)`
+- `nHabitats <- length(habitat_membership)`
 
 ## Note
 
@@ -15,8 +16,8 @@ Information about patch locations is stored in the *habitat vector.*
 
 ## Habitat Vector
 
-A habitat vector \\((V)\\) indexes the patches where each aquatic
-habitat can be found.
+A `habitat_membership` vector \\((V)\\) indexes the patches where each
+modeled aquatic habitat can be found.
 
 If the \\(i^{th}\\) habitat is located in the \\(j^{th}\\) patch, then
 \\(V_i = j.\\)

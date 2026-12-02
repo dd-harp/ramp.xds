@@ -4,16 +4,12 @@
 \alias{F_eta}
 \title{Egg Laying in Habitats}
 \usage{
-F_eta(eggs_laid, U_matrix, Q, Qall)
+F_eta(eggs_laid, U_matrix)
 }
 \arguments{
-\item{eggs_laid}{the number of eggs laid in each patch, a vector of length \code{nPatches}}
+\item{eggs_laid}{the number of eggs laid in habitats in each patch, a vector of length \code{nPatches}}
 
 \item{U_matrix}{the egg laying matrix}
-
-\item{Q}{larval habitat availability}
-
-\item{Qall}{total availability}
 }
 \value{
 a \link{vector}, \eqn{\eta} where \eqn{\left|\eta\right|=}\code{nHabitats}

@@ -2,14 +2,19 @@
 
 Aquatic habitats are distributed among patches on a landscape.
 
-- `membership`:
+- `habitat_membership`:
 
   the [habitat
   vector](https://dd-harp.github.io/ramp.xds/reference/habitat_vector.md)
 
+- `habitat_multiplicity`:
+
+  the number of identical physical habitats represented by each modeled
+  habitat
+
 - `nHabitats`:
 
-  the number of habitats (`length(membership)`)
+  the number of modeled habitats (`length(habitat_membership)`)
 
 - `search_weights` or \\(w\\):
 
@@ -17,8 +22,8 @@ Aquatic habitats are distributed among patches on a landscape.
 
 ## Habitat Vector
 
-A habitat vector \\((V)\\) indexes the patches where each aquatic
-habitat can be found.
+A `habitat_membership` vector \\((V)\\) indexes the patches where each
+modeled aquatic habitat can be found.
 
 If the \\(i^{th}\\) habitat is located in the \\(j^{th}\\) patch, then
 \\(V_i = j.\\)
@@ -70,6 +75,8 @@ given by:
 \$\$\zeta = \frac{\textstyle{Q}}{\textstyle{Q+W+O}}\$\$
 
 **Laying in Habitats** — eggs laid in habitats are distributed by the
-laying matrix \\((\mathbf{U})\\).
+laying matrix \\((\mathbf{U})\\). Each modeled habitat receives the eggs
+for one physical copy; its total contribution across all copies is its
+multiplicity times that per-copy amount.
 
 \$\$\eta = \mathbf{U} \cdot \zeta G \$\$

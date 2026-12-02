@@ -4,12 +4,14 @@
 \alias{setup_habitats}
 \title{Set up the aquatic habitats}
 \usage{
-setup_habitats(xds_obj, membership)
+setup_habitats(xds_obj, habitat_membership, habitat_multiplicity)
 }
 \arguments{
 \item{xds_obj}{an \strong{\code{xds}} model object}
 
-\item{membership}{a vector of counting numbers}
+\item{habitat_membership}{a vector of positive integer patch indices}
+
+\item{habitat_multiplicity}{the number of habitat replicates}
 }
 \value{
 an \strong{\code{xds}} model object
@@ -18,14 +20,14 @@ an \strong{\code{xds}} model object
 Set up a part of the \code{xds} object that defines the interface for egg laying.
 }
 \details{
-Store the habitat vector, set up the habitat matrix, and initialize
-the laying matrix list.
+Store habitat membership and multiplicity, set up the habitat matrix,
+and initialize the laying matrix list.
 }
 \section{Habitat Vector}{
 
 
-A habitat vector \eqn{(V)} indexes
-the patches where each aquatic habitat can be found.
+A \code{habitat_membership} vector \eqn{(V)} indexes
+the patches where each modeled aquatic habitat can be found.
 
 If the \eqn{i^{th}}
 habitat is located in the \eqn{j^{th}} patch, then \eqn{V_i = j.}

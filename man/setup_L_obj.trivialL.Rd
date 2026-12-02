@@ -5,14 +5,12 @@
 \alias{setup_L_obj.trivial}
 \title{Set up the module object for \code{trivialL} (\strong{L})}
 \usage{
-\method{setup_L_obj}{trivialL}(Lname, membership, xds_obj, options = list(), s = 1)
+\method{setup_L_obj}{trivialL}(Lname, xds_obj, options = list(), s = 1)
 
-\method{setup_L_obj}{trivial}(Lname, membership, xds_obj, options = list(), s = 1)
+\method{setup_L_obj}{trivial}(Lname, xds_obj, options = list(), s = 1)
 }
 \arguments{
 \item{Lname}{the class name of the \strong{L} module}
-
-\item{membership}{the habitats' patch membership vector}
 
 \item{xds_obj}{an \strong{\code{xds}} model object}
 

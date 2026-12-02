@@ -312,8 +312,8 @@ parse_bionomics <- function(xds_obj, s=1) {
 
 #' @title Pull L Terms
 #'
-#' @description Pull the stored values of the
-#' alpha and eta.
+#' @description Pull the stored values of alpha and eta per modeled habitat.
+#' Both terms are per physical copy.
 #'
 #' @param xds_obj an **`xds`** model object
 #' @param s vector species index

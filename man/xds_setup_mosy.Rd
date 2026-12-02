@@ -8,7 +8,8 @@ xds_setup_mosy(
   MYname = "basicM",
   Lname = "basicL",
   nPatches = 1,
-  membership = 1,
+  habitat_membership = 1,
+  habitat_multiplicity = 1,
   HPop = 1000,
   searchQ = list(),
   MYoptions = list(),
@@ -25,7 +26,9 @@ xds_setup_mosy(
 
 \item{nPatches}{the number of patches}
 
-\item{membership}{the habitat membership vector or \link{habitat_vector}}
+\item{habitat_membership}{the habitat membership vector or \link{habitat_vector}}
+
+\item{habitat_multiplicity}{the number of habitat replicates}
 
 \item{HPop}{the initial human population density for each stratum}
 
@@ -94,14 +97,16 @@ Set parameter values and initial conditions using setup options (named lists):
 Set up the model structure:
 \itemize{
 \item \code{nPatches} - the number of patches (see \link{xds_info_patch_dynamics})
-\item \code{membership} - the habitat membership vector (see \link{habitat_vector})
+\item \code{habitat_membership} - the habitat membership vector (see \link{habitat_vector})
+\item \code{habitat_multiplicity} - the number of identical physical habitats represented by each modeled habitat
+A scalar value is repeated for all modeled habitats; the default is one.
 }
 
 During setup:
 \itemize{
-\item The structural parameter \code{nHabitats} is set to \code{length(membership)}
+\item The structural parameter \code{nHabitats} is set to \code{length(habitat_membership)}
 \item The structural parameter \code{nStrata} is set to \code{nPatches}
-\item \code{nPatches} is checked and set to \code{max(membership, nPatches)}
+\item \code{nPatches} is checked and set to \code{max(habitat_membership, nPatches)}
 \item \code{nVectorSpecies}\eqn{=1}
 }
 }

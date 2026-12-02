@@ -48,20 +48,20 @@ The model `5-3-4` is designed to illustrate some important features of the frame
 
 ## Encoding Structural Information
 
-Basic location information can be encoded in vectors. One vector, called the habitat membership vector or `membership`, holds information about the location of habitats. Another vector, called  
+Basic location information can be encoded in vectors. One vector, called `habitat_membership`, holds information about the location of habitats. Another vector, called
 the strata residency vector or `residence`, encodes the information about where people live.  
 
-For the aquatic habitats, the habitat membership vector is an ordered list of the index of patches where the habitats are found:
+For the aquatic habitats, `habitat_membership` is an ordered list of the patch indices where the habitats are found:
 
-```{r habitat membership vector}
-membership = c(1,1,1,2,2)
-membership
+```{r habitat-membership-vector}
+habitat_membership = c(1,1,1,2,2)
+habitat_membership
 ```
 
-The number of habitats, $n_q$ or `nHabitats`, is the length of the membership matrix:
+The number of modeled habitats, $n_q$ or `nHabitats`, is the length of `habitat_membership`:
 
 ```{r nHabitats}
-nHabitats = length(membership)
+nHabitats = length(habitat_membership)
 nHabitats
 ```
 
@@ -101,7 +101,7 @@ For computation, `ramp.xds` uses an $n_p \times n_q$ matrix called $N.$ It is sp
 The matrix is created by a function `make_habitat_matrix`:
 
 ```{r make_habitat_matrix}
-habitat_matrix = make_habitat_matrix(nPatches, membership)
+habitat_matrix = make_habitat_matrix(nPatches, habitat_membership)
 habitat_matrix
 ```
 The habitat matrix is used to sum quantities in habitats up to patches. For example, the number of habitats per patch is ${N} \cdot 1$, where $1$ is a vector of 1's:
@@ -240,7 +240,7 @@ phi <- rep(1/8, nHabitats)
 theta <- c(1/10, 1/20, 1/40, 1/100, 1/10) 
 
 L_obj = make_L_obj_basicL(nHabitats, psi=psi, phi=phi, theta = theta)
-L_obj$membership = membership
+L_obj$habitat_membership = habitat_membership
 ```
 
 
@@ -376,11 +376,13 @@ A user only needs to know how to encode the information and what information to 
     
     - `dde` uses `deSolve:dde` for delay differential equations 
 
-+ the next three arguments are `nPatches` and `membership` and `residence`, as explained above. 
++ the next three arguments are `nPatches` and `habitat_membership` and `residence`, as explained above.
 
 
 ```{r}
-xds_obj = make_xds_object_template("xde", "full", nPatches, membership, residence)
+xds_obj = make_xds_object_template(
+  "xde", "full", nPatches, residence, habitat_membership
+)
 ```
 
 After being set up:
@@ -389,7 +391,7 @@ After being set up:
 c(xds_obj$nHabitats, xds_obj$nPatches, xds_obj$nStrata)
 ```
 
-If we want to retrieve the membership matrix, we can call `get_habitat_matrix`
+If we want to retrieve the habitat matrix, we can call `get_habitat_matrix`.
 
 ```{r}
 get_habitat_matrix(xds_obj)
@@ -609,7 +611,7 @@ Xo = list(
 ```{r}
 xds_setup(MYname="macdonald", XHname="SIS", Lname="basicL", 
   nPatches = 3, HPop=c(10, 90, 100, 900), 
-  membership=c(1,1,1,2,2), 
+  habitat_membership=c(1,1,1,2,2),
   MYoptions=MYZo, Koptions=Kmatrix, XHoptions=Xo, Loptions = Lo,
   residence=c(2,2,3,3), searchB=searchWtsH, 
   TSoptions=TaR, searchQ = c(7,2,1,8,2)) -> mod534

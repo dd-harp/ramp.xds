@@ -10,7 +10,7 @@ test_that("test equilibrium with macdonald adults (DDE), hMoI humans, trivial", 
   nPatches <- 2
   residence <- c(1:2)
   nStrata <- length(residence)
-  membership <- c(1:2)
+  habitat_membership <- c(1:2)
 
   # parameters
   b <- 0.55
@@ -90,7 +90,7 @@ test_that("test equilibrium with macdonald adults (DDE), hMoI humans, trivial", 
 
   # parameters for exDE
   params <- xds_setup(MYname = "macdonald", MYoptions=MYo, Lname = "trivialL", Loptions=Lo, TSoptions = TaR, Koptions=K_matrix,
-                      XHname = "hMoI", XHoptions=Xo, HPop=H, membership=membership, nPatches=nPatches, residence=residence)
+                      XHname = "hMoI", XHoptions=Xo, HPop=H, habitat_membership=habitat_membership, nPatches=nPatches, residence=residence)
 
   steady_state_MY(Lambda, kappa, params, 1) -> ss
 

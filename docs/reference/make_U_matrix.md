@@ -1,6 +1,8 @@
 # Make the laying matrix
 
-Make the egg laying matrix \\((\mathbf {U})\\).
+Make the egg laying matrix \\((\mathbf {U})\\); each row gives the egg
+allocation for a habitat (or set of habitats, if habitat multiplicity is
+greater than 1)
 
 ## Usage
 
@@ -47,15 +49,16 @@ a vector that has summed \\(x\\) by patch, and
 Egg laying by adult mosquitoes was modeled as the outcome of *searching*
 for aquatic habitats.
 
-Each habitat is assigned a *search weight* \\((w).\\)
+Each modeled habitat is assigned a per-copy *search weight* \\((w)\\)
+and a multiplicity \\((m).\\)
 
-Habitat availability in a patch is the sum of the search weights of all
-the habitats in that patch.
+Habitat availability in a patch is the sum of the multiplicity-weighted
+search weights of all modeled habitats in that patch.
 
 Habitat availability \\((Q)\\) is computed using the habitat matrix
 \\((\mathbf{N})\\):
 
-\$\$Q = \mathbf{N}\cdot w\$\$
+\$\$Q = \mathbf{N}\cdot (m \odot w)\$\$
 
 - Patch emigration rates and egg laying rates by adult mosquitoes can be
   modeled as a functional response to habitat availability.
@@ -67,10 +70,13 @@ the adult mosquitoes in each patch among the aquatic habitats in that
 patch by relative availability.
 
 The algorithm is motivated by *searching* for aquatic habitat. Each
-habitat is assigned a *search weight* \\((w).\\) Habitat availability
-\\((Q)\\) sums the search weights by patch. Of the eggs laid in
-productive habitats in the \\(j^{th}\\) patch, the fraction laid in the
-\\(i^{th}\\) habitat is \\(w_i / Q_j.\\)
+modeled habitat is assigned a per-copy *search weight* \\((w)\\) and a
+multiplicity \\((m)\\), the number of habitat replicates.
+
+Habitat availability \\((Q)\\) sums multiplicity-weighted search weights
+by patch. Of the eggs laid in productive habitats in the \\(j^{th}\\)
+patch, the fraction laid in each physical copy of the \\(i^{th}\\)
+modeled habitat is \\(w_i / Q_j.\\)
 
 This is computed by constructing the laying matrix, \\(\mathbf U\\), an
 `nHabitats` \\(\times\\) `nPatches` matrix. To avoid division-by-zero
