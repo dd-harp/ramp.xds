@@ -88,3 +88,7 @@ The daily number of eggs laid per patch is `M*nu*eggsPerBatch`, where
 [F_eggs.RMdts](https://dd-harp.github.io/ramp.xds/reference/F_eggs.RMdts.md)
 returns this quantity before distribution among aquatic habitats by
 [EggLaying](https://dd-harp.github.io/ramp.xds/reference/EggLaying.md).
+
+## See also
+
+[MY_module_list](https://dd-harp.github.io/ramp.xds/reference/MY_module_list.md)

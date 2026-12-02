@@ -265,6 +265,8 @@ to distribute eggs among the habitats that are found in each patch.
 
 ## See also
 
+- [MY_module_list](https://dd-harp.github.io/ramp.xds/reference/MY_module_list.md)
+
 - Basic Setup:
   [make_MY_obj_SI](https://dd-harp.github.io/ramp.xds/reference/make_MY_obj_SI.md),
   [setup_MY_obj.SI](https://dd-harp.github.io/ramp.xds/reference/setup_MY_obj.SI.md)

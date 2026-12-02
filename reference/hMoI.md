@@ -99,3 +99,7 @@ The model assumes that younger infections are more infectious, but that
 some transmission does occur from the older infections: \$\$c_2 x_2 +
 c_1 (x_1 - x_2)\$\$ so the infectious density is \$\$\left(c_2 x_2 + c_1
 (x_1 - x_2)\right) H\$\$
+
+## See also
+
+[XH_module_list](https://dd-harp.github.io/ramp.xds/reference/XH_module_list.md)

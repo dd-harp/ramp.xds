@@ -190,6 +190,8 @@ stratum-level `HBR`.
 
 ## See also
 
+- [MY_module_list](https://dd-harp.github.io/ramp.xds/reference/MY_module_list.md)
+
 - Basic setup:
   [make_MY_obj_GeM](https://dd-harp.github.io/ramp.xds/reference/make_MY_obj_GeM.md),
   [setup_MY_obj.GeM](https://dd-harp.github.io/ramp.xds/reference/setup_MY_obj.GeM.md)

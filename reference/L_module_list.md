@@ -4,12 +4,12 @@ A list of modules for the **L** component
 
 ## In **`ramp.xds`**
 
-- `trivialL` - the trivial module: see
-  [trivialL](https://dd-harp.github.io/ramp.xds/reference/trivialL.md)
+- [`trivialL`](https://dd-harp.github.io/ramp.xds/reference/trivialL.md) -
+  the trivial module
 
-- `basicL` - a model of aquatic mosquito ecology with density-dependent
-  mortality and delayed maturation: see
-  [basicL](https://dd-harp.github.io/ramp.xds/reference/basicL.md)
+- [`basicL`](https://dd-harp.github.io/ramp.xds/reference/basicL.md) - a
+  model of aquatic mosquito ecology with density-dependent mortality and
+  delayed maturation
 
 ## In **`ramp.library`**
 

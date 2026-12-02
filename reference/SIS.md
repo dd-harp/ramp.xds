@@ -207,6 +207,8 @@ Mass treatment is either:
 
 ## See also
 
+- [XH_module_list](https://dd-harp.github.io/ramp.xds/reference/XH_module_list.md)
+
 - Basic Setup:
   [make_XH_obj_SIS](https://dd-harp.github.io/ramp.xds/reference/make_XH_obj_SIS.md),
   [setup_XH_obj.SIS](https://dd-harp.github.io/ramp.xds/reference/setup_XH_obj.SIS.md)

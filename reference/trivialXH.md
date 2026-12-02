@@ -160,3 +160,7 @@ because this module has no infection states.
 - `get_XH_pars` — the `trivialXH` method returns all the parameters
 
 - `change_XH_pars` — change parameters by name
+
+## See also
+
+[XH_module_list](https://dd-harp.github.io/ramp.xds/reference/XH_module_list.md)

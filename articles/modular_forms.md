@@ -222,7 +222,7 @@ getS3method("dXHdt", "SIS")
     ##         })
     ##     })
     ## }
-    ## <bytecode: 0x5bf2142eee38>
+    ## <bytecode: 0x563c62a45d38>
     ## <environment: namespace:ramp.xds>
 
 Derivatives for the mosquito ecology and “SI” model are computed by
@@ -251,7 +251,7 @@ getS3method("dMYdt", "SI")
     ##         })
     ##     })
     ## }
-    ## <bytecode: 0x5bf214caf498>
+    ## <bytecode: 0x563c6346a190>
     ## <environment: namespace:ramp.xds>
 
 The term \\\Lambda\\ is passed from the forcing function
@@ -277,5 +277,5 @@ getS3method("F_emerge", "trivialL")
     ##             F_shock(t, V_k))
     ##     })
     ## }
-    ## <bytecode: 0x5bf214e80258>
+    ## <bytecode: 0x563c63638f60>
     ## <environment: namespace:ramp.xds>

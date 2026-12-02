@@ -5,23 +5,23 @@ and **`ramp.library`**
 
 ## In **`ramp.xds`**
 
-- `trivialMY` - the trivial module: see
-  [trivialMY](https://dd-harp.github.io/ramp.xds/reference/trivialMY.md)
+- [`trivialMY`](https://dd-harp.github.io/ramp.xds/reference/trivialMY.md) -
+  the trivial module
 
-- `SI` - an *SI* compartmental model: see
-  [SI](https://dd-harp.github.io/ramp.xds/reference/SI.md)
+- [`SI`](https://dd-harp.github.io/ramp.xds/reference/SI.md) - an *SI*
+  compartmental model
 
-- `macdonald` - an implementation of Macdonald's model: see
-  [macdonald](https://dd-harp.github.io/ramp.xds/reference/macdonald.md)
+- [`macdonald`](https://dd-harp.github.io/ramp.xds/reference/macdonald.md) -
+  an implementation of Macdonald's model
 
-- `GeM` - A generalized Macdonald model: see
-  [GeM](https://dd-harp.github.io/ramp.xds/reference/GeM.md)
+- [`GeM`](https://dd-harp.github.io/ramp.xds/reference/GeM.md) - A
+  generalized Macdonald model
 
-- `basicM` - A basic model for mosquito ecology: see
-  [basicM](https://dd-harp.github.io/ramp.xds/reference/basicM.md)
+- [`basicM`](https://dd-harp.github.io/ramp.xds/reference/basicM.md) - A
+  basic model for mosquito ecology
 
-- `RMdts` - A Discrete Time Macdonald model: see
-  [RMdts](https://dd-harp.github.io/ramp.xds/reference/RMdts.md)
+- [`RMdts`](https://dd-harp.github.io/ramp.xds/reference/RMdts.md) - A
+  Discrete Time Macdonald model
 
 ## In **`ramp.library`**
 
