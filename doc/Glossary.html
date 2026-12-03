@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Glossary</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Glossary</h1>
+
+
+
+<p>This glossary defines the core terminology used in
+<strong><code>ramp.xds</code></strong>. Terms are grouped by theme. For
+functions related to a given concept, see
+<code>help.search(&quot;term&quot;, fields = &quot;concept&quot;)</code>.</p>
+<hr />
+<div id="model-structure" class="section level2">
+<h2>Model Structure</h2>
+<dl>
+<dt><strong>xds object</strong></dt>
+<dd>
+The central data structure in <strong><code>ramp.xds</code></strong>, an
+<code>R</code> list of class <code>xds_obj</code>. It holds the model
+components, parameters, initial values, outputs, and metadata needed to
+define and solve a dynamical system for malaria transmission. Built by
+<code>xds_setup()</code> and its wrappers.
+</dd>
+<dt><strong>Dynamical Component</strong></dt>
+<dd>
+Each component defines a set of state variables and dynamics to model a
+set of linked biological processes. There are three core components in
+an <strong><code>xds</code></strong> model and one optional component:
+<ul>
+<li>the human / host component (<strong>XH</strong>),</li>
+<li>the adult mosquito component (<strong>MY</strong>),</li>
+<li>the aquatic / immature mosquito component (<strong>L</strong>),
+and</li>
+<li>an optional component to compute other dynamic variables
+(<strong>V</strong>).</li>
+</ul>
+</dd>
+<dt><strong>Module</strong></dt>
+<dd>
+A specific implementation of a component. For example,
+<code>macdonald</code>, <code>GeRM</code>, and <code>SI</code> are
+modules for the MY component; <code>SIS</code> and <code>hMoI</code> are
+modules for the XH component. Each module is implemented as a set of S3
+methods dispatching on the module class name.
+</dd>
+<dt><strong>Patch</strong></dt>
+<dd>
+The basic spatial unit for mosquito ecology and transmission. A model
+has <code>nPatches</code> patches. Adult mosquitoes live in patches,
+which are connected by dispersal. Blood feeding, egg laying, and
+transmission are computed at the patch level.
+</dd>
+<dt><strong>Stratum</strong></dt>
+<dd>
+The basic unit of human / host population structure. A model has
+<code>nStrata</code> strata within each host species. Strata represent
+sub-populations that may differ in location, risk, age, or other
+attributes. Transmission exposure is computed for each stratum.
+</dd>
+<dt><strong>Habitat</strong></dt>
+<dd>
+The basic unit for immature mosquito ecology. A model has
+<code>nHabitats</code> modeled habitats, distributed across patches
+according to <code>habitat_membership</code>.
+<code>habitat_multiplicity</code> allows each modeled habitat to
+represent identical physical habitats. Immature mosquito populations
+develop in aquatic habitats: eggs are laid by adults that hatch into the
+first larval instar; there are four distinct instars before pupation;
+and adults emerge from the pupae.
+</dd>
+</dl>
+<hr />
+</div>
+<div id="adult-mosquito-bionomics" class="section level2">
+<h2>Adult Mosquito Bionomics</h2>
+<p>In the <strong>MY</strong> component, adult mosquito bionomic
+parameters include parameters that describe mosquito life-history traits
+that govern transmission potential, and the parasite’s extrinsic
+incubation period (EIP). In <strong><code>ramp.xds</code></strong>, we
+use a standard naming convention for core bionomic parameters, listed
+below</p>
+<dl>
+<dt><strong><span class="math inline">\(f\)</span> — blood feeding
+rate</strong></dt>
+<dd>
+The per-capita rate at which a mosquito takes blood meals per day.
+Together with <span class="math inline">\(q\)</span>, it determines the
+human blood feeding rate, the number of human blood meals, per mosquito,
+per day.
+</dd>
+<dt><strong><span class="math inline">\(q\)</span> — human blood feeding
+fraction</strong></dt>
+<dd>
+The fraction of blood meals taken on humans (as opposed to other
+vertebrate hosts).
+</dd>
+<dt><strong><span class="math inline">\(\nu\)</span> — oviposition
+rate</strong></dt>
+<dd>
+The number of egg batches laid in each patch, per mosquito, per day.
+Since the eggs are laid in a batch, another parameter sets the total
+number of eggs laid
+</dd>
+<dt><strong><span class="math inline">\(g\)</span> — mosquito mortality
+rate</strong></dt>
+<dd>
+The per-capita daily mortality rate of adult mosquitoes while in a
+patch. The daily survival probability is <span class="math inline">\(e^{-g}\)</span>.
+</dd>
+<dt><strong><span class="math inline">\(\sigma\)</span> — emigration
+rate</strong></dt>
+<dd>
+The per-capita daily rate at which mosquitoes leave a patch. Together
+with the dispersal kernel, <span class="math inline">\(\sigma\)</span>
+determines the spatial redistribution of mosquitoes.
+</dd>
+<dt><strong><span class="math inline">\(\mu\)</span> — emigration
+loss</strong></dt>
+<dd>
+The fraction of emigrating mosquitoes that are lost: it includes
+mortality conditioned on emigration, and loss of emigrating mosquitoes
+from the system.
+</dd>
+<dt><strong><span class="math inline">\(\tau\)</span> — extrinsic
+incubation period (EIP)</strong></dt>
+<dd>
+The time lag between the bite that infects a mosquito and the moment
+when it becomes infective.
+</dd>
+<dt><strong><span class="math inline">\(K\)</span> — mosquito dispersal
+matrix</strong></dt>
+<dd>
+A matrix that describes how mosquitoes move around with a standard form:
+the diagonal terms are , and the columns sum to .
+</dd>
+<dt><strong><span class="math inline">\(\Omega\)</span> — mosquito
+mortality matrix</strong></dt>
+<dd>
+A matrix that combines mortality and emigration to describe mosquito
+mortality and dispersal.
+</dd>
+<dt><strong><span class="math inline">\(\Upsilon\)</span> — mosquito
+survival through the EIP</strong></dt>
+<dd>
+A matrix describing survival and dispersal through a fixed EIP. It is
+used in delay differential to compute the proportion of mosquitoes that
+survive to become infectious.
+</dd>
+</dl>
+<hr />
+</div>
+<div id="transmission" class="section level2">
+<h2>Transmission</h2>
+<dl>
+<dt><strong>EIR — Entomological Inoculation Rate</strong></dt>
+<dd>
+The number of infectious bites received per person per unit time. The
+daily EIR (dEIR) is the per-day rate; the annual EIR (aEIR) integrates
+over a year. The EIR is the primary measure of transmission intensity
+from mosquitoes to humans. Use
+<code>help.search(&quot;EIR&quot;, fields = &quot;concept&quot;)</code> to find related
+functions.
+</dd>
+<dt><strong><span class="math inline">\(\beta\)</span> — blood feeding /
+mixing matrix</strong></dt>
+<dd>
+A matrix of dimension <code>nStrata</code> × <code>nPatches</code> that
+describes the distribution of bites from mosquitoes in each patch onto
+human strata. It reflects both the spatial distribution of humans and
+their relative attractiveness to mosquitoes.
+</dd>
+<dt><strong><span class="math inline">\(\kappa\)</span> — net
+infectiousness</strong></dt>
+<dd>
+The probability that a mosquito taking a blood meal on a human
+population becomes infected, averaged over all strata. Computed as a
+weighted sum of per-stratum infectiousness <span class="math inline">\(c_i\)</span> weighted by human population size.
+</dd>
+<dt><strong><span class="math inline">\(b\)</span> — mosquito-to-human
+transmission efficiency</strong></dt>
+<dd>
+The probability that an infectious bite results in a human infection.
+Also called the sporozoite transmission efficiency.
+</dd>
+<dt><strong><span class="math inline">\(c\)</span> — human-to-mosquito
+transmission efficiency</strong></dt>
+<dd>
+The probability that a mosquito becomes infected when taking a blood
+meal on an infectious human. Also called the gametocyte transmission
+efficiency.
+</dd>
+<dt><strong><span class="math inline">\(Z\)</span> — infective mosquito
+density</strong></dt>
+<dd>
+The density of infectious (sporozoite-positive) adult mosquitoes per
+patch. Combined with <span class="math inline">\(fq\)</span> and <span class="math inline">\(\beta\)</span>, <span class="math inline">\(Z\)</span> determines the EIR experienced by each
+human stratum.
+</dd>
+<dt><strong><span class="math inline">\(fqZ\)</span> — infective biting
+density</strong></dt>
+<dd>
+The product of the human biting rate (<span class="math inline">\(fq\)</span>) and the infective mosquito density
+(<span class="math inline">\(Z\)</span>), giving the rate of infectious
+bites per unit area per day in each patch.
+</dd>
+<dt><strong>FoI — Force of Infection</strong></dt>
+<dd>
+The per-capita rate at which susceptible humans become infected per unit
+time. The FoI depends on the EIR and the exposure model (Poisson,
+negative binomial, etc.).
+</dd>
+<dt><strong>local fraction</strong></dt>
+<dd>
+The fraction of bites in a patch that are on resident (non-travelling)
+humans, as opposed to visitors. Used to partition the EIR between local
+exposure and travel-related exposure.
+</dd>
+<dt><strong><span class="math inline">\(\delta\)</span> — time
+away</strong></dt>
+<dd>
+The fraction of time a population stratum spends outside the spatial
+domain represented by the patches.
+</dd>
+<dt><strong><span class="math inline">\(E_\delta\)</span> — travel
+EIR</strong></dt>
+<dd>
+The average daily EIR experienced by a population stratum while
+traveling.
+</dd>
+<dt><strong>travel malaria</strong></dt>
+<dd>
+Exposure to malaria acquired outside the modeled area, represented by
+time away and travel EIR.
+</dd>
+<dt><strong>malaria importation</strong></dt>
+<dd>
+Importation through resident travel or through infectious visitors who
+are bitten by mosquitoes.
+</dd>
+<dt><strong><span class="math inline">\(W_V\)</span> — visitor
+availability</strong></dt>
+<dd>
+The availability of non-resident humans to searching mosquitoes.
+</dd>
+<dt><strong><span class="math inline">\(\kappa_V\)</span> — visitor
+infectiousness</strong></dt>
+<dd>
+The probability that a mosquito becomes infected after blood feeding on
+a visitor.
+</dd>
+</dl>
+<hr />
+</div>
+<div id="epidemiology" class="section level2">
+<h2>Epidemiology</h2>
+<dl>
+<dt><strong>PR — Parasite Rate (Prevalence)</strong></dt>
+<dd>
+The proportion of the human population that is infected at a given time.
+Also called <em>Pf</em>PR when referring specifically to <em>Plasmodium
+falciparum</em>. Can be measured by microscopy (<code>true_pr</code>),
+PCR, or rapid diagnostic test.
+</dd>
+<dt><strong>aEIR — annual EIR</strong></dt>
+<dd>
+The EIR integrated or summed over a full year (365 days). A common
+summary statistic for transmission intensity.
+</dd>
+<dt><strong>AR — Attack Rate</strong></dt>
+<dd>
+The cumulative probability of infection over a given time period.
+Related to the FoI via the exposure model.
+</dd>
+</dl>
+<hr />
+</div>
+<div id="model-dynamics" class="section level2">
+<h2>Model Dynamics</h2>
+<dl>
+<dt><strong>xde — differential equation model</strong></dt>
+<dd>
+A model solved as a system of differential equations, either ordinary
+(<code>ode</code>) or delay (<code>dde</code>). Set via
+<code>xds_obj$xde</code>. Solved using routines from
+<code>deSolve</code>.
+</dd>
+<dt><strong>ode — ordinary differential equation</strong></dt>
+<dd>
+The default form of an <strong><code>xde</code></strong> model, where
+the right-hand side depends only on the current state.
+</dd>
+<dt><strong>dde — delay differential equation</strong></dt>
+<dd>
+An <strong><code>xde</code></strong> model in which the right-hand side
+depends on the state at earlier times, specifically at the lagged time
+<span class="math inline">\(t - \tau\)</span> where <span class="math inline">\(\tau\)</span> is the extrinsic incubation period
+(EIP). Used by modules such as <code>GeRM</code>.
+</dd>
+<dt><strong>dts — discrete time system</strong></dt>
+<dd>
+A model solved by iterating a map (difference equations) rather than
+integrating differential equations. Set via
+<code>xds_obj$xde = &quot;dts&quot;</code>. Used by the <code>RMdts</code> and
+<code>basicM_dts</code> modules.
+</dd>
+</dl>
+<hr />
+</div>
+<div id="forcing-exogenous-variables" class="section level2">
+<h2>Forcing &amp; Exogenous Variables</h2>
+<dl>
+<dt><strong>forcing</strong></dt>
+<dd>
+Exogenous (externally imposed) variation in model inputs, such as
+seasonal mosquito emergence driven by rainfall. Models can be forced via
+emergence (<code>Lambda</code>), the EIR (<code>eir</code>), or other
+mechanisms.
+</dd>
+<dt><strong>forcing function</strong></dt>
+<dd>
+A time-dependent function that specifies an input to a model.
+</dd>
+<dt><strong>seasonality</strong></dt>
+<dd>
+Periodic, typically annual, variation in transmission-relevant
+quantities such as mosquito emergence, rainfall, or EIR. Represented in
+<strong><code>ramp.xds</code></strong> via the <code>F_season</code>
+family of functions.
+</dd>
+<dt><strong>trend</strong></dt>
+<dd>
+A long-term directional change in a forcing variable, independent of
+seasonality. Represented via the <code>F_trend</code> family of
+functions.
+</dd>
+</dl>
+<hr />
+</div>
+<div id="spatial-structure" class="section level2">
+<h2>Spatial Structure</h2>
+<dl>
+<dt><strong>dispersal kernel</strong></dt>
+<dd>
+A matrix (or function used to build one) that describes the probability
+that a mosquito emigrating from one patch settles in each other patch.
+See <code>setup_K_matrix()</code>.
+</dd>
+<dt><strong>residency matrix</strong></dt>
+<dd>
+A matrix describing which patch each human stratum is resident in. Used
+to weight exposure and compute patch-level averages.
+</dd>
+<dt><strong>travel</strong></dt>
+<dd>
+Exposure to infectious bites outside a person’s home patch. Modelled via
+the travel EIR and the visitor dynamics interface.
+</dd>
+</dl>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

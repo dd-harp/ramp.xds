@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Advanced Setup</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Advanced Setup</h1>
+
+
+
+<div id="progressive-elaboration" class="section level2">
+<h2>Progressive Elaboration</h2>
+<p>Advanced setup for SimBA is how SimBA implements <em>progressive
+elaboration</em>: complex models are derived from simpler ones through
+elaboration. Each advanced setup function modifies a single feature.
+These setup functions have the form:</p>
+<pre><code>setup_feature(name, xds_obj, options, ix)</code></pre>
+<p>where</p>
+<ul>
+<li><em>name</em> is the setup method;</li>
+<li><code>xds_obj</code> is an xds model object;</li>
+<li><code>options</code> are setup options, a named list;</li>
+<li><code>ix</code> is the species index.</li>
+</ul>
+<p>The setup function modifies <em>xds_obj</em> and returns the modified
+object.</p>
+<p>Each section this gives an list of advanced setup options by area, a
+brief description, and links to other documentation. In these lists,
+some of the setup options are listed in more than one location.</p>
+</div>
+<div id="the-xy-jinterface" class="section level2">
+<h2>The <strong>XY</strong> jInterface</h2>
+<p>Information about parasite transmission between mosquitoes
+(<strong>X</strong>) and humans (<strong>Y</strong>) through blood
+feeding has three parts: blood feeding, exposure, and transmission.
+Transmission is an emergent feature of blood feeding, but malaria
+importation through visitors is also handled</p>
+<div id="blood-feeding" class="section level3">
+<h3>Blood Feeding</h3>
+<p>In SimBA, blood feeding is understood as the result of mosquitoes
+<em>searching</em> for blood hosts. Each blood host has a <em>search
+weight,</em> which is used to compute <em>availability</em>.</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_blood_search_weights.html">blood_search_weights</a>
+— set up or change the search weights for the human (or host) population
+strata</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_other_blood_hosts.html">other_blood_hosts</a>
+– set up the of other blood hosts as a variable.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_blood_traps.html">blood_traps</a>
+– set up the of traps that capture blood feeding mosquitoes as a
+variable</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_F_circadian.html">setup_F_circadian</a>
+– set up a circadian function, the mosquito part of a function
+translates spent into at risk.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_f.html">setup_f</a>
+– by default, blood feeding rates (<span class="math inline">\(f\)</span>) are not computed as a functional
+response to <em>available blood hosts</em>, but it is an advanced setup
+option.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_q.html">setup_q</a>
+– by default, the human fractions (<span class="math inline">\(q\)</span>) are not computed as a functional
+response to <em>availabile blood hosts</em>, but it is an advanced setup
+option.</li>
+</ul>
+</div>
+<div id="exposure" class="section level3">
+<h3>Exposure</h3>
+<p>Exposure is a core concept in malaria epidemiology, and it is a part
+of the blood feeding and transmission interface.</p>
+<ul>
+<li><p>Local Exposure</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_timespent.html">setup_timespent</a>
+– set up or modify the time spent matrix.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_blood_search_weights.html">setup_blood_search_weights</a>
+– set up or modify the blood search weights for each population
+stratum.</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/split_base_by_search_weights.html">split_base_by_search_weights</a>
+– a utility to stratify the model by biting</li>
+</ul></li>
+<li><p>Travel Malaria</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_time_away.html">setup_time_away</a>
+– the parameter describes time spent by each population stratum outside
+the spatial domain defined by the patches</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_travel_eir.html">setup_travel_eir</a>
+– the average daily EIR experienced by each population stratum while
+traveling</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/split_base_by_travel.html">split_base_by_travel</a>
+– a stratification utility. It segments the population and modifies the
+blood search weights.</li>
+</ul></li>
+<li><p>Environmental Heterogeneity: <a href="https://dd-harp.github.io/ramp.xds/reference/setup_exposure.html">setup_exposure</a>
+— this changes the model about the distribution of the expectation for
+infectious biting.</p></li>
+<li><p>Pre-erythrocytic immunity is defined by the <strong>XH</strong>
+modules. Parameters can be changed using <a href="https://dd-harp.github.io/ramp.xds/reference/change_XH_pars.html">change_XH_pars</a></p></li>
+</ul>
+</div>
+<div id="visitors" class="section level3">
+<h3>Visitors</h3>
+<p>Information about visitors is used by the transmission module.</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/visitors.html">setup_visitors</a>
+— modify the variable to describing the of human visitors, who get are
+bitten by mosquitoes. During setup, the variable is set to zero.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/vis_kappa.html">setup_vis_kappa</a>
+— modify the interface variable that describes the of visitors. During
+setup, it is set to zero.</li>
+</ul>
+</div>
+</div>
+<div id="the-ml-interface" class="section level2">
+<h2>The <strong>ML</strong> Interface</h2>
+<p>The <strong>ML</strong> interface manages habitats, egg laying, and
+emergence. At basic setup, the <code>habitat_membership</code> vector is
+used to construct the habitat matrix that sums adult emergence by patch.
+<code>habitat_multiplicity</code> scales availability and total
+emergence for each modeled habitat group.</p>
+<p>To build models,</p>
+<ul>
+<li>add_habitat_buffer</li>
+</ul>
+<div id="habitats-and-egg-laying" class="section level3">
+<h3>Habitats and Egg Laying</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_habitat_search_weights.html">setup_habitat_search_weights</a>
+– set up or modify the habitat search weights.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_bad_habitats.html">setup_bad_habitats</a>
+– modify the availability of habitats, water where mosquitoes would lay
+eggs but that would never support development of adults. During setup,
+the variable is set to zero.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_ovitraps.html">setup_ovitraps</a>
+– modify the availability of habitats, water where mosquitoes would lay
+eggs but that would never support development of adults. During setup,
+the variable is set to zero.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_nu.html">setup_nu</a>
+– by default, oviposition rates (<span class="math inline">\(\nu\)</span>) are not computed as a functional
+response to resource availability, but it is an advanced setup
+option.</li>
+</ul>
+</div>
+</div>
+<div id="adult-mosquitoes" class="section level2">
+<h2>Adult Mosquitoes</h2>
+<div id="bionomics" class="section level3">
+<h3>Bionomics</h3>
+<p>Some of the parameters describing mosquito behavior or ecology are
+set up to be computed as a <em>baseline</em> that is <em>modified by
+control</em>. This is slightly misleading, because some models can
+compute the effects and effect sizes of control as a functional response
+to contact with some kind of vector control. By default, these
+parameters are set to constant values and checked, but they can be
+modified using advanced setup options:</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_f.html">setup_f</a>
+– set up or modify blood feeding rates or the way they are computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_q.html">setup_q</a>
+– set up or modify the human fractions or the way they are computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_nu.html">setup_nu</a>
+– set up or modify oviposition rates or the way they are computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_g.html">setup_g</a>
+– set up or modify mosquito mortality rates or the way they are
+computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_sigma.html">setup_sigma</a>
+– set up or modify patch emigration rates or the way they are
+computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_mu.html">setup_mu</a>
+– set up or modify emigration loss fractions or the way they are
+computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_K_matrix.html">setup_K_matrix</a>
+– set up or modify the mosquito dispersal matrix or the way it is
+computed</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_eip.html">setup_eip</a>
+– set up or modify the EIP or the way they are computed</li>
+</ul>
+<p>For more information, see Supplement 7.</p>
+</div>
+</div>
+<div id="malaria-importation" class="section level2">
+<h2>Malaria Importation</h2>
+<ul>
+<li><p>Travel Malaria (also see Exposure, above)</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_time_away.html">setup_time_away</a>
+– the parameter describes time spent by each population stratum outside
+the spatial domain defined by the patches</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_travel_eir.html">setup_travel_eir</a>
+– the average daily EIR experienced by each population stratum while
+traveling</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/setup_q.html">split_base_by_travel</a>
+– a stratification utility to segment populations to model heterogeneous
+travel.</li>
+</ul></li>
+<li><p>Visitors</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/visitors.html">setup_visitors</a>
+— modify the variable to describing the of human visitors, who get are
+bitten by mosquitoes. During setup, the variable is set to zero.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/vis_kappa.html">setup_vis_kappa</a>
+— modify the interface variable that describes the of visitors. During
+setup, it is set to zero.</li>
+</ul></li>
+</ul>
+<div id="immature-mosquito-ecology" class="section level3">
+<h3>Immature Mosquito Ecology</h3>
+<ul>
+<li>setup_capacity</li>
+</ul>
+</div>
+<div id="malaria-epidemiology" class="section level3">
+<h3>Malaria Epidemiology</h3>
+</div>
+<div id="demography" class="section level3">
+<h3>Demography</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_births.html">setup_births</a>
+– set up or modify the birth rates for the human or host population</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_deaths.html">setup_deaths</a>
+– set up or modify the death rates for the human or host population</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/setup_migration.html">setup_migration</a>
+– set up migration: individuals move among strata</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/stratify_by_age.html">stratify_by_age</a>
+– set up an age-structured model, a stratifiction utility</li>
+</ul>
+</div>
+<div id="mass-treatment" class="section level3">
+<h3>Mass Treatment</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/setup_mda.html">setup_mda</a>
+– set up mass drug administration</li>
+<li><a href="https://dd-harp.github.io/ramp.forcint/reference/setup_msat.html">setup_msat</a>
+– set up mass screen and treat</li>
+</ul>
+</div>
+<div id="progressive-stratification" class="section level3">
+<h3>Progressive Stratification</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/stratify_by_age.html">setup_stratify_by_age</a>
+– set up an age-structured model with aging and age-specific
+mortality</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/split_base_by_travel.html">split_base_by_travel</a>
+– segment the existing strata for heterogeneous travel malaria</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/split_base_by_care_seeking.html">split_base_by_care_seeking</a>
+– segment the existing strata for heterogeneous care seeking</li>
+<li><a href="https://dd-harp.github.io/ramp.demog/reference/split_base_by_search_weights.html">split_base_by_search_weights</a>
+– segment existing strata for heterogeneous biting</li>
+</ul>
+</div>
+</div>
+<div id="exogenous-forcing" class="section level2">
+<h2>Exogenous Forcing</h2>
+<p>In SimBA, exogenous forcing can be implemented in several ways.</p>
+<ul>
+<li>Any dynamical term can be used to force the system by configuring a
+trivial module.</li>
+<li>The mosquito bionomic parameters can be set up to be computed as a
+function of resource availability or weather variables (see above)</li>
+<li>Vector control</li>
+</ul>
+<div id="trivial-modules" class="section level3">
+<h3>Trivial Modules</h3>
+<p>Trivial modules set up <em>forced_by</em>, so</p>
+<ul>
+<li><p><a href="https://dd-harp.github.io/ramp.xds/reference/change_mean_forcing.html">change_mean_forcing</a>
+– changes the value of the mean forcing function</p></li>
+<li><p>The Seasonal Pattern Function, <span class="math inline">\(S(t)\)</span></p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/change_F_season.html">change_F_season</a>
+– replaces the seasonal pattern function with a new function</li>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/change_season.html">change_season</a>
+– replace _par and rebuild the seasonal pattern function</li>
+</ul></li>
+<li><p>The Trend Pattern Function, <span class="math inline">\(T(t)\)</span></p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/change_F_trend.html">change_F_trend</a>
+– replaces the trend pattern function with a new function</li>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/change_trend.html">change_trend</a>
+– replace _par and rebuild the trend pattern function</li>
+</ul></li>
+<li><p>The Shock Function, <span class="math inline">\(K(t)\)</span></p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/change_F_shock.html">change_F_shock</a>
+– replaces the shock function with a new function</li>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/change_shock.html">change_shock</a>
+– replace _par and rebuild the pattern function</li>
+</ul></li>
+<li><p>Relative Biting by Age</p>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/change_F_age.html">change_F_age</a>
+– replaces the function to compute relative biting rates by age with a
+new function</li>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/change_age.html">change_age</a>
+– replace _par and rebuild the function that computes relative biting
+rates by age</li>
+</ul></li>
+<li><p><a href="https://dd-harp.github.io/ramp.forcing/reference/rebuild_forcing_functions.html">rebuild_forcing_functions</a></p></li>
+</ul>
+</div>
+<div id="weather-variables" class="section level3">
+<h3>Weather Variables</h3>
+<p>Several variables</p>
+<ul>
+<li><p><a href="https://dd-harp.github.io/ramp.forcint/reference/setup_rainfall.html">setup_rainfall</a>
+– add an exogenous variable describing rainfall</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.forcing/reference/setup_temperature.html">setup_temperature</a>
+– add an exogenous variable describing temperature</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.forcing/reference/setup_humidity.html">setup_humidity</a>
+– add an exogenous variable describing humidity</p></li>
+</ul>
+</div>
+<div id="resources" class="section level3">
+<h3>Resources</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_blood_search_weights.html">setup_blood_search_weights</a>
+– modify the blood search weights</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_other_blood_hosts.html">setup_other_blood_hosts</a>
+– modify the availability of alternative blood hosts</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_blood_traps.html">setup_blood_traps</a>
+– modify the availability of traps that capture blood feeding
+mosquitoes</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_habitat_search_weights.html">setup_habitat_search_weights</a>
+– modify the habitat search weights</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_bad_habitats.html">setup_bad_habitats</a>
+– modify the availability of bad habitats, water where mosquitoes would
+lay eggs but that would never support development of adults. During
+setup, the variable is set to zero.</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_ovitraps.html">setup_ovitraps</a>
+– modify the availability of ovitraps</li>
+<li><a href="https://dd-harp.github.io/ramp.xds/reference/setup_sugar.html">setup_sugar</a>
+– set up a variable for the availability of sugar</li>
+</ul>
+</div>
+</div>
+<div id="vector-control" class="section level2">
+<h2>Vector Control</h2>
+<div id="bed-nets" class="section level3">
+<h3>Bed Nets</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/setup_bed_nets.html">setup_bed_nets</a>
+–</li>
+</ul>
+</div>
+<div id="irs" class="section level3">
+<h3>IRS</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/setup_irs.html">setup_irs</a>
+–</li>
+</ul>
+</div>
+<div id="lsm" class="section level3">
+<h3>LSM</h3>
+<ul>
+<li><a href="https://dd-harp.github.io/ramp.forcing/reference/setup_lsm.html">setup_lsm</a>
+–</li>
+</ul>
+</div>
+</div>
+<div id="multi-species-models" class="section level2">
+<h2>Multi-Species Models</h2>
+<ul>
+<li>setup_vector_species</li>
+<li>setup_host_species</li>
+</ul>
+</div>
+<div id="spatial-utilities" class="section level2">
+<h2>Spatial Utilities</h2>
+<ul>
+<li>setup_indoor_spaces</li>
+<li>setup_habitat_buffer</li>
+</ul>
+</div>
+<div id="internals" class="section level2">
+<h2>Internals</h2>
+<div id="ports-and-junctions" class="section level3">
+<h3>Ports and Junctions</h3>
+<p>To enable progressive elaboration, <strong>xds</strong> model object
+must include structures to handle the advanced options.</p>
+<p>Most of these features will not be used most of the time, but they
+must be designed in and present for the software to work at all.</p>
+<p>Extensibility for variables involved in one of the interfaces or part
+of a dynamical component are handled through <em>ports</em> and
+<em>junctions:</em> objects designed to handle heterogeneity and
+exogenous forcing.</p>
+<p>A port is an object that makes any parameter or term extensible: most
+ports are set up by default to have no effect, but it can be modified to
+have an effect through advanced setup.</p>
+<p>A junction activates a set of ports.</p>
+<p>Junctions handle weather variables, intervention coverage, resource
+dynamics, baseline mosquito bionomics, vector control effect sizes, mass
+pharmaceutical interventions, and malaria importation. Advanced setup
+options to configure ports are discussed in the following sections.</p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

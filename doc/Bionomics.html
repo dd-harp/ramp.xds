@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Mosquito Bionomics</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Mosquito Bionomics</h1>
+
+
+
+<p>In <strong><code>ramp.xds,</code></strong> mosquito bionomic
+parameters are designed to model <em>a changing baseline modified by
+control.</em> To implement this, exogenous forcing variables, mosquito
+bionomics and vector control are handled through several junction. The
+parameters are handled as <em>ports</em></p>
+<ul>
+<li><p>During <em>basic setup,</em> in
+<strong><code>ramp.xds</code></strong>, a bionomic port is set up as an
+object that stores the original, constant values. The role of the
+bionomic object is to set the baseline value of the parameter.</p></li>
+<li><p>The port object can be configured so that some parameters can be
+time-dependent to model forcing by weather or resource availability.
+Forcing is an <em>advanced setup</em> option (in
+<strong><code>ramp.forcing</code></strong>).</p></li>
+<li><p>Vector control can be implemented by computing <em>effect
+sizes.</em> These are stored and the final value is the product of the
+baseline and the effect size.</p></li>
+</ul>
+<p>For both <strong>MY</strong> and <strong>L</strong>, a parameter
+<code>x</code> configured as a port is evaluated into <code>x_t</code>
+during bionomics, which also resets <code>es_x</code> to 1. Effect-size
+application then sets <code>x = x_t * es_x</code>. Parameters without
+ports are stored directly as <code>x</code> and are not modified by
+effect sizes. This rule includes EIP and the standard dispersal-matrix
+port; matrix effects use elementwise multiplication and must preserve
+the dispersal constraints.</p>
+<p>Each module in <strong><code>ramp.xds</code></strong> or in the
+satellite package <strong><code>ramp.library</code></strong> must be
+capable of handling time-varying parameters, or it should report that
+does not. For example, the scalar parameters in <code>macdonald</code>
+have no ports and remain autonomous. Its standard dispersal-matrix port
+follows the rule above. To handle forcing and vector control through
+scalar parameter ports, we developed <code>GeM</code>.</p>
+<div id="mosquito-dispersal" class="section level2">
+<h2>Mosquito Dispersal</h2>
+<p>In <strong><code>ramp.xds</code></strong>, mosquito dispersal is
+understood conceptually as the result of a single flight bout.
+Regardless of how well a mosquito can fly without the help of wind, wind
+ends up being an important factor affecting mosquito dispersal, and it
+is possible for a mosquito to travel reasonably long distances with the
+help of the wind.</p>
+<p>In adult mosquito modules, mosquito dispersal is described by a
+square matrix with <code>nPatches</code> rows and columns. By
+convention, all matrices have the form: <span class="math display">\[K =
+\left[ \begin{array}{ccccc}
+  -1 &amp; k_{1,2} &amp; k_{1,3} &amp; \cdots &amp; k_{1, n} \\
+  k_{2,1} &amp; -1 &amp; k_{2,3} &amp; \cdots &amp; k_{2, n} \\
+  k_{3,1} &amp; k_{3,2} &amp; -1 &amp; \cdots &amp; k_{3, n} \\
+  \vdots &amp; \vdots &amp; \vdots &amp; \ddots  &amp; \vdots \\
+  k_{n,1} &amp; k_{n,2} &amp; k_{n,3} &amp; \cdots &amp; -1 \\
+  \end{array} \right]\]</span> The values of the elements are thus
+constrained such that there is no net dispersal loss from the system:
+<span class="math display">\[\sum_j k_{i,j} = 1.\]</span> The columns of
+sum up to zero. A dispersal matrix, <span class="math inline">\(K,\)</span> thus describes the destinations of
+emigrating mosquitoes that survive and stay in the system. Mosquito loss
+from a system due to emigration is handled elsewhere.</p>
+</div>
+<div id="mosquito-demography" class="section level2">
+<h2>Mosquito Demography</h2>
+<p>Mosquito survival and dispersal is described by a <em>demographic
+matrix,</em> denoted It is computed using several parameters:</p>
+<ul>
+<li><span class="math inline">\(g\)</span> — the daily mosquito
+mortality rate</li>
+<li><span class="math inline">\(\sigma\)</span> — the patch emigration
+rate</li>
+<li><span class="math inline">\(\mu\)</span> — the rate of
+emigration-related loss</li>
+<li><span class="math inline">\(K\)</span> — a dispersal matrix (see
+above)</li>
+</ul>
+<p>These terms were designed to make it possible to develop and
+calibrate models for mosquito mortality that make it easy to specify
+<em>how</em> mosquitoes are lost from a system. The term <span class="math inline">\(\mu\)</span> describes loss from a system that is
+associated with emigration: The emigration rate is <span class="math inline">\(\sigma,\)</span> but only a fraction <span class="math inline">\(\sigma(1-\mu)\)</span> land in an other patch. The
+remaining <span class="math inline">\(\sigma \mu\)</span> are lost from
+the system. Mosquito mortality and migration are computed as a single
+object, <span class="math inline">\(\Omega,\)</span> where</p>
+<p><span class="math display">\[\Omega = \mbox{diag} \left( g + \sigma
+\mu \right) - K \cdot \mbox{diag} \left( \sigma \left(1-\mu\right)
+\right)\]</span> and in general:</p>
+<p><span class="math display">\[\frac{dM}{dt} = \Lambda - \Omega \cdot
+M\]</span></p>
+<p>In delay differential equations with a constant EIP (<span class="math inline">\(\tau\)</span>), survival and dispersal through the
+EIP is given by: <span class="math display">\[\Upsilon = e^{-\Omega
+\tau}\]</span> which can be computed in R using <code>expm.</code></p>
+</div>
+<div id="setup" class="section level2">
+<h2>Setup</h2>
+<p>See <code>mosquito_dispersal.R</code></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ramp.xds)</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co">#devtools::load_all()</span></span></code></pre></div>
+<p>By default, <span class="math inline">\(\sigma=\mu=0\)</span> and
+<span class="math inline">\(K\)</span> is a matrix of all zeros.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">xds_setup</span>(<span class="at">nPatches=</span><span class="dv">3</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">get_K_matrix</span>(mod)</span></code></pre></div>
+<pre><code>##      [,1] [,2] [,3]
+## [1,]    0    0    0
+## [2,]    0    0    0
+## [3,]    0    0    0</code></pre>
+<div id="herethere" class="section level3">
+<h3><code>herethere</code></h3>
+<p>Another simple option is <code>herethere</code> that distributes
+mosquitoes to every other patch with equal probability. The <span class="math inline">\(K\)</span> matrix can be reconfigured after setup
+using <code>setup_K_matrix</code></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">setup_K_matrix</span>(<span class="st">&quot;herethere&quot;</span>, mod) </span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">get_K_matrix</span>(mod)</span></code></pre></div>
+<pre><code>##      [,1] [,2] [,3]
+## [1,] -1.0  0.5  0.5
+## [2,]  0.5 -1.0  0.5
+## [3,]  0.5  0.5 -1.0</code></pre>
+<p>The same options can be passed as a named list <code>Koptions</code>
+during basic setup:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">xds_setup</span>(<span class="at">nPatches=</span><span class="dv">6</span>, <span class="at">Koptions =</span> <span class="st">&quot;herethere&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">get_K_matrix</span>(mod)</span></code></pre></div>
+<pre><code>##      [,1] [,2] [,3] [,4] [,5] [,6]
+## [1,] -1.0  0.2  0.2  0.2  0.2  0.2
+## [2,]  0.2 -1.0  0.2  0.2  0.2  0.2
+## [3,]  0.2  0.2 -1.0  0.2  0.2  0.2
+## [4,]  0.2  0.2  0.2 -1.0  0.2  0.2
+## [5,]  0.2  0.2  0.2  0.2 -1.0  0.2
+## [6,]  0.2  0.2  0.2  0.2  0.2 -1.0</code></pre>
+</div>
+<div id="xy" class="section level3">
+<h3><code>xy</code></h3>
+<p>If the patches have locations, given by a pair of vectors <span class="math inline">\(x\)</span> and <span class="math inline">\(y,\)</span> each one of length
+<code>nPatches</code> and passed concatenated as <code>xy</code>, then a
+dispersal matrix <span class="math inline">\(K\)</span> is computed by
+passing a <em>kernel</em> function that weights by distance. Setup calls
+<code>make_K_matrix</code></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>x <span class="ot">=</span> y <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>xy <span class="ot">=</span> <span class="fu">cbind</span>(<span class="at">x=</span>x,<span class="at">y=</span>y)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>FdV <span class="ot">=</span> <span class="cf">function</span>(d, V){<span class="fu">exp</span>(<span class="sc">-</span>d<span class="sc">^</span><span class="fl">1.8</span>)}</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>K <span class="ot">&lt;-</span> <span class="fu">make_K_matrix_xy</span>(xy, FdV)</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">round</span>(K<span class="sc">*</span><span class="dv">1000</span>)<span class="sc">/</span><span class="dv">1000</span></span></code></pre></div>
+<pre><code>##    [,1]   [,2]   [,3]   [,4]  [,5]
+## 1 -1.00  0.498  0.005  0.000  0.00
+## 2  0.99 -1.000  0.495  0.005  0.00
+## 3  0.01  0.498 -1.000  0.498  0.01
+## 4  0.00  0.005  0.495 -1.000  0.99
+## 5  0.00  0.000  0.005  0.498 -1.00</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">xds_setup</span>(<span class="at">nPatches=</span><span class="dv">5</span>, <span class="at">Koptions =</span> <span class="fu">list</span>(<span class="at">name=</span><span class="st">&quot;xy&quot;</span>, <span class="at">xy=</span>xy, <span class="at">F_K=</span>FdV))</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">get_K_matrix</span>(mod)</span></code></pre></div>
+<pre><code>##            [,1]          [,2]         [,3]          [,4]          [,5]
+## 1 -1.000000e+00  4.975756e-01  0.004820927  4.489989e-06  9.533409e-10
+## 2  9.903493e-01 -1.000000e+00  0.495179073  4.844259e-03  8.936647e-06
+## 3  9.641768e-03  4.975756e-01 -1.000000000  4.975756e-01  9.641768e-03
+## 4  8.936647e-06  4.844259e-03  0.495179073 -1.000000e+00  9.903493e-01
+## 5  9.533409e-10  4.489989e-06  0.004820927  4.975756e-01 -1.000000e+00</code></pre>
+</div>
+<div id="as_matrix" class="section level3">
+<h3><code>as_matrix</code></h3>
+<p>Finally, if the user wants to form some other kind of matrix, it can
+be passed directly as <code>Koptions</code>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">xds_setup</span>(<span class="at">nPatches=</span><span class="dv">5</span>, <span class="at">Koptions=</span>K)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">get_K_matrix</span>(mod)</span></code></pre></div>
+<pre><code>##            [,1]          [,2]         [,3]          [,4]          [,5]
+## 1 -1.000000e+00  4.975756e-01  0.004820927  4.489989e-06  9.533409e-10
+## 2  9.903493e-01 -1.000000e+00  0.495179073  4.844259e-03  8.936647e-06
+## 3  9.641768e-03  4.975756e-01 -1.000000000  4.975756e-01  9.641768e-03
+## 4  8.936647e-06  4.844259e-03  0.495179073 -1.000000e+00  9.903493e-01
+## 5  9.533409e-10  4.489989e-06  0.004820927  4.975756e-01 -1.000000e+00</code></pre>
+</div>
+<div id="zero" class="section level3">
+<h3><code>zero</code></h3>
+<p>An option is <code>zero</code> which sets the <span class="math inline">\(K\)</span> matrix to all zeros.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">setup_K_matrix</span>(<span class="st">&quot;zero&quot;</span>, mod)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="fu">get_K_matrix</span>(mod)</span></code></pre></div>
+<pre><code>##      [,1] [,2] [,3] [,4] [,5]
+## [1,]    0    0    0    0    0
+## [2,]    0    0    0    0    0
+## [3,]    0    0    0    0    0
+## [4,]    0    0    0    0    0
+## [5,]    0    0    0    0    0</code></pre>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

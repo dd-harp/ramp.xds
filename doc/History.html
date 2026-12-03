@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>RAMP Software: A History</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">RAMP Software: A History</h1>
+
+
+
+<p>The idea of developing modular software to simulate the dynamics and
+control of mosquito-borne pathogens originated sometime around 2009 at
+the Emerging Pathogens Institute, University of Florida. It took much
+longer than anticipated to finish. The supporting concepts have appeared
+in various publications. Some algorithms trace back to software packages
+that never launched. In retrospect, a key challenge was blood feeding,
+but it was not the only one.</p>
+<p>Briefly, <strong><code>ramp.xds</code></strong> and its supporting
+satellite packages have replaced <code>MicroMoB,</code> and
+<code>exDE.</code> David L Smith developed the prototypes in R, but it
+was Sean L. Wu who turned them into the first versions of the
+R-packages. In the case of <code>MicroMoB</code>, the software package
+was develoepd with the help of Sophie Libkind. The name
+<code>exDE</code> was changed first to <code>ramp.xde,</code> which gave
+rise to <code>ramp.dts,</code> a discrete-time version of
+<code>ramp.xde.</code> After a few months, these two merged and were
+rebranded as <code>ramp.xds</code> where development continued. Stable
+versions of <code>MicroMoB</code> and <code>exDE</code> were restored to
+their last stable versions.</p>
+<p>The following is a slightly longer and more detailed timeline:</p>
+<ul>
+<li><p>Late in 2021, <a href="https://dd-harp.github.io/MicroMoB"><strong><code>MicroMoB</code></strong></a>
+was developed as a software package to build discrete-time dynamical
+systems models for the epidemiology, transmission dynamics, and control
+of malaria and other mosquito-transmitted pathogens. The software was
+born late in 2021. David Smith wrote the first draft of the software.
+Sean Wu turned it into a software package and added a lot to it, with
+the help of Sophie Libkind.</p></li>
+<li><p>Late in 2022, <a href="https://dd-harp.github.io/exDE/"><strong><code>exDE</code></strong></a>
+was developed as a software package to build and solve continuous-time
+dynamical systems mdoels for the epidemiology, transmission dynamics,
+and control of malaria and other mosquito-transmitted pathogens. Once
+again, it was David Smith wrote the first draft of the software. Sean Wu
+turned it into a software package.</p></li>
+<li><p>The first version of <code>exDE</code> had been designed to
+handle non-autonomous systems, but none of those features had been fully
+implemented. During 2023, new features were added. At some point,
+<code>exDE</code> was rebranded as <code>ramp.xde</code>. Among the new
+features added were:</p>
+<ul>
+<li><p>A major change was implemented in the way <code>ramp.xde</code>
+handled <strong>delay differential equations.</strong> To interalize
+computation of terms, a new protocol was developed to add dummy
+variables and use <code>lagderivs</code> to internalize computation of
+any term passed to any module. New algorithms were added to
+Ross-Macdonald models that compute mosquito survival and dispersal
+through an incubation period varying in length.</p></li>
+<li><p><strong>Inits</strong> – <em>initial values,</em> had been
+handled in a single list, but the protocol was changed so they are now
+handled separately, with new functions <code>get_inits()</code> and the
+<code>S3</code> families of functions <code>get_inits_L()</code> and
+<code>get_inits_MYZ()</code> and <code>get_inits_X().</code> A new
+function <code>update_inits()</code> resets the initial values to the
+last value simulated. The change avoids any issues that migh arise if
+two different modules used the same variable name.</p></li>
+<li><p><strong>Indexing</strong> – <strong>indices</strong> for
+variables are now collected in <code>pars$ix</code></p></li>
+<li><p><strong>Setup</strong> – Several new functions were added to set
+up basic models.</p></li>
+<li><p><strong>Solving</strong> – The <code>S3</code> function, now
+called <code>xds_solve()</code> was added to solve differential
+equations of various classes.</p></li>
+<li><p><strong>Outputs</strong> – The <code>S3</code> function
+<code>parse_deout()</code> was added to parse the output of
+<code>deSolve</code> and return the orbits in a set of named lists.
+These lists are attached to <code>pars$outputs$orbits.</code> New
+functions were also written to compute the dynamical terms that connect
+the major components.</p></li>
+<li><p><strong>Demography</strong> – Functionality was added to handle
+human demographic changes, including births, deaths, migration, and
+aging.</p></li>
+<li><p><strong>Hosts</strong> – An overhaul was required to handle
+multiple vertebrate host or vector species.</p></li>
+<li><p><strong>Forcing</strong> – The models have been reconfigured to
+model malaria as a <em>changing baseline</em> that has been modified by
+<em>vector control.</em> This required changes to the order of functions
+that implemented various aspects of forcing by weather and other
+exogenous variables, and to the return values for functions that
+computed <em>independent effect sizes</em></p></li>
+</ul></li>
+<li><p><strong><code>ramp.dts</code></strong> was born in April, 2024.
+The goal had always been to bring <code>MicroMoB</code> up to the same
+level of functionality as <code>exDE</code> / <code>ramp.xde</code> but
+it suddenly seemed easier to clone <code>ramp.xde</code> and replace the
+functions</p></li>
+<li><p><strong><code>ramp.xds</code></strong> was born when it became
+clear that <strong><code>ramp.xde</code></strong> and
+<strong><code>ramp.dts</code></strong> had large amounts of overlapping
+code.</p></li>
+</ul>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

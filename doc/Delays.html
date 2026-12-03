@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Delay Equations</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Delay Equations</h1>
+<h3 class="subtitle">Computing Lagged Values for Delay Differential
+Equations in a Modular Framework</h3>
+
+
+
+<hr />
+<p>In this short vignette, we explain how
+<strong><code>ramp.xds</code></strong> computes lagged parameters and
+terms to solve delay differential equations.</p>
+<hr />
+<p>This software is designed to solve delay differential equations using
+<code>deSolve::dede</code>. Solving delay differential equations
+requires computing lagged values of variables, parameters or terms. The
+lagged values of variables can be computed by
+<code>deSolve::lagvalue;</code> but there was a need to compute lagged
+values of parameters and terms that had been computed outside of the
+module. This presented a design challenge for modular computing.</p>
+<p>The solution was to create <em>accessory variables</em> and use
+<code>deSolve::lagderiv</code> to internalize computation of any lagged
+terms. For any lagged term <span class="math inline">\(x(t-\tau)\)</span>, we create a new variable <span class="math inline">\(X\)</span> and compute <span class="math display">\[\frac{dX}{dt} = x.\]</span> The variable <span class="math inline">\(X\)</span> is indexed and initialized like other
+dependent variables. Lagged values of <span class="math inline">\(x\)</span> are a simple call to
+<code>deSolve::lagderiv</code> for <span class="math inline">\(X.\)</span> We call <span class="math inline">\(X\)</span> an accessory variable, because it is
+not describe the state of the system.</p>
+<div id="example" class="section level1">
+<h1>Example</h1>
+<p>A model published by Aron and May in 1982 includes terms to describe
+the dynamics of infected (<span class="math inline">\(Y\)</span>) and
+infectious (<span class="math inline">\(Z\)</span>) mosquitoes. It is
+system of delay differential equations. To write it down, we use a
+subscript to denote the lagged value of a quantity: example, <span class="math inline">\(Y_\tau = Y(t-\tau).\)</span> The model assumes
+mosquitoes become infected exactly <span class="math inline">\(\tau\)</span> days after becoming infected: the
+mosquitoes that became infected <span class="math inline">\(\tau\)</span> time units ago are <span class="math inline">\(f_\tau q_\tau \kappa_\tau (M_\tau -
+Y_\tau)\)</span> and a fraction has survived <span class="math inline">\(\tau\)</span> days (with probability <span class="math inline">\(e^{-g\tau}\)</span>). With time-dependent forcing
+terms, the dynamics are:</p>
+<p><span class="math display">\[\begin{array}{rl}
+\frac{dY}{dt} &amp;= fq\kappa (M-Y) - g Y \\
+\frac{dZ}{dt} &amp;= e^{-g\tau} f_\tau q_\tau \kappa_\tau
+(M_\tau-Y_\tau) - g Z \\
+\end{array}\]</span></p>
+<p>To implement this, we would need the value of <span class="math inline">\(f_\tau\)</span>, <span class="math inline">\(q_\tau\)</span>, <span class="math inline">\(\kappa_\tau\)</span> and <span class="math inline">\(M_\tau\)</span> and <span class="math inline">\(Y_\tau.\)</span> In the software implementation
+<span class="math inline">\(M\)</span> and <span class="math inline">\(Y\)</span> are variables, so we could use
+<code>deSolve::lagvalue</code>, but the value of <span class="math inline">\(\kappa\)</span> is computed and stored in
+<code>Transmission</code>. The values of <span class="math inline">\(f_\tau\)</span> and <span class="math inline">\(q_\tau\)</span> are computed by the adult mosquito
+module.</p>
+<p>One way to compute the parameters and terms (let’s call it the
+external design solution for lagged values) is to compute and store the
+value of lagged terms in the module where they are computed, so
+<code>Transmission</code> would compute and store <span class="math inline">\(\kappa_\tau\)</span> and the adult mosquito module
+would need to compute and store the values of <span class="math inline">\(f_\tau\)</span> and <span class="math inline">\(q_\tau.\)</span> The need to compute these lagged
+values would need to be conveyed to dependent modules.</p>
+<p>The internal design solution for lagged values creates an accessory
+variable <span class="math inline">\(K\)</span> where <span class="math inline">\(dK/dt = fq\kappa (M-Y).\)</span> The variable is
+indexed in the same way as the other variables, and it is computed in
+dMYdt just like the other variables. In the function call,
+<code>deSolve::lagderiv</code> is called to retrieve the lagged value
+which is the lagged derivative of the variable <span class="math inline">\(K\)</span> at time <span class="math inline">\(t-\tau\)</span>, or <span class="math inline">\(f_\tau q_\tau \kappa_\tau(M_\tau -
+Y_\tau).\)</span></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
