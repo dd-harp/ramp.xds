@@ -278,11 +278,15 @@ values of these parameters are set during basic setup:
 
 - **`nPatches`** or \\(n_p\\) — the number of patches in the model.
 
-- **`membership`** — a vector describing patch membership of the
-  habitats
+- **`habitat_membership`** — a vector describing the patch location of
+  each modeled habitat
 
-- **`nHabitats`** or \\(n_q\\) (`=length(membership)`) — the number of
-  habitats in the model
+- **`habitat_multiplicity`** — a positive integer or vector giving the
+  number of identical physical habitats represented by each modeled
+  habitat; a scalar is repeated for all modeled habitats
+
+- **`nHabitats`** or \\(n_q\\) (`=length(habitat_membership)`) — the
+  number of habitats in the model
 
 - **`residence`** — a vector describing the index of the patch where a
   stratum resides

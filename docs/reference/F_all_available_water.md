@@ -29,9 +29,10 @@ Availability of laying sites, \\(Q\_{all}\\)
 
 ## Details
 
-Habitat availability denoted \\(Q\\), sums habitat search weights,
-\\(w\\), by patch using the habitat membership matrix, \\(N\\): \$\$Q =
-{N} \cdot w.\$\$
+Habitat availability denoted \\(Q\\), sums multiplicity-weighted,
+per-copy habitat search weights, \\(w\\), by patch using the habitat
+membership matrix, \\(N\\), with multiplicity \\(m\\): \$\$Q = {N} \cdot
+(m \odot w).\$\$
 
 If some ovitraps (\\(Q_t\\)) and bad_habitats (\\(Q_b\\)) are also
 available, then total availability of laying sites is \$\$Q\_{all} = Q +

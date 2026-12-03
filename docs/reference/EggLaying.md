@@ -1,6 +1,7 @@
 # Compute eggs laid in aquatic habitats
 
-Compute the number of eggs laid at time \\(t\\) in each habitat.
+Compute the number of eggs laid at time \\(t\\) in each modeled habitat,
+per physical copy.
 
 ## Usage
 

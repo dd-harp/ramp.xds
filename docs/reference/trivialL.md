@@ -50,8 +50,8 @@ constant-one forcing functions.
     passing any user-defined function. If so, the user should use
     `saveRDS` and `readRDS` rather than `saveXDS` and `readXDS`
 
-3.  Setup expects that `membership= c(1:nPatches)`, but any membership
-    vector works.
+3.  The habitat layout is initialized on `xds_obj` before this module
+    setup. Habitat multiplicity defaults to one per modeled habitat.
 
 ## Parameters
 

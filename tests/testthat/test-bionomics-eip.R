@@ -1,6 +1,6 @@
 test_that("static EIP derivatives are zero rather than EIP values", {
   for (nPatches in c(1, 3)) {
-    model <- make_xds_object_template(nPatches=nPatches, membership=seq_len(nPatches),
+    model <- make_xds_object_template(nPatches=nPatches, habitat_membership=seq_len(nPatches),
                                      residence=seq_len(nPatches))
     model$MY_obj <- list(setup_eip_obj(rep(12, nPatches), list()),
                          setup_eip_obj(seq_len(nPatches)+15, list()))

@@ -17,10 +17,14 @@
 #' patch by relative availability.
 #'
 #' The algorithm is motivated by *searching* for aquatic habitat.
-#' Each habitat is assigned a *search weight* \eqn{(w).} Habitat
-#' availability \eqn{(Q)} sums the search weights by patch.
+#' Each modeled habitat is assigned a per-copy *search weight* \eqn{(w)}
+#' and a multiplicity \eqn{(m)}, the number of habitat replicates.
+#' 
+#' Habitat availability \eqn{(Q)} sums
+#' multiplicity-weighted search weights by patch. 
 #' Of the eggs laid in productive habitats in the \eqn{j^{th}} patch,
-#' the fraction laid in the \eqn{i^{th}} habitat is \eqn{w_i / Q_j.}
+#' the fraction laid in each physical copy of the \eqn{i^{th}} modeled
+#' habitat is \eqn{w_i / Q_j.}
 #'
 #' This is computed by constructing the laying matrix, \eqn{\mathbf U},
 #' an `nHabitats` \eqn{\times} `nPatches` matrix. To
@@ -70,7 +74,9 @@ NULL
 #' \deqn{\zeta = \frac{\textstyle{Q}}{\textstyle{Q+W+O}}}
 #'
 #' **Laying in Habitats** --- eggs laid in habitats are distributed by the
-#' laying matrix \eqn{(\mathbf{U})}.
+#' laying matrix \eqn{(\mathbf{U})}. Each modeled habitat receives the eggs
+#' for one physical copy; its total contribution across all copies is its
+#' multiplicity times that per-copy amount.
 #'
 #' \deqn{\eta = \mathbf{U} \cdot \zeta G }
 #'
@@ -81,8 +87,8 @@ NULL
 
 #' @title Compute eggs laid in aquatic habitats
 #'
-#' @description Compute the number of 
-#' eggs laid at time \eqn{t} in each habitat.
+#' @description Compute the number of eggs laid at time \eqn{t} in each
+#' modeled habitat, per physical copy.
 #' 
 #' @inheritSection habitat_matrix Habitat Matrix 
 #'
@@ -141,10 +147,17 @@ egg_laying_dynamics = function(t, y, xds_obj){
 
 #' @title Compute egg laying
 #' 
-
-
-#' @description Computes eggs laid in aquatic habitats.
-#'
+#' @description 
+#' 
+#' \describe{
+#'   \item{\eqn{\eta} or `eta`}{eggs laid, per habitat}
+#' }
+#' 
+#' Compute \eqn{\eta}: 
+#' + for discrete time systems, the number of eggs laid in each aquatic habitat on a day
+#' + for differential equations, the rate that eggs are laid in each aquatic habitat, per day
+#' 
+#' 
 #' @param t time
 #' @param y dependent variables
 #' @param xds_obj an **`xds`** model object
@@ -157,8 +170,9 @@ compute_eggs_laid = function(t, y, xds_obj){
     for(s in 1:nVectorSpecies){
       G = F_eggs(t, y, xds_obj, s)
       xds_obj$terms$G[[s]] = G
-      Omatrix = habitats$laying_matrix[[s]]
-      eta = F_eta(G, Omatrix, terms$Q[[s]], terms$Qall[[s]])
+      Umatrix = habitats$laying_matrix[[s]]
+      zeta <- terms$Q[[s]]/ (terms$Qall[[s]]+1e-12)
+      eta = F_eta(G*zeta, Umatrix)
       xds_obj$terms$eta[[s]] = eta
     }
     return(xds_obj)
@@ -167,9 +181,10 @@ compute_eggs_laid = function(t, y, xds_obj){
 
 #' @title Make the laying matrix
 #'
-#' @description 
-#' 
-#' Make the egg laying matrix \eqn{(\mathbf {U})}.
+#' @description
+#' Make the egg laying matrix \eqn{(\mathbf {U})}; each row gives the egg
+#' allocation for a habitat (or set of habitats, if habitat 
+#' multiplicity is greater than 1)
 #' 
 #' @inheritSection habitat_matrix Habitat Matrix
 #' @inheritSection habitat_availability Habitat Availability
@@ -178,6 +193,7 @@ compute_eggs_laid = function(t, y, xds_obj){
 #' @param search_weights the habitat search weights
 #' @param habitat_matrix the habitat membership matrix
 #' @param Q the availability of egg-laying habitats
+#' 
 #' @return an `nHabitats` \eqn{\times} `nPatches` [matrix] describing egg distribution, \eqn{U}
 #' @seealso The membership matrix \eqn{N} is computed by [make_habitat_matrix]
 #' @seealso Total habitat availability, \eqn{Q}, is computed by [F_available_habitat]
@@ -206,7 +222,7 @@ make_U_matrix= function(search_weights, habitat_matrix, Q){
 #' @keywords internal
 update_U_matrix = function(xds_obj){with(xds_obj,{
   for(s in 1:nVectorSpecies){
-    wts = L_obj[[s]]$search_weights
+    wts = get_habitat_search_weights(xds_obj, s)
     N = habitats$matrix
     Q = terms$Q[[s]]
     xds_obj$habitats$laying_matrix[[s]] = make_U_matrix(wts, N, Q)
@@ -216,20 +232,19 @@ update_U_matrix = function(xds_obj){with(xds_obj,{
 
 #' @title Egg Laying in Habitats
 #'
-#' @description Computes egg distribution for the aquatic habitats.
+#' @description 
+#' 
+#' Computes egg distribution for the aquatic habitats.
 #'
-#' @param eggs_laid the number of eggs laid in each patch, a vector of length `nPatches`
+#' @param eggs_laid the number of eggs laid in habitats in each patch, a vector of length `nPatches`
 #' @param U_matrix the egg laying matrix
-#' @param Q larval habitat availability
-#' @param Qall total availability
-#'
+#' 
 #' @return a [vector], \eqn{\eta} where \eqn{\left|\eta\right|=}`nHabitats`
 #'
 #' @seealso [update_U_matrix]
 #' @export
 #' @keywords internal
-F_eta = function(eggs_laid, U_matrix, Q, Qall){
-  ix = which(Qall == 0)
-  if(length(ix) > 0) Qall[ix]=1
-  return(as.vector(U_matrix %*% (eggs_laid*Q/Qall)))
+F_eta = function(eggs_laid, U_matrix){
+  eta = U_matrix %*% (eggs_laid)
+  return(as.vector(eta))
 }

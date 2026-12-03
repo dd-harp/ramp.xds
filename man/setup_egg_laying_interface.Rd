@@ -22,8 +22,8 @@ Modular computation in \strong{\code{ramp.xds}} requires a rigid interface
 to guarantee mathematical consistency for egg laying and emergence.
 This function initializes lists in \code{xds_obj$terms} for the first vector species:
 \itemize{
-\item \code{G}: eggs laid in each patch
-\item \code{eta}: eggs laid in each habitat
+\item \code{G}: eggs laid by adults in each patch
+\item \code{eta}: the number of eggs laid in each habitat
 \item \code{alpha}: emergence from each habitat
 \item \code{Lambda}: emergence in each patch
 \item \code{Q} and \code{Qall}: habitat availability in each patch, initialized to one

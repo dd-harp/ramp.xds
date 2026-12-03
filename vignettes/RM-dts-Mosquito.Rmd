@@ -223,4 +223,3 @@ with(rm10$outputs$orbits$MYZ[[1]], {
 #  lines(time, Z, col = "darkred") 
 })
 ```
-

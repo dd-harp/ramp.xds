@@ -17,7 +17,9 @@ make_U_matrix(search_weights, habitat_matrix, Q)
 an \code{nHabitats} \eqn{\times} \code{nPatches} \link{matrix} describing egg distribution, \eqn{U}
 }
 \description{
-Make the egg laying matrix \eqn{(\mathbf {U})}.
+Make the egg laying matrix \eqn{(\mathbf {U})}; each row gives the egg
+allocation for a habitat (or set of habitats, if habitat
+multiplicity is greater than 1)
 }
 \section{Habitat Matrix}{
 
@@ -40,15 +42,16 @@ by patch, and \eqn{\left|X\right|=}\code{nPatches}.
 Egg laying by adult mosquitoes was modeled as the outcome of
 \emph{searching} for aquatic habitats.
 
-Each habitat is assigned a \emph{search weight} \eqn{(w).}
+Each modeled habitat is assigned a per-copy \emph{search weight} \eqn{(w)}
+and a multiplicity \eqn{(m).}
 
 Habitat availability in a patch is the sum of
-the search weights of all the habitats in that patch.
+the multiplicity-weighted search weights of all modeled habitats in that patch.
 
 Habitat availability \eqn{(Q)} is computed
 using the habitat matrix \eqn{(\mathbf{N})}:
 
-\deqn{Q = \mathbf{N}\cdot w}
+\deqn{Q = \mathbf{N}\cdot (m \odot w)}
 \itemize{
 \item Patch emigration rates
 and egg laying rates by adult mosquitoes
@@ -66,10 +69,14 @@ among the aquatic habitats in that
 patch by relative availability.
 
 The algorithm is motivated by \emph{searching} for aquatic habitat.
-Each habitat is assigned a \emph{search weight} \eqn{(w).} Habitat
-availability \eqn{(Q)} sums the search weights by patch.
+Each modeled habitat is assigned a per-copy \emph{search weight} \eqn{(w)}
+and a multiplicity \eqn{(m)}, the number of habitat replicates.
+
+Habitat availability \eqn{(Q)} sums
+multiplicity-weighted search weights by patch.
 Of the eggs laid in productive habitats in the \eqn{j^{th}} patch,
-the fraction laid in the \eqn{i^{th}} habitat is \eqn{w_i / Q_j.}
+the fraction laid in each physical copy of the \eqn{i^{th}} modeled
+habitat is \eqn{w_i / Q_j.}
 
 This is computed by constructing the laying matrix, \eqn{\mathbf U},
 an \code{nHabitats} \eqn{\times} \code{nPatches} matrix. To

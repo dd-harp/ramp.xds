@@ -47,7 +47,9 @@ computes the force of infection (FoI) for all the population strata from:
 
 
 \strong{Mosquito Ecology:} the \strong{L} and \strong{M} processes communicate through the habitat interface. Aquatic
-habitats are located in the patches and configured during basic setup by passing the habitat membership vector. See the \href{https://dd-harp.github.io/ramp.xds/articles/EggLaying.html}{Habitats and Mosquito Ecology vignette}.
+habitats are located in patches and configured during basic setup by passing
+\code{habitat_membership}; \code{habitat_multiplicity} can represent groups of identical
+physical habitats. See the \href{https://dd-harp.github.io/ramp.xds/articles/EggLaying.html}{Habitats and Mosquito Ecology vignette}.
 \itemize{
 \item \strong{Patch Dynamics} -- adult mosquito populations are distributed in patches (see \link{xds_info_patch_dynamics})
 \item \strong{Aquatic Habitats} -- aquatic habitats are located in patches (see \link{xds_info_aquatic_habitats})

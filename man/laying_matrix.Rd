@@ -18,10 +18,14 @@ among the aquatic habitats in that
 patch by relative availability.
 
 The algorithm is motivated by \emph{searching} for aquatic habitat.
-Each habitat is assigned a \emph{search weight} \eqn{(w).} Habitat
-availability \eqn{(Q)} sums the search weights by patch.
+Each modeled habitat is assigned a per-copy \emph{search weight} \eqn{(w)}
+and a multiplicity \eqn{(m)}, the number of habitat replicates.
+
+Habitat availability \eqn{(Q)} sums
+multiplicity-weighted search weights by patch.
 Of the eggs laid in productive habitats in the \eqn{j^{th}} patch,
-the fraction laid in the \eqn{i^{th}} habitat is \eqn{w_i / Q_j.}
+the fraction laid in each physical copy of the \eqn{i^{th}} modeled
+habitat is \eqn{w_i / Q_j.}
 
 This is computed by constructing the laying matrix, \eqn{\mathbf U},
 an \code{nHabitats} \eqn{\times} \code{nPatches} matrix. To

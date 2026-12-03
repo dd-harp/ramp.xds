@@ -43,7 +43,9 @@
 #' @section ML Interface:
 #'
 #' **Mosquito Ecology:** the **L** and **M** processes communicate through the habitat interface. Aquatic
-#' habitats are located in the patches and configured during basic setup by passing the habitat membership vector. See the [Habitats and Mosquito Ecology vignette](https://dd-harp.github.io/ramp.xds/articles/EggLaying.html).
+#' habitats are located in patches and configured during basic setup by passing
+#' `habitat_membership`; `habitat_multiplicity` can represent groups of identical
+#' physical habitats. See the [Habitats and Mosquito Ecology vignette](https://dd-harp.github.io/ramp.xds/articles/EggLaying.html).
 #'
 #'  - **Patch Dynamics** -- adult mosquito populations are distributed in patches (see [xds_info_patch_dynamics])
 #'

@@ -54,8 +54,8 @@
 #' user-defined function. If so, the user should use `saveRDS` and `readRDS`
 #' rather than `saveXDS` and `readXDS` 
 #' 
-#' 3. Setup expects that `membership= c(1:nPatches)`, but any membership vector
-#' works.  
+#' 3. The habitat layout is initialized on `xds_obj` before this module setup.
+#' Habitat multiplicity defaults to one per modeled habitat.
 #' 
 #'
 #' @name trivialL
@@ -197,23 +197,24 @@ make_L_obj_trivial = function(nHabitats, options=list(),
 #' @return an **`xds`** model object
 #' @keywords internal
 #' @export
-setup_L_obj.trivialL = function(Lname, membership, xds_obj, options=list(), s=1){
+setup_L_obj.trivialL = function(Lname, xds_obj, options=list(), s=1){
   xds_obj$Lname = "trivialL"
   forced_by = list()
   forced_by$what = "Lambda"
   class(forced_by) = "Lambda"
   xds_obj$forced_by = forced_by
-  xds_obj$L_obj[[s]] = make_L_obj_trivial(length(membership), options)
-  if(length(membership)!= xds_obj$nHabitats) xds_obj <- setup_habitats(xds_obj, membership)
-  xds_obj <- setup_habitat_search_weights("setup", xds_obj, options=list(membership=membership), s=s)
+  xds_obj$L_obj[[s]] = make_L_obj_trivial(xds_obj$nHabitats, options)
+  xds_obj <- setup_habitat_search_weights("setup", xds_obj, s=s)
   return(xds_obj)
 }
 
 #' @inheritParams setup_L_obj
 #' @rdname setup_L_obj.trivialL
 #' @export
-setup_L_obj.trivial = function(Lname, membership, xds_obj, options=list(), s=1){
-  setup_L_obj.trivialL(Lname, membership, xds_obj, options=options, s=s)
+setup_L_obj.trivial = function(Lname, xds_obj, options=list(), s=1){
+  setup_L_obj.trivialL(
+    Lname, xds_obj, options=options, s=s
+  )
 }
 
 

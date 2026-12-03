@@ -23,9 +23,9 @@ water bodies that are unsuitable for larval development
 }
 \details{
 Habitat availability denoted \eqn{Q},
-sums habitat search weights, \eqn{w}, by patch
-using the habitat membership matrix, \eqn{N}:
-\deqn{Q = {N} \cdot w.}
+sums multiplicity-weighted, per-copy habitat search weights, \eqn{w}, by patch
+using the habitat membership matrix, \eqn{N}, with multiplicity \eqn{m}:
+\deqn{Q = {N} \cdot (m \odot w).}
 
 If some ovitraps (\eqn{Q_t}) and bad_habitats (\eqn{Q_b}) are
 also available, then total availability of laying sites is

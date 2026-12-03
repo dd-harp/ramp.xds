@@ -31,7 +31,9 @@ of each one in the patch is given by:
 \deqn{\zeta = \frac{\textstyle{Q}}{\textstyle{Q+W+O}}}
 
 \strong{Laying in Habitats} --- eggs laid in habitats are distributed by the
-laying matrix \eqn{(\mathbf{U})}.
+laying matrix \eqn{(\mathbf{U})}. Each modeled habitat receives the eggs
+for one physical copy; its total contribution across all copies is its
+multiplicity times that per-copy amount.
 
 \deqn{\eta = \mathbf{U} \cdot \zeta G }
 }

@@ -55,9 +55,10 @@ XY interface has three parts:
 ## ML Interface
 
 **Mosquito Ecology:** the **L** and **M** processes communicate through
-the habitat interface. Aquatic habitats are located in the patches and
-configured during basic setup by passing the habitat membership vector.
-See the [Habitats and Mosquito Ecology
+the habitat interface. Aquatic habitats are located in patches and
+configured during basic setup by passing `habitat_membership`;
+`habitat_multiplicity` can represent groups of identical physical
+habitats. See the [Habitats and Mosquito Ecology
 vignette](https://dd-harp.github.io/ramp.xds/articles/EggLaying.html).
 
 - **Patch Dynamics** – adult mosquito populations are distributed in
@@ -88,6 +89,6 @@ vignette](https://dd-harp.github.io/ramp.xds/articles/EggLaying.html).
 
 - ML Interface
 
-  - [xds_info_emergence](https://dd-harp.github.io/ramp.xds/reference/xds_info_emergence.md)
+  - [xds_info_emergence](https://dd-harp.github.io/ramp.xds/reference/emerging_adults.md)
 
   - [xds_info_egg_laying](https://dd-harp.github.io/ramp.xds/reference/egg_laying.md)

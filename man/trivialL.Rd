@@ -38,8 +38,8 @@ from the stored parameters.
 \code{F_season}, \code{F_trend}, and \code{F_shock} can be set up manually by passing any
 user-defined function. If so, the user should use \code{saveRDS} and \code{readRDS}
 rather than \code{saveXDS} and \code{readXDS}
-\item Setup expects that \code{membership= c(1:nPatches)}, but any membership vector
-works.
+\item The habitat layout is initialized on \code{xds_obj} before this module setup.
+Habitat multiplicity defaults to one per modeled habitat.
 }
 }
 \section{Parameters}{

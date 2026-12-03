@@ -4,13 +4,14 @@
 \alias{habitat_vector}
 \title{The habitat vector}
 \description{
-Each aquatic habitat is located in a patch.
+Each modeled aquatic habitat is located in a patch and can represent
+multiple identical physical habitats through \code{habitat_multiplicity}.
 
 The habitat vector is passed to a basic setup function
-through the argument \code{membership}.
+through the argument \code{habitat_membership}.
 \itemize{
-\item \code{membership} is a vector of positive integers
-\item \code{nHabitats <- length(membership)}
+\item \code{habitat_membership} is a vector of positive integers
+\item \code{nHabitats <- length(habitat_membership)}
 }
 }
 \note{
@@ -21,8 +22,8 @@ about patch locations is stored in the
 \section{Habitat Vector}{
 
 
-A habitat vector \eqn{(V)} indexes
-the patches where each aquatic habitat can be found.
+A \code{habitat_membership} vector \eqn{(V)} indexes
+the patches where each modeled aquatic habitat can be found.
 
 If the \eqn{i^{th}}
 habitat is located in the \eqn{j^{th}} patch, then \eqn{V_i = j.}

@@ -104,10 +104,11 @@ Information about visitors is used by the transmission module.
 
 ## The **ML** Interface
 
-The **ML** interface manages the habitats, egg laying and emergence. At
-basic setup, the habitat **membership** vector is used to construct the
-habitat matrix that \\(N\\) sums adults emerging from aquatic habitats
-by patch.
+The **ML** interface manages habitats, egg laying, and emergence. At
+basic setup, the `habitat_membership` vector is used to construct the
+habitat matrix that sums adult emergence by patch.
+`habitat_multiplicity` scales availability and total emergence for each
+modeled habitat group.
 
 To build models,
 

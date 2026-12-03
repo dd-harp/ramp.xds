@@ -40,4 +40,4 @@ an **`xds`** model object
 ## See also
 
 [xds_setup](https://dd-harp.github.io/ramp.xds/reference/xds_setup.md),
-[xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_habitat.md)
+[xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md)

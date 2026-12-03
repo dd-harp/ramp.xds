@@ -11,7 +11,8 @@ xds_setup_mosy(
   MYname = "basicM",
   Lname = "basicL",
   nPatches = 1,
-  membership = 1,
+  habitat_membership = 1,
+  habitat_multiplicity = 1,
   HPop = 1000,
   searchQ = list(),
   MYoptions = list(),
@@ -38,10 +39,14 @@ xds_setup_mosy(
 
   the number of patches
 
-- membership:
+- habitat_membership:
 
   the habitat membership vector or
   [habitat_vector](https://dd-harp.github.io/ramp.xds/reference/habitat_vector.md)
+
+- habitat_multiplicity:
+
+  the number of habitat replicates
 
 - HPop:
 
@@ -135,16 +140,21 @@ Set up the model structure:
 - `nPatches` - the number of patches (see
   [xds_info_patch_dynamics](https://dd-harp.github.io/ramp.xds/reference/xds_info_patch_dynamics.md))
 
-- `membership` - the habitat membership vector (see
+- `habitat_membership` - the habitat membership vector (see
   [habitat_vector](https://dd-harp.github.io/ramp.xds/reference/habitat_vector.md))
+
+- `habitat_multiplicity` - the number of identical physical habitats
+  represented by each modeled habitat A scalar value is repeated for all
+  modeled habitats; the default is one.
 
 During setup:
 
-- The structural parameter `nHabitats` is set to `length(membership)`
+- The structural parameter `nHabitats` is set to
+  `length(habitat_membership)`
 
 - The structural parameter `nStrata` is set to `nPatches`
 
-- `nPatches` is checked and set to `max(membership, nPatches)`
+- `nPatches` is checked and set to `max(habitat_membership, nPatches)`
 
 - `nVectorSpecies`\\(=1\\)
 
@@ -154,7 +164,7 @@ If `nPatches`\\(\>1\\), set up some basic aspects of egg laying, blood
 feeding, mosquito spatial dynamics, and exposure:
 
 - `searchQ` the habitat search weights (see
-  [xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_habitat.md))
+  [xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md))
 
 - `Koptions` sets up a mosquito dispersal matrix (see
   [xds_info_mosquito_dispersal](https://dd-harp.github.io/ramp.xds/reference/xds_info_mosquito_dispersal.md))

@@ -6,16 +6,17 @@
 \description{
 Aquatic habitats are distributed among patches on a landscape.
 \describe{
-\item{\code{membership}}{the \link[=habitat_vector]{habitat vector}}
-\item{\code{nHabitats}}{the number of habitats (\code{length(membership)}) }
+\item{\code{habitat_membership}}{the \link[=habitat_vector]{habitat vector}}
+\item{\code{habitat_multiplicity}}{the number of identical physical habitats represented by each modeled habitat}
+\item{\code{nHabitats}}{the number of modeled habitats (\code{length(habitat_membership)}) }
 \item{\code{search_weights} or \eqn{w}}{a vector: a search weight for each aquatic habitat}
 }
 }
 \section{Habitat Vector}{
 
 
-A habitat vector \eqn{(V)} indexes
-the patches where each aquatic habitat can be found.
+A \code{habitat_membership} vector \eqn{(V)} indexes
+the patches where each modeled aquatic habitat can be found.
 
 If the \eqn{i^{th}}
 habitat is located in the \eqn{j^{th}} patch, then \eqn{V_i = j.}
@@ -71,7 +72,9 @@ of each one in the patch is given by:
 \deqn{\zeta = \frac{\textstyle{Q}}{\textstyle{Q+W+O}}}
 
 \strong{Laying in Habitats} --- eggs laid in habitats are distributed by the
-laying matrix \eqn{(\mathbf{U})}.
+laying matrix \eqn{(\mathbf{U})}. Each modeled habitat receives the eggs
+for one physical copy; its total contribution across all copies is its
+multiplicity times that per-copy amount.
 
 \deqn{\eta = \mathbf{U} \cdot \zeta G }
 }

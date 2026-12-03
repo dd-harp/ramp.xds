@@ -1,4 +1,15 @@
 test_that("remaining species interfaces put options before a default index", {
+  expect_identical(
+    names(formals(setup_L_obj)),
+    c("Lname", "xds_obj", "options", "s")
+  )
+  for (module in c("basicL", "trivialL", "trivial")) {
+    expect_identical(
+      names(formals(getS3method("setup_L_obj", module))),
+      c("Lname", "xds_obj", "options", "s")
+    )
+  }
+
   families <- list(
     change_MY_inits=c("basicM", "GeM", "SI", "macdonald", "RMdts", "trivialMY"),
     setup_L_inits=c("basicL", "trivialL"),
@@ -34,7 +45,7 @@ test_that("initial-value changes preserve positional, named and species behavior
     component <- if (is_MY) "MY_obj" else "L_obj"
     options <- if (is_MY) list(M=20, Y=3) else list(L=20)
     model2 <- if (is_MY) setup_MY_obj("SI", model, s=2) else
-      setup_L_obj("basicL", 1, model, s=2)
+      setup_L_obj("basicL", model, s=2)
     changed <- fun(model2, options)
     expect_equal(changed, fun(model2, options=options, s=1))
     expected <- model2[[component]][[1]]$inits

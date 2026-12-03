@@ -5,7 +5,7 @@ Make the habitat matrix \\((\mathbf{N})\\) from the habitat vector.
 ## Usage
 
 ``` r
-make_habitat_matrix(nPatches, membership)
+make_habitat_matrix(nPatches, habitat_membership)
 ```
 
 ## Arguments
@@ -14,7 +14,7 @@ make_habitat_matrix(nPatches, membership)
 
   the number of patches
 
-- membership:
+- habitat_membership:
 
   a habitat vector (see
   [habitat_vector](https://dd-harp.github.io/ramp.xds/reference/habitat_vector.md))
@@ -25,8 +25,8 @@ the habitat matrix
 
 ## Habitat Vector
 
-A habitat vector \\((V)\\) indexes the patches where each aquatic
-habitat can be found.
+A `habitat_membership` vector \\((V)\\) indexes the patches where each
+modeled aquatic habitat can be found.
 
 If the \\(i^{th}\\) habitat is located in the \\(j^{th}\\) patch, then
 \\(V_i = j.\\)
