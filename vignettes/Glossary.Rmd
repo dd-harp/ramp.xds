@@ -33,7 +33,7 @@ This glossary defines the core terminology used in **`ramp.xds`**. Terms are gro
 : The basic unit of human / host population structure. A model has `nStrata` strata within each host species. Strata represent sub-populations that may differ in location, risk, age, or other attributes. Transmission exposure is computed for each stratum.
 
 **Habitat**
-: The basic unit for immature mosquito ecology. A model has `nHabitats` habitats, which are distributed across patches according to a habitat membership matrix. Immature mosquito populations develop in aquatic habitats: eggs are laid by adults that hatch into the first larval instar; there are four distinct instars before pupation; and aduls emerge from the pupae.
+: The basic unit for immature mosquito ecology. A model has `nHabitats` modeled habitats, distributed across patches according to `habitat_membership`. `habitat_multiplicity` allows each modeled habitat to represent identical physical habitats. Immature mosquito populations develop in aquatic habitats: eggs are laid by adults that hatch into the first larval instar; there are four distinct instars before pupation; and adults emerge from the pupae.
 
 ---
 

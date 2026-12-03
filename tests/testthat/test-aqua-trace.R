@@ -6,7 +6,7 @@ numeric_tol <- 1e-5
 
 test_that("forced emergence works with equilibrium", {
   nPatches <- 3
-  membership = c(1,2,3,3)
+  habitat_membership = c(1,2,3,3)
   nHabitats <- 4
   residence <- c(1:3)
 
@@ -51,7 +51,7 @@ test_that("forced emergence works with equilibrium", {
 
   params <- xds_setup(MYname = "macdonald", Lname="trivialL", XHname="trivialXH", Koptions=K_matrix,
                       MYoptions = MYo, Loptions = Lo, XHoptions = Xo, residence=residence,
-                      nPatches=nPatches, membership=membership, HPop = rep(1000, nPatches))
+                      nPatches=nPatches, habitat_membership=habitat_membership, HPop = rep(1000, nPatches))
 
   params <- xds_solve(params)
   out <- params$outputs$last_y

@@ -4,12 +4,10 @@
 \alias{setup_L_obj}
 \title{Set up the module object (\strong{L})}
 \usage{
-setup_L_obj(Lname, membership, xds_obj, options = list(), s = 1)
+setup_L_obj(Lname, xds_obj, options = list(), s = 1)
 }
 \arguments{
 \item{Lname}{the class name of the \strong{L} module}
-
-\item{membership}{the habitats' patch membership vector}
 
 \item{xds_obj}{an \strong{\code{xds}} model object}
 
@@ -24,7 +22,7 @@ an \strong{\code{xds}} model object
 Set up the selected module and its interface ports for the
 \eqn{s^{th}} vector species in the \strong{L} component.
 \itemize{
-\item Pass \code{membership}, \code{xds_obj}, \code{options}, and \code{s} to the selected setup method.
+\item Pass \code{xds_obj}, \code{options}, and \code{s} to the selected setup method.
 \item Let that method construct the module object and configure its
 initial values and habitat interface as appropriate for the module.
 \item Return the updated \strong{\code{xds}} model object.

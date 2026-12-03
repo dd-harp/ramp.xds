@@ -551,14 +551,21 @@ reference:
   - habitat_availability
   - laying_matrix
   - egg_laying
-  - xds_info_emergence
+  - emerging_adults
   - setup_egg_laying_interface
   - get_habitats
+  - get_habitat_membership
   - get_habitat_matrix
+- subtitle: Habitat Multiplicity
+  contents:
+  - habitat_multiplicity
+  - get_habitat_multiplicity
+  - change_habitat_multiplicity
 - subtitle: Habitat Search Weights
   desc: Searching for Habitats
   contents:
-  - xds_info_search_weights_habitat
+  - searching_for_habitats
+  - habitat_search_weights
   - setup_habitat_search_weights
   - change_habitat_search_weights
   - check_habitat_search_weights
@@ -619,7 +626,7 @@ reference:
   - xds_info_availability 
   - available_blood_hosts
   - habitat_availability
-  - xds_info_search_weights_habitat
+  - habitat_search_weights
   - xds_info_available_sugar 
   - xds_info_mosquito_traps
 - title: Forcing 

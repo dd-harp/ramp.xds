@@ -1,6 +1,16 @@
 # Compute egg laying
 
-Computes eggs laid in aquatic habitats.
+- \\(\eta\\) or `eta`:
+
+  eggs laid, per habitat
+
+Compute \\(\eta\\):
+
+- for discrete time systems, the number of eggs laid in each aquatic
+  habitat on a day
+
+- for differential equations, the rate that eggs are laid in each
+  aquatic habitat, per day
 
 ## Usage
 

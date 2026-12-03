@@ -15,8 +15,9 @@ make_xds_object_template(
   xds = "xde",
   frame = "full",
   nPatches = 1,
-  membership = 1,
-  residence = 1
+  residence = 1,
+  habitat_membership = 1,
+  habitat_multiplicity = 1
 )
 ```
 
@@ -35,13 +36,17 @@ make_xds_object_template(
 
   is the number of patches
 
-- membership:
-
-  the patch where each aquatic habitat is found
-
 - residence:
 
   the patch where each stratum resides
+
+- habitat_membership:
+
+  the patch where each modeled aquatic habitat is found
+
+- habitat_multiplicity:
+
+  the number of habitat replicates
 
 ## Value
 
@@ -56,8 +61,8 @@ Second, the function sets the values of the **structural parameters**:
 
 - **`nPatches`** or \\(N_p\\) is the number of patches
 
-- **`nHabitats`** or \\(N_q\\), the number of aquatic habitats, is set
-  to `length(membership)`
+- **`nHabitats`** or \\(N_q\\), the number of modeled aquatic habitats,
+  is set to `length(habitat_membership)`
 
 - **`nStrata`** or \\(N_h\\), the number of human/host population
   strata, is set to `length(residence)`

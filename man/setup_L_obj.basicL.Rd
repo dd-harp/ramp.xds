@@ -4,12 +4,10 @@
 \alias{setup_L_obj.basicL}
 \title{Set up the module object for \code{basicL} (\strong{L})}
 \usage{
-\method{setup_L_obj}{basicL}(Lname, membership, xds_obj, options = list(), s = 1)
+\method{setup_L_obj}{basicL}(Lname, xds_obj, options = list(), s = 1)
 }
 \arguments{
 \item{Lname}{the class name of the \strong{L} module}
-
-\item{membership}{the habitats' patch membership vector}
 
 \item{xds_obj}{an \strong{\code{xds}} model object}
 

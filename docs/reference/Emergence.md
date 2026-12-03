@@ -1,6 +1,10 @@
 # Compute emerging adults
 
-Compute emerging adults at time \\(t\\).
+- \\(\Lambda\\) or `Lambda`:
+
+  the number of adults emerging in each patch, per day
+
+Compute the number of emergent adults, per patch.
 
 ## Usage
 
@@ -26,16 +30,41 @@ Emergence(t, y, xds_obj)
 
 an **`xds`** model object
 
+## Note
+
+The number of emerging adults is stored as `xds_obj$terms$Lambda[[s]]`
+
 ## Emergence
 
-During setup, the habitat matrix \\((\mathbf{N})\\) is built from the
-habitat membership vector by
-[make_habitat_matrix](https://dd-harp.github.io/ramp.xds/reference/make_habitat_matrix.md).
-The function Emergence calls
-[F_emerge](https://dd-harp.github.io/ramp.xds/reference/F_emerge.md) to
-get the adult mosquitoes emerging from each habitat \\((\alpha)\\) and
-computes and stores emergence by patch (`Lambda` or \\(\Lambda\\)):
-\$\$\Lambda = \mathbf{N} \cdot \alpha\$\$
+Adult mosquitoes break out of their pupal case and emerge from aquatic
+habitats:
+
+- for discrete-time systems, \\(\alpha\\) is the number that emerged on
+  a day, per habitat
+
+- for differential equations, \\(\alpha\\) is the rate, per habitat, per
+  day
+
+- \\(\alpha\\) is computed by an **L**-component function
+  \\(F\_\alpha\\) or
+  [`F_emerge`](https://dd-harp.github.io/ramp.xds/reference/F_emerge.md)
+
+The variables in **L** component represent either a single habitat, or
+if \\(m\>1\\), a set of \\(m\\) identical habitats (see
+[habitat_multiplicity](https://dd-harp.github.io/ramp.xds/reference/habitat_multiplicity.md))
+
+The dynamical term describing adult mosquitoes, per patch, is computed
+and stored. It is
+
+- a number (`Lambda` or \\(\Lambda\\)) for discrete time systems
+
+- rate (`Lambda` or \\(\Lambda\\)) for sytems of differential equations
+
+It computed by getting \\(\alpha\\): \$\$\alpha=F\_\alpha(t, y, ...)\$\$
+The total emerging from each class of habitats is \$\$m \odot \alpha\$\$
+The number of emerging adults, per patch, is summed by taking a dot
+product with the habitat matrix \\((\mathbf N)\\): \$\$\Lambda =
+\mathbf{N} \cdot (m \odot \alpha)\$\$
 
 ## See also
 

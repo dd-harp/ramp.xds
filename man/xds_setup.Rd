@@ -13,7 +13,8 @@ xds_setup(
   Loptions = list(),
   nPatches = 1,
   residence = 1,
-  membership = 1,
+  habitat_membership = 1,
+  habitat_multiplicity = 1,
   HPop = 1000,
   searchB = list(),
   TSoptions = list(),
@@ -40,7 +41,9 @@ xds_setup(
 
 \item{residence}{the index of the patch where each human population stratum resides (see \link{residence_vector})}
 
-\item{membership}{the habitat membership vector or \link{habitat_vector}}
+\item{habitat_membership}{the habitat membership vector or \link{habitat_vector}}
+
+\item{habitat_multiplicity}{the number of habitat replicates}
 
 \item{HPop}{the initial human population density for each stratum}
 
@@ -106,14 +109,15 @@ Set up the model structure:
 \itemize{
 \item \code{nPatches} - the number of patches (see \link{xds_info_patch_dynamics})
 \item \code{residence} - the human residence vector (see \link{residence_vector} and \link{residence_matrix})
-\item \code{membership} - the habitat membership vector (see \link{xds_info_aquatic_habitats})
+\item \code{habitat_membership} - the habitat membership vector (see \link{xds_info_aquatic_habitats})
+\item \code{habitat_multiplicity} - the number of replicated habitats
 }
 
 During setup:
 \itemize{
 \item The structural parameter \code{nStrata} is set to \code{length(residence)}
-\item The structural parameter \code{nHabitats} is set to \code{length(membership)}
-\item \code{nPatches} is checked and set to \code{max(membership, nPatches)}
+\item The structural parameter \code{nHabitats} is set to \code{length(habitat_membership)}
+\item \code{nPatches} is checked and set to \code{max(habitat_membership, nPatches)}
 \item \code{nVectorSpecies}\eqn{=1}
 \item \code{nHostSpecies}\eqn{=1}
 }

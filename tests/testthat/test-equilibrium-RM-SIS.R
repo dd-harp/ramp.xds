@@ -10,7 +10,7 @@ test_that("test equilibrium with macdonald adults (DDE), SIS_xde humans, trivial
   nPatches <- 2
   residence <- c(1:2)
   nStrata <- length(residence)
-  membership <- c(1:2)
+  habitat_membership <- c(1:2)
 
   # parameters
   b <- 0.55
@@ -93,7 +93,7 @@ test_that("test equilibrium with macdonald adults (DDE), SIS_xde humans, trivial
                       Lname = "trivialL", Loptions=Lo,
                       TSoptions = TaR, Koptions=K_matrix,
                       XHname = "SIS", XHoptions=Xo, HPop=H, 
-                      membership=membership, nPatches=nPatches, 
+                      habitat_membership=habitat_membership, nPatches=nPatches,
                       residence=residence)
 
 

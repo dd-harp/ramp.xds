@@ -83,7 +83,7 @@ pages and functions that provide fuller explanations.
 
   The transition from aquatic immature stages to adult mosquitoes in
   patches. See
-  [xds_info_emergence](https://dd-harp.github.io/ramp.xds/reference/xds_info_emergence.md).
+  [xds_info_emergence](https://dd-harp.github.io/ramp.xds/reference/emerging_adults.md).
 
 - Bionomics:
 

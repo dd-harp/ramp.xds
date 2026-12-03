@@ -12,3 +12,5 @@ LICENSE.md
 ^1$
 ^\.positai$
 ^\.claude$
+^doc$
+^Meta$

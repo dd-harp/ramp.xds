@@ -29,9 +29,9 @@ guarantee mathematical consistency for egg laying and emergence. This
 function initializes lists in `xds_obj$terms` for the first vector
 species:
 
-- `G`: eggs laid in each patch
+- `G`: eggs laid by adults in each patch
 
-- `eta`: eggs laid in each habitat
+- `eta`: the number of eggs laid in each habitat
 
 - `alpha`: emergence from each habitat
 

@@ -23,7 +23,7 @@ Set up a `basicL` module object for the **L** component and the
 
 ``` r
 # S3 method for class 'basicL'
-setup_L_obj(Lname, membership, xds_obj, options = list(), s = 1)
+setup_L_obj(Lname, xds_obj, options = list(), s = 1)
 ```
 
 ## Arguments
@@ -31,10 +31,6 @@ setup_L_obj(Lname, membership, xds_obj, options = list(), s = 1)
 - Lname:
 
   the class name of the **L** module
-
-- membership:
-
-  the habitats' patch membership vector
 
 - xds_obj:
 

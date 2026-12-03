@@ -2,7 +2,7 @@
 % Please edit documentation in R/habitats.R
 \name{get_habitats}
 \alias{get_habitats}
-\title{Get the habitat membership vector}
+\title{Get habitats}
 \usage{
 get_habitats(xds_obj)
 }
@@ -10,11 +10,13 @@ get_habitats(xds_obj)
 \item{xds_obj}{an \strong{\code{xds}} model object}
 }
 \value{
-the patch membership for aquatic habitats, a numeric vector
+a list with stored habitat information
 }
 \description{
-Inspect the habitat membership vector.
+Get the stored information about habitats, including
+\itemize{
+\item the habitat membership vector
+\item habitat multiplicity
+\item habitat features
 }
-\seealso{
-\link{habitat_vector}
 }

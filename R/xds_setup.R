@@ -48,12 +48,13 @@
 #' Set up the model structure:
 #' - `nPatches` - the number of patches (see [xds_info_patch_dynamics])
 #' - `residence` - the human residence vector (see [residence_vector] and [residence_matrix])
-#' - `membership` - the habitat membership vector (see [xds_info_aquatic_habitats])
+#' - `habitat_membership` - the habitat membership vector (see [xds_info_aquatic_habitats])
+#' - `habitat_multiplicity` - the number of replicated habitats
 #'
 #' During setup:
 #' - The structural parameter `nStrata` is set to `length(residence)`
-#' - The structural parameter `nHabitats` is set to `length(membership)`
-#' - `nPatches` is checked and set to `max(membership, nPatches)`
+#' - The structural parameter `nHabitats` is set to `length(habitat_membership)`
+#' - `nPatches` is checked and set to `max(habitat_membership, nPatches)`
 #' - `nVectorSpecies`\eqn{=1}
 #' - `nHostSpecies`\eqn{=1}
 #'
@@ -84,7 +85,8 @@
 #' @param Loptions a named list to set parameter values and initial conditions for the **L** component
 #' @param nPatches the number of patches
 #' @param residence the index of the patch where each human population stratum resides (see [residence_vector])
-#' @param membership the habitat membership vector or [habitat_vector]
+#' @param habitat_membership the habitat membership vector or [habitat_vector]
+#' @param habitat_multiplicity the number of habitat replicates
 #' @param HPop the initial human population density for each stratum
 #' @param searchB a vector of blood search weights or setup options (see [setup_blood_search_weights])
 #' @param TSoptions a time spent matrix or setup options (see [setup_timespent])
@@ -104,7 +106,8 @@ xds_setup = function(
      Loptions = list(),
      nPatches = 1,
      residence = 1,
-     membership = 1,
+     habitat_membership = 1,
+     habitat_multiplicity = 1,
      HPop = 1000,
      searchB = list(),
      TSoptions = list(),
@@ -113,12 +116,16 @@ xds_setup = function(
      xds = 'xde',
      model_name = "unnamed"
 ){
-  nPatches = max(membership, nPatches)
-  xds_obj <- make_xds_object_template(xds, 'full', nPatches, membership, residence)
+  nPatches = max(habitat_membership, nPatches)
+  xds_obj <- make_xds_object_template(
+    xds, 'full', nPatches, residence, habitat_membership, 
+    habitat_multiplicity)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname = Lname
-  xds_obj <- setup_L_obj(Lname, membership, xds_obj, options=Loptions, s=1)
+  xds_obj <- setup_L_obj(
+    Lname, xds_obj, options=Loptions, s=1
+  )
 
   # Adult Mosquito Dynamics
   xds_obj$MYname = MYname
@@ -188,12 +195,14 @@ xds_setup = function(
 #'
 #' Set up the model structure:
 #' - `nPatches` - the number of patches (see [xds_info_patch_dynamics])
-#' - `membership` - the habitat membership vector (see [habitat_vector])
+#' - `habitat_membership` - the habitat membership vector (see [habitat_vector])
+#' - `habitat_multiplicity` - the number of identical physical habitats represented by each modeled habitat
+#'   A scalar value is repeated for all modeled habitats; the default is one.
 #'
 #' During setup:
-#' - The structural parameter `nHabitats` is set to `length(membership)`
+#' - The structural parameter `nHabitats` is set to `length(habitat_membership)`
 #' - The structural parameter `nStrata` is set to `nPatches`
-#' - `nPatches` is checked and set to `max(membership, nPatches)`
+#' - `nPatches` is checked and set to `max(habitat_membership, nPatches)`
 #' - `nVectorSpecies`\eqn{=1}
 #'
 #' @section Basic Spatial Dynamics:
@@ -224,7 +233,8 @@ xds_setup = function(
 #' @param MYname the name of an **MY** module (see [MY_module_list])
 #' @param Lname the name of an **L** module (see [L_module_list])
 #' @param nPatches the number of patches
-#' @param membership the habitat membership vector or [habitat_vector]
+#' @param habitat_membership the habitat membership vector or [habitat_vector]
+#' @param habitat_multiplicity the number of habitat replicates
 #' @param HPop the initial human population density for each stratum
 #' @param searchQ is a vector of search weights for egg laying
 #' @param MYoptions a list to configure the **MY** Component module
@@ -242,7 +252,8 @@ xds_setup_mosy = function(
      Lname = "basicL",
      ### Model Structure
      nPatches = 1,
-     membership=1,
+     habitat_membership=1,
+     habitat_multiplicity=1,
      HPop = 1000,
      ### Setup Parameters
      searchQ = list(),
@@ -253,13 +264,17 @@ xds_setup_mosy = function(
      model_name = "unnamed",
      xds = 'xde'
 ){
-  nPatches = max(membership, nPatches)
+  nPatches = max(habitat_membership, nPatches)
   residence = 1:nPatches
-  xds_obj <- make_xds_object_template(xds, 'mosy', nPatches, membership, residence)
+  xds_obj <- make_xds_object_template(
+    xds, 'mosy', nPatches,  residence,
+    habitat_membership, habitat_multiplicity)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- Lname
-  xds_obj <- setup_L_obj(xds_obj$Lname, membership, xds_obj, options=Loptions, s=1)
+  xds_obj <- setup_L_obj(
+    xds_obj$Lname, xds_obj, options=Loptions, s=1
+  )
 
 
   # Adult Mosquito Dynamics
@@ -356,13 +371,18 @@ xds_setup_aquatic = function(Lname = "basicL",
                              model_name = "unnamed",
                              xds = 'xde'){
   nPatches <- nHabitats
-  membership <- 1:nPatches
+  habitat_membership <- 1:nPatches
+  habitat_multiplicity = rep(1, nPatches)
   residence <- 1:nPatches
-  xds_obj <- make_xds_object_template(xds, 'aquatic', nPatches, membership, residence)
+  xds_obj <- make_xds_object_template(
+    xds, 'aquatic', nPatches, residence, 
+    habitat_membership, habitat_multiplicity)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- Lname
-  xds_obj <- setup_L_obj(xds_obj$Lname, membership, xds_obj, options=Loptions, s=1)
+  xds_obj <- setup_L_obj(
+    xds_obj$Lname, xds_obj, options=Loptions, s=1
+  )
 
   # Adult Mosquito Dynamics
   xds_obj$MYname   <- "trivialMY"
@@ -479,12 +499,13 @@ xds_setup_human = function(XHname = "SIS",
 ){
   nStrata=length(residence)
   HPop = checkIt(HPop, nStrata)
-  membership=1
-  xds_obj <- make_xds_object_template(xds, 'human', nPatches, membership, residence)
+  habitat_membership=habitat_multiplicity=1
+  xds_obj <- make_xds_object_template(
+    xds, 'human', nPatches, residence, habitat_membership, habitat_multiplicity)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- "trivialL"
-  xds_obj <- setup_L_obj(xds_obj$Lname, 1, xds_obj, options=list(), s=membership)
+  xds_obj <- setup_L_obj(xds_obj$Lname, xds_obj, options=list(), s=1)
 
   # Adult Mosquito Dynamics
   xds_obj$MYname   <- "trivialMY"
@@ -599,8 +620,8 @@ xds_setup_eir = function(eir=1/365,
                          model_name = "unnamed"
 ){
   residence  = rep(1, length(HPop))
-  membership = 1
-  xds_obj <- make_xds_object_template(xds, 'eir', 1, membership, residence)
+  xds_obj <- make_xds_object_template(
+    xds, 'eir',1, residence, 1,1) 
   xds_obj$forced_by = xds_obj$frame
 
   xds_obj$EIR_obj <- list()
@@ -620,7 +641,7 @@ xds_setup_eir = function(eir=1/365,
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- "trivialL"
-  xds_obj <- setup_L_obj(xds_obj$Lname, 1, xds_obj, options=list(), s=membership)
+  xds_obj <- setup_L_obj(xds_obj$Lname, xds_obj, options=list(), s=1)
 
   # Adult Mosquito Dynamics
   xds_obj$MYname   <- "trivialMY"

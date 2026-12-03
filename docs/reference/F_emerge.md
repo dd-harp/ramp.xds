@@ -1,7 +1,14 @@
 # Compute adult mosquito emergence (**L**)
 
-Return adult female mosquito emergence per habitat. This is a rate for
-differential equations or a number for discrete-time systems.
+- \\(\alpha\\) or `alpha`:
+
+  the number of adults emerging from each aquatic habitat, per day
+
+Compute the number of emergent adults per aquatic habitat as:
+
+- a daily rate for differential equations
+
+- a number for discrete-time systems
 
 ## Usage
 

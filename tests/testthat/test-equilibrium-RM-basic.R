@@ -11,7 +11,7 @@ test_that("test equilibrium with macdonald adults (DDE), basic competition", {
   nPatches <- 2
   residence <- c(1:2)
   nStrata <- length(residence)
-  membership <- c(1:2)
+  habitat_membership <- c(1:2)
 
   # parameters
   b <- 0.55
@@ -92,7 +92,7 @@ test_that("test equilibrium with macdonald adults (DDE), basic competition", {
   Xo = list(kappa=kappa, HPop=H)
   # parameters for exDE
   params <- xds_setup(MYname = "macdonald", MYoptions=MYo, Lname = "basicL", XHname = "trivialXH", Loptions=Lo, Koptions=K_matrix, XHoptions=list(kappa=I*c/H),
-                       HPop=H, membership=membership, nPatches=nPatches, residence=residence, TSoptions=TaR)
+                       HPop=H, habitat_membership=habitat_membership, nPatches=nPatches, residence=residence, TSoptions=TaR)
 
   params$terms$kappa[[1]] = kappa
 

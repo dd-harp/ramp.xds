@@ -50,7 +50,8 @@ The one-day update in \link{Update_Lt.basicL} is:
 \section{Emergence}{
 
 
-The emergence rate of adult female mosquitoes from each habitat is computed by \link{F_emerge.basicL}:
+The per-copy emergence rate of adult female mosquitoes from each modeled
+habitat is computed by \link{F_emerge.basicL}:
 \deqn{\alpha = \psi e^{-\xi L} L}
 }
 

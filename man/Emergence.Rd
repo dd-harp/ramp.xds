@@ -17,17 +17,41 @@ Emergence(t, y, xds_obj)
 an \strong{\code{xds}} model object
 }
 \description{
-Compute emerging adults at time \eqn{t}.
+\describe{
+\item{\eqn{\Lambda} or \code{Lambda}}{the number of adults emerging in each patch, per day}
+}
+
+Compute the number of emergent adults, per patch.
+}
+\note{
+The number of emerging adults is stored as \code{xds_obj$terms$Lambda[[s]]}
 }
 \section{Emergence}{
 
 
-During setup, the habitat matrix \eqn{(\mathbf{N})} is built from
-the habitat membership vector by \link{make_habitat_matrix}. The function
-\link{Emergence} calls \link{F_emerge} to get the adult mosquitoes emerging from
-each habitat \eqn{(\alpha)} and computes and stores
-emergence by patch (\code{Lambda} or \eqn{\Lambda}):
-\deqn{\Lambda = \mathbf{N} \cdot \alpha}
+Adult mosquitoes break out of their pupal case and emerge from aquatic habitats:
+\itemize{
+\item for discrete-time systems, \eqn{\alpha} is the number that emerged on a day, per habitat
+\item for differential equations, \eqn{\alpha} is the rate, per habitat, per day
+\item \eqn{\alpha} is computed by an \strong{L}-component function \eqn{F_\alpha} or \code{\link{F_emerge}}
+}
+
+The variables in \strong{L} component represent either a single habitat, or if
+\eqn{m>1}, a set of \eqn{m} identical habitats (see \link{habitat_multiplicity})
+
+The dynamical term describing adult mosquitoes, per patch, is computed and stored. It is
+\itemize{
+\item a number (\code{Lambda} or \eqn{\Lambda}) for discrete time systems
+\item rate (\code{Lambda} or \eqn{\Lambda}) for sytems of differential equations
+}
+
+It computed by getting \eqn{\alpha}:
+\deqn{\alpha=F_\alpha(t, y, ...)}
+The total emerging from each class of habitats is \deqn{m \odot \alpha}
+The number of emerging adults, per patch, is
+summed by taking a dot product with
+the habitat matrix \eqn{(\mathbf N)}:
+\deqn{\Lambda = \mathbf{N} \cdot (m \odot \alpha)}
 }
 
 \seealso{

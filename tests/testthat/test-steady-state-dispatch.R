@@ -38,7 +38,7 @@ test_that("steady-state dispatch selects the module and then xds", {
 
 test_that("differential steady states preserve formulas and shapes", {
   for (nPatches in c(1, 2)) {
-    model <- make_xds_object_template(nPatches=nPatches, membership=seq_len(nPatches),
+    model <- make_xds_object_template(nPatches=nPatches, habitat_membership=seq_len(nPatches),
                                      residence=seq_len(nPatches))
     module <- list(nPatches=nPatches, f=rep(0.3, nPatches), q=rep(0.7, nPatches),
                    Omega=diag(0.2, nPatches),
@@ -71,7 +71,7 @@ test_that("differential steady states preserve formulas and shapes", {
 
 test_that("basicM discrete steady states satisfy the update in each species", {
   for (nPatches in c(1, 2, 3)) {
-    model <- make_xds_object_template(nPatches=nPatches, membership=seq_len(nPatches),
+    model <- make_xds_object_template(nPatches=nPatches, habitat_membership=seq_len(nPatches),
                                      residence=seq_len(nPatches))
     model$xds <- structure("dts", class="dts")
     Omega <- diag(0.2, nPatches)
