@@ -221,7 +221,7 @@ treatment. The code looks like this:
     ##     })
     ##   })
     ## }
-    ## <bytecode: 0x11d7cfe60>
+    ## <bytecode: 0x12fa13850>
     ## <environment: namespace:ramp.xds>
 
 Derivatives for the mosquito ecology and “SI” model are computed by
@@ -250,7 +250,7 @@ code looks like this:
     ##     })
     ##   })
     ## }
-    ## <bytecode: 0x11e1e8530>
+    ## <bytecode: 0x12fcb64b0>
     ## <environment: namespace:ramp.xds>
 
 The term \\(\Lambda\\) is passed from the forcing function
@@ -271,5 +271,5 @@ The implementation looks like this:
     ##     V_k = get_variables(shock_par, t, y, xds_obj, s)
     ##     return(Lambda*F_season(t, V_s)*F_trend(t, V_t)*F_shock(t, V_k))
     ## })}
-    ## <bytecode: 0x11e4c74d8>
+    ## <bytecode: 0x16e22adc0>
     ## <environment: namespace:ramp.xds>

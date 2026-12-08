@@ -100,7 +100,6 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_K_matrix.static.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_Omega_dts.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_Omega_xde.html</loc></url>
-<url><loc>https://dd-harp.github.io/ramp.xds/reference/F_Q.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_Qall.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_TaR.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_Upsilon_xde.html</loc></url>
@@ -232,6 +231,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_psi.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_psi.static.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_q.WVB.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/F_q.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_q.random.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_q.static.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/F_rbr.html</loc></url>
@@ -482,6 +482,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/change_eip.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/change_f.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/change_g.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/change_habitat_multiplicity.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/change_habitat_search_weights.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/change_habitat_weights.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/change_mean_forcing.Lambda.html</loc></url>
@@ -559,6 +560,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_eip.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_f.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_g.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/check_habitat_multiplicity.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_habitat_search_weights.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_models.aquatic.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/check_models.eir.html</loc></url>
@@ -637,6 +639,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/dynamical_components.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/egg_laying.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/egg_laying_dynamics.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/emerging_adults.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/environmental_heterogeneity.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/foi2eir.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/foi2eir.nb.html</loc></url>
@@ -747,6 +750,8 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/get_g.trivial.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/get_g.trivialMY.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/get_habitat_matrix.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/get_habitat_membership.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/get_habitat_multiplicity.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/get_habitat_search_weights.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/get_habitats.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/get_inits.html</loc></url>
@@ -842,6 +847,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_availability.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_dynamics.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_matrix.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_multiplicity.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.static.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/habitat_vector.html</loc></url>
@@ -1022,6 +1028,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/saveXDS.eir.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/saveXDS.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/search_weights.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/searching_for_habitats.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/setup_F_bad_habitat.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/setup_F_bad_habitat.static.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/setup_F_bad_habitat.ts_func.html</loc></url>
@@ -1466,6 +1473,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_help_info.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_help_parsing.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_help_setup_options.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_identical_configuration.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_info_aquatic_habitats.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_info_availability.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_info_available_sugar.html</loc></url>
@@ -1535,6 +1543,7 @@
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup_aquatic.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup_eir.html</loc></url>
+<url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup_from_log.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup_human.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup_mosy.html</loc></url>
 <url><loc>https://dd-harp.github.io/ramp.xds/reference/xds_setup_options.html</loc></url>

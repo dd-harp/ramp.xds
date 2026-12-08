@@ -4,6 +4,16 @@ Advanced setup implements *progressive elaboration* after basic setup
 (see
 [xds_basic_setup](https://dd-harp.github.io/ramp.xds/reference/xds_basic_setup.md))
 
+## Setup log
+
+Advanced port setup records its function name, system time, evaluated
+arguments, and options in `xds_obj$log`. Internal setup and parameter
+changes are nested under the operation that called them. List-method
+redispatch is recorded only once, and aliases use the canonical function
+name. The model object itself is not copied into its log. Use
+[xds_setup_from_log](https://dd-harp.github.io/ramp.xds/reference/xds_setup_from_log.md)
+to replay the recorded operations.
+
 ## Humans / Hosts (**XH**)
 
 - **Human Mobility**
