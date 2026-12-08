@@ -47,6 +47,11 @@ check_blood_search_weights = function(blood_search_weights, nStrata){
 #' 
 #' @export
 change_blood_search_weights = function(blood_search_weights, xds_obj, i=1){
+  if (!.xds_log_active(xds_obj, "change_blood_search_weights")) {
+    return(.with_xds_log(
+      "change_blood_search_weights", list(blood_search_weights=blood_search_weights, xds_obj=xds_obj, i=i), change_blood_search_weights
+    ))
+  }
   check_blood_search_weights(blood_search_weights, xds_obj$nStrata[i])
   xds_obj$XH_obj[[i]]$search_weights <- blood_search_weights
   xds_obj$XH_obj[[i]]$search_weights_obj <- make_static_obj()
@@ -69,6 +74,11 @@ change_blood_search_weights = function(blood_search_weights, xds_obj, i=1){
 #' @seealso [xds_setup], [xds_info_search_weights_blood]
 #' @export
 setup_blood_search_weights = function(name, xds_obj, options = list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_blood_search_weights")) {
+    return(.with_xds_log(
+      "setup_blood_search_weights", list(name=name, xds_obj=xds_obj, options=options, i=i), setup_blood_search_weights
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_blood_search_weights", options)

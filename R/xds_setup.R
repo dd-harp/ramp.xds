@@ -116,10 +116,24 @@ xds_setup = function(
      xds = 'xde',
      model_name = "unnamed"
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nPatches=nPatches,
+    residence=residence,
+    habitat_membership=habitat_membership,
+    habitat_multiplicity=habitat_multiplicity,
+    searchB=searchB,
+    TSoptions=TSoptions,
+    searchQ=searchQ,
+    Koptions=Koptions,
+    model_name=model_name
+  )
   nPatches = max(habitat_membership, nPatches)
   xds_obj <- make_xds_object_template(
-    xds, 'full', nPatches, residence, habitat_membership, 
+    xds, 'full', nPatches, residence, habitat_membership,
     habitat_multiplicity)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname = Lname
@@ -152,6 +166,7 @@ xds_setup = function(
 
   xds_obj$model_name <- model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -264,11 +279,22 @@ xds_setup_mosy = function(
      model_name = "unnamed",
      xds = 'xde'
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nPatches=nPatches,
+    habitat_membership=habitat_membership,
+    habitat_multiplicity=habitat_multiplicity,
+    searchQ=searchQ,
+    Koptions=Koptions,
+    model_name=model_name
+  )
   nPatches = max(habitat_membership, nPatches)
   residence = 1:nPatches
   xds_obj <- make_xds_object_template(
     xds, 'mosy', nPatches,  residence,
     habitat_membership, habitat_multiplicity)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_mosy", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- Lname
@@ -298,6 +324,7 @@ xds_setup_mosy = function(
 
   xds_obj$model_name <- model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -370,13 +397,20 @@ xds_setup_aquatic = function(Lname = "basicL",
                              MYoptions = list(),
                              model_name = "unnamed",
                              xds = 'xde'){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nHabitats=nHabitats,
+    model_name=model_name
+  )
   nPatches <- nHabitats
   habitat_membership <- 1:nPatches
   habitat_multiplicity = rep(1, nPatches)
   residence <- 1:nPatches
   xds_obj <- make_xds_object_template(
-    xds, 'aquatic', nPatches, residence, 
+    xds, 'aquatic', nPatches, residence,
     habitat_membership, habitat_multiplicity)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_aquatic", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- Lname
@@ -401,6 +435,7 @@ xds_setup_aquatic = function(Lname = "basicL",
   xds_obj <- egg_laying_dynamics(0, y, xds_obj)
 
   xds_obj$model_name <- model_name
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -497,11 +532,21 @@ xds_setup_human = function(XHname = "SIS",
                            model_name = "unnamed",
                            xds = 'xde'
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nPatches=nPatches,
+    residence=residence,
+    searchB=searchB,
+    TSoptions=TSoptions,
+    model_name=model_name
+  )
   nStrata=length(residence)
   HPop = checkIt(HPop, nStrata)
   habitat_membership=habitat_multiplicity=1
   xds_obj <- make_xds_object_template(
     xds, 'human', nPatches, residence, habitat_membership, habitat_multiplicity)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_human", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- "trivialL"
@@ -529,6 +574,7 @@ xds_setup_human = function(XHname = "SIS",
 
   xds_obj$model_name <- model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -619,9 +665,25 @@ xds_setup_eir = function(eir=1/365,
                          xds = 'xde',
                          model_name = "unnamed"
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nStrata=length(HPop),
+    eir=eir,
+    F_season=F_season,
+    F_trend=F_trend,
+    F_shock=F_shock,
+    F_age=F_age,
+    season_par=season_par,
+    trend_par=trend_par,
+    shock_par=shock_par,
+    age_par=age_par,
+    model_name=model_name
+  )
   residence  = rep(1, length(HPop))
   xds_obj <- make_xds_object_template(
-    xds, 'eir',1, residence, 1,1) 
+    xds, 'eir',1, residence, 1,1)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_eir", log_arguments, log_time)
   xds_obj$forced_by = xds_obj$frame
 
   xds_obj$EIR_obj <- list()
@@ -658,6 +720,7 @@ xds_setup_eir = function(eir=1/365,
   xds_obj = make_indices(xds_obj)
   xds_obj$model_name = model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 

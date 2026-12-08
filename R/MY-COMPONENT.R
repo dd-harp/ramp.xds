@@ -237,6 +237,11 @@ get_sigma = function(xds_obj, s=1){
 #' @keywords internal
 #' @export
 setup_MY_obj = function(MYname, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_MY_obj")) {
+    return(.with_xds_log(
+      "setup_MY_obj", list(MYname=MYname, xds_obj=xds_obj, options=options, s=s), setup_MY_obj
+    ))
+  }
   class(MYname) <- MYname
   UseMethod("setup_MY_obj", MYname)
 }
@@ -281,6 +286,11 @@ get_MY_pars <- function(xds_obj, s=1) {
 #' @return an **`xds`** model object
 #' @export
 change_MY_pars <- function(xds_obj, options=list(), s=1) {
+  if (!.xds_log_active(xds_obj, "change_MY_pars")) {
+    return(.with_xds_log(
+      "change_MY_pars", list(xds_obj=xds_obj, options=options, s=s), change_MY_pars
+    ))
+  }
   UseMethod("change_MY_pars", xds_obj$MY_obj[[s]])
 }
 

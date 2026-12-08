@@ -26,10 +26,13 @@ test_that("trivialMY aliases create equivalent canonical models", {
                MYoptions=list(f=c(0.2, 0.3), q=c(0.5, 0.8), Z=c(2, 4), eggs=c(10, 20)))
   model <- do.call(xds_setup, c(list(MYname="trivialMY"), args))
   expect_no_warning(compat <- do.call(xds_setup, c(list(MYname="trivial"), args)))
-  expect_identical(compat, model)
+  expect_identical(without_xds_log(compat), without_xds_log(model))
   expect_identical(model$MYname, "trivialMY")
   expect_identical(get_skillset_MY(model), get_skillset_MY("trivialMY"))
-  expect_identical(xds_solve(compat, Tmax=2), xds_solve(model, Tmax=2))
+  expect_identical(
+    without_xds_log(xds_solve(compat, Tmax=2)),
+    without_xds_log(xds_solve(model, Tmax=2))
+  )
 
   y <- get_inits(model, flatten=TRUE)
   expect_equal(F_fqZ(0, y, model, 1), c(0.2, 0.96))
@@ -57,7 +60,7 @@ test_that("trivialMY aliases create equivalent canonical models", {
     options <- list(Z=c(3, 5), eggs=c(30, 50))
     named <- setup_MY_obj("trivialMY", model, options, s)
     expect_no_warning(aliased <- setup_MY_obj("trivial", model, options, s))
-    expect_identical(aliased, named)
+    expect_identical(without_xds_log(aliased), without_xds_log(named))
     expect_identical(class(aliased$MY_obj[[s]]), "trivialMY")
     expect_equal(aliased$MY_obj[[s]]$Z, options$Z)
     expect_equal(aliased$MY_obj[[s]]$eggs, options$eggs)

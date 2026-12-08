@@ -42,6 +42,13 @@ defaults or replace existing values are passed by name in `options` (a
 
 - Read the module documentation
 
+## Setup log
+
+Parameter changers record their function name, system time, evaluated
+arguments, and options in `xds_obj$log`. Calls made inside another
+logged operation are nested in that operation's `calls` list.
+Initial-condition changers and internal recalculations are not logged.
+
 ## See also
 
 [XH_module_list](https://dd-harp.github.io/ramp.xds/reference/XH_module_list.md),

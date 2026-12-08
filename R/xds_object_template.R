@@ -46,6 +46,10 @@
 #' 
 #' Finally, the function sets up some junctions.
 #'
+#' The returned object includes an empty `log` list. Setup operations append
+#' timestamped entries to this list; calls made inside an `xds_setup*` function
+#' are nested under that function's entry.
+#'
 #' @note `xds` stands for an eXtensible Dynamical System
 #'
 #' @param xds selects the solver: `xde` for ordinary or delay differential equations, or `dts` for discrete-time systems.
@@ -74,6 +78,7 @@ make_xds_object_template = function(xds='xde', frame='full',
   xds_obj$nStrata = length(residence)
   xds_obj$nVectorSpecies  = 1
   xds_obj$nHostSpecies    = 1
+  xds_obj$log = list()
   
   class(xds_obj) <- 'xds_obj'
 

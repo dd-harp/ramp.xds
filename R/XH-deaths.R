@@ -35,6 +35,11 @@ check_deaths = function(death_rates, Nh){
 #' @keywords internal
 #' @export
 change_deaths = function(death_rates, xds_obj, i=1){
+  if (!.xds_log_active(xds_obj, "change_deaths")) {
+    return(.with_xds_log(
+      "change_deaths", list(death_rates=death_rates, xds_obj=xds_obj, i=i), change_deaths
+    ))
+  }
   check_deaths(death_rates, xds_obj$nStrata[i])
   xds_obj$XH_obj[[i]]$death_obj$death_rates <- death_rates
   class(xds_obj$XH_obj[[i]]$death_obj) <- "constant"
@@ -52,6 +57,11 @@ change_deaths = function(death_rates, xds_obj, i=1){
 #'
 #' @export
 setup_deaths = function(name, xds_obj, options = list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_deaths")) {
+    return(.with_xds_log(
+      "setup_deaths", list(name=name, xds_obj=xds_obj, options=options, i=i), setup_deaths
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_deaths", options)

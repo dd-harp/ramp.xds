@@ -13,6 +13,11 @@
 #'
 #' @export
 change_mean_forcing = function(X, xds_obj, ix=1){
+  if (!.xds_log_active(xds_obj, "change_mean_forcing")) {
+    return(.with_xds_log(
+      "change_mean_forcing", list(X=X, xds_obj=xds_obj, ix=ix), change_mean_forcing
+    ))
+  }
   UseMethod("change_mean_forcing", xds_obj$forced_by)
 }
 

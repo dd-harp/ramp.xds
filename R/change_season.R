@@ -14,6 +14,11 @@
 #' @export
 #' @keywords internal
 change_season = function(X, xds_obj, ix=1){
+  if (!.xds_log_active(xds_obj, "change_season")) {
+    return(.with_xds_log(
+      "change_season", list(X=X, xds_obj=xds_obj, ix=ix), change_season
+    ))
+  }
   UseMethod("change_season", xds_obj$forced_by)
 }
 
@@ -98,6 +103,11 @@ change_season.eir = function(X, xds_obj, ix=1){
 #'
 #' @export
 change_F_season = function(F, xds_obj, ix=1){
+  if (!.xds_log_active(xds_obj, "change_F_season")) {
+    return(.with_xds_log(
+      "change_F_season", list(F=F, xds_obj=xds_obj, ix=ix), change_F_season
+    ))
+  }
   UseMethod("change_F_season", xds_obj$forced_by)
 }
 

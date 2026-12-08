@@ -60,6 +60,10 @@ Next, the function sets up empty lists to hold the model objects for all three d
 }
 
 Finally, the function sets up some junctions.
+
+The returned object includes an empty \code{log} list. Setup operations append
+timestamped entries to this list; calls made inside an \verb{xds_setup*} function
+are nested under that function's entry.
 }
 \note{
 First, the function sets up some

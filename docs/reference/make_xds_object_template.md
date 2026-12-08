@@ -87,6 +87,10 @@ three dynamical components:
 
 Finally, the function sets up some junctions.
 
+The returned object includes an empty `log` list. Setup operations
+append timestamped entries to this list; calls made inside an
+`xds_setup*` function are nested under that function's entry.
+
 ## Note
 
 First, the function sets up some short text strings (assigned to the

@@ -43,6 +43,16 @@ Build an xds model object
 - [`xds_setup_eir()`](https://dd-harp.github.io/ramp.xds/reference/xds_setup_eir.md)
   : Basic setup for host disease dynamics (EIR forced)
 
+- [`xds_setup_from_log()`](https://dd-harp.github.io/ramp.xds/reference/xds_setup_from_log.md)
+  :
+
+  Recreate an **xds** model from its setup log
+
+- [`xds_identical_configuration()`](https://dd-harp.github.io/ramp.xds/reference/xds_identical_configuration.md)
+  :
+
+  Compare **xds** model configurations
+
 - [`xds_basic_setup`](https://dd-harp.github.io/ramp.xds/reference/xds_basic_setup.md)
   [`xds_info_basic_setup`](https://dd-harp.github.io/ramp.xds/reference/xds_basic_setup.md)
   : Basic Setup Functions

@@ -33,6 +33,11 @@ check_births = function(birth_rates, Nh){
 #' @keywords internal
 #' @export
 change_births = function(birth_rates, xds_obj, i=1){
+  if (!.xds_log_active(xds_obj, "change_births")) {
+    return(.with_xds_log(
+      "change_births", list(birth_rates=birth_rates, xds_obj=xds_obj, i=i), change_births
+    ))
+  }
   check_births(birth_rates, xds_obj$nStrata[i])
   xds_obj$XH_obj[[i]]$birth_obj$birth_rates <- birth_rates
   class(xds_obj$XH_obj[[i]]$birth_obj) <- "constant" 
@@ -51,6 +56,11 @@ change_births = function(birth_rates, xds_obj, i=1){
 #'
 #' @export
 setup_births = function(name, xds_obj, options = list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_births")) {
+    return(.with_xds_log(
+      "setup_births", list(name=name, xds_obj=xds_obj, options=options, i=i), setup_births
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_births", options)

@@ -53,6 +53,11 @@ check_other_blood_hosts = function(other_blood_hosts, nP){
 #' 
 #' @export
 change_other_blood_hosts = function(other_blood_hosts, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_other_blood_hosts")) {
+    return(.with_xds_log(
+      "change_other_blood_hosts", list(other_blood_hosts=other_blood_hosts, xds_obj=xds_obj, s=s), change_other_blood_hosts
+    ))
+  }
   check_other_blood_hosts(other_blood_hosts, xds_obj$nPatches)
   xds_obj$patches$other_blood_hosts[[s]] <- other_blood_hosts
   xds_obj$patches$other_blood_hosts_obj[[s]] <- make_static_obj()
@@ -71,6 +76,11 @@ change_other_blood_hosts = function(other_blood_hosts, xds_obj, s=1){
 #'
 #' @export
 setup_other_blood_hosts = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_other_blood_hosts")) {
+    return(.with_xds_log(
+      "setup_other_blood_hosts", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_other_blood_hosts
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_other_blood_hosts", options)

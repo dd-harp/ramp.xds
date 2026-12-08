@@ -53,6 +53,11 @@ check_bad_habitats = function(bad_habitats, nP){
 #' 
 #' @export
 change_bad_habitats = function(bad_habitats, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_bad_habitats")) {
+    return(.with_xds_log(
+      "change_bad_habitats", list(bad_habitats=bad_habitats, xds_obj=xds_obj, s=s), change_bad_habitats
+    ))
+  }
   check_bad_habitats(bad_habitats, xds_obj$nPatches)
   xds_obj$patches$bad_habitats[[s]] <- bad_habitats
   xds_obj$patches$bad_habitats_obj[[s]] <- make_static_obj()
@@ -72,6 +77,11 @@ change_bad_habitats = function(bad_habitats, xds_obj, s=1){
 #'
 #' @export
 setup_bad_habitats = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_bad_habitats")) {
+    return(.with_xds_log(
+      "setup_bad_habitats", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_bad_habitats
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_bad_habitats", options)

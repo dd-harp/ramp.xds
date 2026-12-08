@@ -75,6 +75,13 @@ check_habitat_multiplicity = function(habitat_multiplicity, nHabitats){
 #' @seealso [habitat_multiplicity], [get_habitat_multiplicity]
 #' @export
 change_habitat_multiplicity = function(habitat_multiplicity, xds_obj){
+  if (!.xds_log_active(xds_obj, "change_habitat_multiplicity")) {
+    return(.with_xds_log(
+      "change_habitat_multiplicity",
+      list(habitat_multiplicity=habitat_multiplicity, xds_obj=xds_obj),
+      change_habitat_multiplicity
+    ))
+  }
   check_habitat_multiplicity(habitat_multiplicity, xds_obj$nHabitats)
   xds_obj$habitats$habitat_multiplicity = habitat_multiplicity
   xds_obj <- update_all_available_water(xds_obj)

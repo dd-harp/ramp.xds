@@ -48,6 +48,11 @@ check_ovitraps = function(ovitraps, nP){
 #' 
 #' @export
 change_ovitraps = function(ovitraps, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_ovitraps")) {
+    return(.with_xds_log(
+      "change_ovitraps", list(ovitraps=ovitraps, xds_obj=xds_obj, s=s), change_ovitraps
+    ))
+  }
   check_ovitraps(ovitraps, xds_obj$nPatches)
   xds_obj$patches$ovitraps[[s]] <- ovitraps
   xds_obj$patches$ovitraps_obj[[s]] <- make_static_obj()
@@ -67,6 +72,11 @@ change_ovitraps = function(ovitraps, xds_obj, s=1){
 #'
 #' @export
 setup_ovitraps = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_ovitraps")) {
+    return(.with_xds_log(
+      "setup_ovitraps", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_ovitraps
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_ovitraps", options)

@@ -49,7 +49,10 @@ test_that("random bionomics draws once and dispatches to static values", {
       }
       expect_identical(calls, 3L)
       expect_identical(model, original)
-      expect_identical(setup(c(list(name="random"), options), model, s=2), result)
+      expect_identical(
+        without_xds_log(setup(c(list(name="random"), options), model, s=2)),
+        without_xds_log(result)
+      )
       expect_identical(calls, 4L)
       if (parameter=="eip") {
         expect_identical(dF_eip(10, result, s=2), 0)

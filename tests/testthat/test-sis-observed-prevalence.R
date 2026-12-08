@@ -13,7 +13,7 @@ test_that("SIS uses one test-positivity parameter", {
   pars <- get_XH_pars(model, 2)
   expect_named(pars, c("b", "c", "r", "rho", "sigma", "q"))
   expect_identical(pars$q, rep(0.4, 3))
-  expect_identical(change_XH_pars(model, list(), 2), model)
+  expect_identical(without_xds_log(change_XH_pars(model, list(), 2)), model)
   changed <- change_XH_pars(model, list(q = c(0.1, 0.3, 0.7)), 2)
   expect_identical(changed$XH_obj[[1]], model$XH_obj[[1]])
   expect_identical(get_XH_pars(changed, 2)$q, c(0.1, 0.3, 0.7))

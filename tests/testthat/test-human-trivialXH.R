@@ -26,10 +26,13 @@ test_that("trivial compatibility setup produces canonical objects and solutions"
                HPop=c(100, 200), XHoptions=list(kappa=c(0.1, 0.2)))
   canonical <- do.call(xds_setup, c(list(XHname="trivialXH"), args))
   expect_no_warning(compat <- do.call(xds_setup, c(list(XHname="trivial"), args)))
-  expect_identical(compat, canonical)
+  expect_identical(without_xds_log(compat), without_xds_log(canonical))
   expect_identical(compat$XHname, "trivialXH")
   expect_identical(class(compat$XH_obj[[1]]), "trivialXH")
-  expect_identical(xds_solve(compat, Tmax=2), xds_solve(canonical, Tmax=2))
+  expect_identical(
+    without_xds_log(xds_solve(compat, Tmax=2)),
+    without_xds_log(xds_solve(canonical, Tmax=2))
+  )
 
   canonical$nHostSpecies <- 2
   canonical$nStrata <- c(2, 2)
@@ -37,7 +40,7 @@ test_that("trivial compatibility setup produces canonical objects and solutions"
     options <- list(H=c(300, 400), kappa=c(0.3, 0.4))
     named <- setup_XH_obj("trivialXH", 1:2, canonical, options, i)
     expect_no_warning(aliased <- setup_XH_obj("trivial", 1:2, canonical, options, i))
-    expect_identical(aliased, named)
+    expect_identical(without_xds_log(aliased), without_xds_log(named))
     expect_identical(class(aliased$XH_obj[[i]]), "trivialXH")
     expect_equal(aliased$XH_obj[[i]]$H, options$H)
     expect_equal(aliased$XH_obj[[i]]$kappa, options$kappa)

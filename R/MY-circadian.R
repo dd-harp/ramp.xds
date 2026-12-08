@@ -32,6 +32,11 @@ NULL
 #' 
 #' @export
 setup_F_circadian = function(F_circadian, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_circadian")) {
+    return(.with_xds_log(
+      "setup_F_circadian", list(F_circadian=F_circadian, xds_obj=xds_obj, s=s), setup_F_circadian
+    ))
+  }
   if(is.character(F_circadian)) class(F_circadian) = F_circadian
   UseMethod("setup_F_circadian", F_circadian)
 }

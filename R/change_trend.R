@@ -14,6 +14,11 @@
 #' @export
 #' @keywords internal
 change_trend = function(X, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_trend")) {
+    return(.with_xds_log(
+      "change_trend", list(X=X, xds_obj=xds_obj, s=s), change_trend
+    ))
+  }
   change_spline(X, xds_obj, s)
 }
 
@@ -31,6 +36,11 @@ change_trend = function(X, xds_obj, s=1){
 #' @export
 #' @keywords internal
 change_spline = function(X, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_spline")) {
+    return(.with_xds_log(
+      "change_spline", list(X=X, xds_obj=xds_obj, s=s), change_spline
+    ))
+  }
   UseMethod("change_spline", xds_obj$forced_by)
 }
 
@@ -107,6 +117,11 @@ change_spline.eir = function(X, xds_obj, s=1){
 #' @export
 #' @keywords internal
 change_spline_y = function(yy, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_spline_y")) {
+    return(.with_xds_log(
+      "change_spline_y", list(yy=yy, xds_obj=xds_obj, s=s), change_spline_y
+    ))
+  }
   UseMethod("change_spline_y", xds_obj$forced_by)
 }
 
@@ -189,6 +204,11 @@ change_spline_y.eir = function(yy, xds_obj, s=1){
 #'
 #' @export
 change_F_trend = function(F, xds_obj, ix=1){
+  if (!.xds_log_active(xds_obj, "change_F_trend")) {
+    return(.with_xds_log(
+      "change_F_trend", list(F=F, xds_obj=xds_obj, ix=ix), change_F_trend
+    ))
+  }
   UseMethod("change_F_trend", xds_obj$forced_by)
 }
 

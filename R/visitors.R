@@ -67,6 +67,11 @@ check_visitors = function(visitors, nP){
 #' 
 #' @export
 change_visitors = function(visitors, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_visitors")) {
+    return(.with_xds_log(
+      "change_visitors", list(visitors=visitors, xds_obj=xds_obj, s=s), change_visitors
+    ))
+  }
   check_visitors(visitors, xds_obj$nPatches)
   xds_obj$patches$visitors[[s]] <- visitors
   xds_obj$patches$visitors_obj[[s]] <- make_static_obj()
@@ -100,6 +105,11 @@ change_visitors = function(visitors, xds_obj, s=1){
 #'
 #' @export
 setup_visitors = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_visitors")) {
+    return(.with_xds_log(
+      "setup_visitors", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_visitors
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_visitors", options)

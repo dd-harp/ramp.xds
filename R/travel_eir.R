@@ -61,6 +61,11 @@ check_travel_eir = function(teir, Nh){
 #' @return an **`xds`** model object
 #' @export
 change_travel_eir = function(travel_eir, xds_obj, i=1){
+  if (!.xds_log_active(xds_obj, "change_travel_eir")) {
+    return(.with_xds_log(
+      "change_travel_eir", list(travel_eir=travel_eir, xds_obj=xds_obj, i=i), change_travel_eir
+    ))
+  }
   check_travel_eir(travel_eir, xds_obj$nStrata[i])
   xds_obj$XH_obj[[i]]$travel_eir <- travel_eir
   xds_obj$XH_obj[[i]]$travel_eir_obj <- make_static_obj()
@@ -91,6 +96,11 @@ change_travel_eir = function(travel_eir, xds_obj, i=1){
 #'
 #' @export
 setup_travel_eir = function(name, xds_obj, options = list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_travel_eir")) {
+    return(.with_xds_log(
+      "setup_travel_eir", list(name=name, xds_obj=xds_obj, options=options, i=i), setup_travel_eir
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_travel_eir", options)

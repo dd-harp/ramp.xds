@@ -63,6 +63,11 @@ check_time_away = function(TA, Nh){
 #' @return an **`xds`** model object
 #' @export
 change_time_away = function(time_away, xds_obj, i=1){
+  if (!.xds_log_active(xds_obj, "change_time_away")) {
+    return(.with_xds_log(
+      "change_time_away", list(time_away=time_away, xds_obj=xds_obj, i=i), change_time_away
+    ))
+  }
   check_time_away(time_away, xds_obj$nStrata[i])
   xds_obj$XH_obj[[i]]$time_away <- time_away
   xds_obj$XH_obj[[i]]$time_away_obj <- make_static_obj()
@@ -93,6 +98,11 @@ change_time_away = function(time_away, xds_obj, i=1){
 #'
 #' @export
 setup_time_away = function(name, xds_obj, options = list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_time_away")) {
+    return(.with_xds_log(
+      "setup_time_away", list(name=name, xds_obj=xds_obj, options=options, i=i), setup_time_away
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_time_away", options)

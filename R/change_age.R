@@ -15,6 +15,11 @@
 #'
 #' @export
 change_F_age = function(F, xds_obj){
+  if (!.xds_log_active(xds_obj, "change_F_age")) {
+    return(.with_xds_log(
+      "change_F_age", list(F=F, xds_obj=xds_obj), change_F_age
+    ))
+  }
   xds_obj$EIR_obj$F_age = F
   return(xds_obj)
 }
@@ -33,6 +38,11 @@ change_F_age = function(F, xds_obj){
 #' @export
 #' @keywords internal
 change_age = function(X, xds_obj){
+  if (!.xds_log_active(xds_obj, "change_age")) {
+    return(.with_xds_log(
+      "change_age", list(X=X, xds_obj=xds_obj), change_age
+    ))
+  }
   xds_obj$EIR_obj$age_par = X
   xds_obj$EIR_obj$F_age = make_function(X)
   return(xds_obj)

@@ -14,14 +14,28 @@ test_that("static egg batch setup accepts numeric values and options", {
       expect_identical(result$MY_obj[[2]]$nu_t, input)
       expect_identical(class(result$MY_obj[[2]]$nu_obj), "static")
       expect_identical(result$MY_obj[[1]], model$MY_obj[[1]])
-      expect_identical(setup_nu(input, model, s=2), result)
+      expect_identical(
+        without_xds_log(setup_nu(input, model, s=2)),
+        without_xds_log(result)
+      )
     }
     expected <- setup_F_nu(values, model, s=2)
-    expect_identical(setup_F_nu("as_is", model, list(nu=values), s=2), expected)
-    expect_identical(setup_F_nu(list(name="as_is", nu=values), model, s=2), expected)
-    expect_identical(setup_F_nu(rep(0.9, nPatches), model, list(nu=values), s=2),
-                     expected)
-    expect_identical(setup_F_nu(values, model), setup_F_nu(values, model, s=1))
+    expect_identical(
+      without_xds_log(setup_F_nu("as_is", model, list(nu=values), s=2)),
+      without_xds_log(expected)
+    )
+    expect_identical(
+      without_xds_log(setup_F_nu(list(name="as_is", nu=values), model, s=2)),
+      without_xds_log(expected)
+    )
+    expect_identical(
+      without_xds_log(setup_F_nu(rep(0.9, nPatches), model, list(nu=values), s=2)),
+      without_xds_log(expected)
+    )
+    expect_identical(
+      without_xds_log(setup_F_nu(values, model)),
+      without_xds_log(setup_F_nu(values, model, s=1))
+    )
     expect_identical(model$MY_obj[[2]]$nu, rep(0.4, nPatches))
   }
 })
@@ -57,8 +71,12 @@ test_that("random egg batch setup uses the configured generator and species", {
       expect_identical(F_nu(t, result, s=2), generator(nPatches, 0.1, 0.2))
       expect_identical(F_nu(t, result, s=1), rep(0.2, nPatches))
     }
-    expect_identical(setup_F_nu(list(name="random", f_rand=generator, p1=0.1, p2=0.2),
-                              model, s=2), result)
+    expect_identical(
+      without_xds_log(setup_F_nu(
+        list(name="random", f_rand=generator, p1=0.1, p2=0.2), model, s=2
+      )),
+      without_xds_log(result)
+    )
     expect_identical(model$MY_obj[[2]]$nu_obj$nu, rep(0.4, nPatches))
 
     set.seed(123)

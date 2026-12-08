@@ -125,6 +125,11 @@ check_timespent_matrix = function(TS, Np, Nh){
 #' @return an **`xds`** model object
 #' @export
 change_timespent_matrix = function(timespent, xds_obj, i=1){
+  if (!.xds_log_active(xds_obj, "change_timespent_matrix")) {
+    return(.with_xds_log(
+      "change_timespent_matrix", list(timespent=timespent, xds_obj=xds_obj, i=i), change_timespent_matrix
+    ))
+  }
   check_timespent_matrix(timespent, xds_obj$nPatches, xds_obj$nStrata[i])
   xds_obj$XH_obj[[i]]$timespent <- timespent
   xds_obj$XH_obj[[i]]$timespent_obj <- make_static_obj()
@@ -159,6 +164,11 @@ change_timespent_matrix = function(timespent, xds_obj, i=1){
 #'
 #' @export
 setup_timespent = function(name, xds_obj, options = list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_timespent")) {
+    return(.with_xds_log(
+      "setup_timespent", list(name=name, xds_obj=xds_obj, options=options, i=i), setup_timespent
+    ))
+  }
   if(is.matrix(name)) class(options) = "as_matrix"
   if(is.character(name)) class(options) = name
   UseMethod("setup_timespent", options)

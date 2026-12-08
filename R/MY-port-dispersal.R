@@ -85,6 +85,11 @@ check_K_matrix = function(K, Np, tol=1e-12){
 #' @seealso [xds_info_mosquito_dispersal]; [setup_K_matrix]
 #' @export
 change_K_matrix = function(K_matrix, xds_obj, which_K="K", s=1){
+  if (!.xds_log_active(xds_obj, "change_K_matrix")) {
+    return(.with_xds_log(
+      "change_K_matrix", list(K_matrix=K_matrix, xds_obj=xds_obj, which_K=which_K, s=s), change_K_matrix
+    ))
+  }
   class(which_K) = which_K
   UseMethod("change_K_matrix", which_K)
 }
@@ -202,6 +207,11 @@ get_K_matrix.K = function(xds_obj, which_K="K", s=1){
 #' @return an **`xds`** model object
 #' @export
 setup_K_matrix = function(name, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_K_matrix")) {
+    return(.with_xds_log(
+      "setup_K_matrix", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_K_matrix
+    ))
+  }
   if(is.matrix(name)) class(options) = "as_matrix"
   if(is.character(name)) class(options) = name
   UseMethod("setup_K_matrix", options)

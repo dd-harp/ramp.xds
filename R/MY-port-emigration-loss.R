@@ -81,6 +81,11 @@ check_mu = function(xds_obj, s=1){
 #' 
 #' @export
 change_mu = function(xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_mu")) {
+    return(.with_xds_log(
+      "change_mu", list(xds_obj=xds_obj, s=s), change_mu
+    ))
+  }
   mu <- check_mu(xds_obj, s)
   xds_obj$MY_obj[[s]]$mu_obj$mu <- mu
   xds_obj$MY_obj[[s]]$mu <- mu
@@ -102,6 +107,11 @@ change_mu = function(xds_obj, s=1){
 #' @return an **`xds`** model object
 #' @export
 setup_mu = function(name, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_mu")) {
+    return(.with_xds_log(
+      "setup_mu", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_mu
+    ))
+  }
   xds_obj <- setup_F_mu(name, xds_obj, options, s)
   xds_obj <- change_mu(xds_obj, s)
   return(xds_obj)
@@ -125,6 +135,11 @@ setup_emigration_loss <- setup_mu
 #'
 #' @export
 setup_F_mu = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_mu")) {
+    return(.with_xds_log(
+      "setup_F_mu", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_F_mu
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_F_mu", options)

@@ -13,7 +13,7 @@ test_that("RMdts exposes static parameters and initial densities", {
   expect_equal(get_M(model), module$inits$M)
   expect_equal(get_Z(model), module$inits$Z)
 
-  expect_identical(change_MY_pars(model), model)
+  expect_identical(without_xds_log(change_MY_pars(model)), model)
   changed <- change_MY_pars(model, list(f=c(0.2, 0.4), nu=c(2, 3)), 2)
   expect_identical(changed$MY_obj[[1]], module)
   expect_equal(get_f(changed, 2), c(0.2, 0.4))
