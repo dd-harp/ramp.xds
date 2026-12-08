@@ -29,6 +29,12 @@
 #'
 #' - Read the module documentation
 #'
+#' @section Setup log:
+#' Parameter changers record their function name, system time, evaluated
+#' arguments, and options in `xds_obj$log`. Calls made inside another logged
+#' operation are nested in that operation's `calls` list. Initial-condition
+#' changers and internal recalculations are not logged.
+#'
 #' @seealso [XH_module_list], [MY_module_list], [L_module_list], [xds_basic_setup]
 #' @name xds_change_parameters
 #' @aliases xds_info_change_parameters

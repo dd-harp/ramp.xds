@@ -138,6 +138,11 @@ F_emerge <- function(t, y, xds_obj, s) {
 #' @keywords internal
 #' @export
 setup_L_obj = function(Lname, membership, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_L_obj")) {
+    return(.with_xds_log(
+      "setup_L_obj", list(Lname=Lname, membership=membership, xds_obj=xds_obj, options=options, s=s), setup_L_obj
+    ))
+  }
   class(Lname) <- Lname
   UseMethod("setup_L_obj", Lname)
 }
@@ -177,6 +182,11 @@ get_L_pars <- function(xds_obj, s=1) {
 #' @keywords internal
 #' @export
 change_L_pars <- function(xds_obj, options=list(), s=1) {
+  if (!.xds_log_active(xds_obj, "change_L_pars")) {
+    return(.with_xds_log(
+      "change_L_pars", list(xds_obj=xds_obj, options=options, s=s), change_L_pars
+    ))
+  }
   UseMethod("change_L_pars", xds_obj$L_obj[[s]])
 }
 

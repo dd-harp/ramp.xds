@@ -46,6 +46,11 @@ check_habitat_search_weights = function(search_weights, nQ){
 #' 
 #' @export
 change_habitat_search_weights = function(search_weights, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_habitat_search_weights")) {
+    return(.with_xds_log(
+      "change_habitat_search_weights", list(search_weights=search_weights, xds_obj=xds_obj, s=s), change_habitat_search_weights
+    ))
+  }
   check_habitat_search_weights(search_weights, xds_obj$nHabitats)
   xds_obj$L_obj[[s]]$search_weights <- search_weights
   xds_obj$L_obj[[s]]$search_obj <- make_static_obj()
@@ -71,6 +76,11 @@ change_habitat_search_weights = function(search_weights, xds_obj, s=1){
 #' @seealso [xds_setup], [xds_info_search_weights_habitat]
 #' @export
 setup_habitat_search_weights = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_habitat_search_weights")) {
+    return(.with_xds_log(
+      "setup_habitat_search_weights", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_habitat_search_weights
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_habitat_search_weights", options)

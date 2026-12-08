@@ -131,6 +131,11 @@ F_infectivity <- function(y, xds_obj, i) {
 #'
 #' @export
 setup_XH_obj = function(XHname, residence, xds_obj, options=list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_XH_obj")) {
+    return(.with_xds_log(
+      "setup_XH_obj", list(XHname=XHname, residence=residence, xds_obj=xds_obj, options=options, i=i), setup_XH_obj
+    ))
+  }
   class(XHname) <- XHname
   UseMethod("setup_XH_obj", XHname)
 }
@@ -173,6 +178,11 @@ get_XH_pars <- function(xds_obj, i=1) {
 #' @keywords internal
 #' @export
 change_XH_pars <- function(xds_obj, options=list(), i=1) {
+  if (!.xds_log_active(xds_obj, "change_XH_pars")) {
+    return(.with_xds_log(
+      "change_XH_pars", list(xds_obj=xds_obj, options=options, i=i), change_XH_pars
+    ))
+  }
   UseMethod("change_XH_pars", xds_obj$XH_obj[[i]])
 }
 

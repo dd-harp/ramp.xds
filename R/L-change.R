@@ -20,6 +20,11 @@
 #'
 #' @export
 change_psi = function(psi, xds_obj, s){
+  if (!.xds_log_active(xds_obj, "change_psi")) {
+    return(.with_xds_log(
+      "change_psi", list(psi=psi, xds_obj=xds_obj, s=s), change_psi
+    ))
+  }
   psi = checkIt(psi, xds_obj$nHabitats)
   xds_obj$L_obj[[s]]$psi = psi 
   if (with(xds_obj$L_obj[[s]], exists("psi_obj"))){
@@ -50,6 +55,11 @@ change_psi = function(psi, xds_obj, s){
 #'
 #' @export
 change_phi = function(phi, xds_obj, s){
+  if (!.xds_log_active(xds_obj, "change_phi")) {
+    return(.with_xds_log(
+      "change_phi", list(phi=phi, xds_obj=xds_obj, s=s), change_phi
+    ))
+  }
   phi = checkIt(phi, xds_obj$nHabitats)
   xds_obj$L_obj[[s]]$phi = phi 
   if (with(xds_obj$L_obj[[s]], exists("phi_obj"))){
@@ -80,6 +90,11 @@ change_phi = function(phi, xds_obj, s){
 #'
 #' @export
 change_xi = function(xi, xds_obj, s){
+  if (!.xds_log_active(xds_obj, "change_xi")) {
+    return(.with_xds_log(
+      "change_xi", list(xi=xi, xds_obj=xds_obj, s=s), change_xi
+    ))
+  }
   xi = checkIt(xi, xds_obj$nHabitats)
   xds_obj$L_obj[[s]]$xi = xi 
   if (with(xds_obj$L_obj[[s]], exists("xi_obj"))){
@@ -110,6 +125,11 @@ change_xi = function(xi, xds_obj, s){
 #'
 #' @export
 change_theta = function(theta, xds_obj, s){
+  if (!.xds_log_active(xds_obj, "change_theta")) {
+    return(.with_xds_log(
+      "change_theta", list(theta=theta, xds_obj=xds_obj, s=s), change_theta
+    ))
+  }
   theta = checkIt(theta, xds_obj$nHabitats)
   xds_obj$L_obj[[s]]$theta = theta 
   if (with(xds_obj$L_obj[[s]], exists("theta_obj"))){

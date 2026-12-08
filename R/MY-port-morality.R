@@ -79,6 +79,11 @@ check_g = function(xds_obj, s=1){
 #' 
 #' @export
 change_g = function(xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_g")) {
+    return(.with_xds_log(
+      "change_g", list(xds_obj=xds_obj, s=s), change_g
+    ))
+  }
   g <- check_g(xds_obj, s)
   xds_obj$MY_obj[[s]]$g_obj$g <- g
   xds_obj$MY_obj[[s]]$g <- g
@@ -100,6 +105,11 @@ change_g = function(xds_obj, s=1){
 #' @return an **`xds`** model object
 #' @export
 setup_g = function(name, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_g")) {
+    return(.with_xds_log(
+      "setup_g", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_g
+    ))
+  }
   xds_obj <- setup_F_g(name, xds_obj, options, s)
   xds_obj <- change_g(xds_obj, s)
   return(xds_obj)
@@ -123,6 +133,11 @@ setup_mosquito_mortality <- setup_g
 #'
 #' @export
 setup_F_g = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_g")) {
+    return(.with_xds_log(
+      "setup_F_g", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_F_g
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_F_g", options)

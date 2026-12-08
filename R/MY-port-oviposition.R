@@ -88,6 +88,11 @@ check_nu = function(xds_obj, s=1){
 #' 
 #' @export
 change_nu = function(xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_nu")) {
+    return(.with_xds_log(
+      "change_nu", list(xds_obj=xds_obj, s=s), change_nu
+    ))
+  }
   nu <- check_nu(xds_obj, s)
   xds_obj$MY_obj[[s]]$nu_obj$nu <- nu
   xds_obj$MY_obj[[s]]$nu <- nu
@@ -110,6 +115,11 @@ change_nu = function(xds_obj, s=1){
 #'
 #' @export
 setup_nu = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_nu")) {
+    return(.with_xds_log(
+      "setup_nu", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_nu
+    ))
+  }
   xds_obj <- setup_F_nu(name, xds_obj, options, s)
   xds_obj <- change_nu(xds_obj, s)
   return(xds_obj)
@@ -133,6 +143,11 @@ setup_egg_batch_rates <- setup_nu
 #'
 #' @export
 setup_F_nu = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_nu")) {
+    return(.with_xds_log(
+      "setup_F_nu", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_F_nu
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_F_nu", options)

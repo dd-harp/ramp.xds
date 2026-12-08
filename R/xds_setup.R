@@ -113,8 +113,21 @@ xds_setup = function(
      xds = 'xde',
      model_name = "unnamed"
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nPatches=nPatches,
+    residence=residence,
+    membership=membership,
+    searchB=searchB,
+    TSoptions=TSoptions,
+    searchQ=searchQ,
+    Koptions=Koptions,
+    model_name=model_name
+  )
   nPatches = max(membership, nPatches)
   xds_obj <- make_xds_object_template(xds, 'full', nPatches, membership, residence)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname = Lname
@@ -145,6 +158,7 @@ xds_setup = function(
 
   xds_obj$model_name <- model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -253,9 +267,19 @@ xds_setup_mosy = function(
      model_name = "unnamed",
      xds = 'xde'
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nPatches=nPatches,
+    membership=membership,
+    searchQ=searchQ,
+    Koptions=Koptions,
+    model_name=model_name
+  )
   nPatches = max(membership, nPatches)
   residence = 1:nPatches
   xds_obj <- make_xds_object_template(xds, 'mosy', nPatches, membership, residence)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_mosy", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- Lname
@@ -283,6 +307,7 @@ xds_setup_mosy = function(
 
   xds_obj$model_name <- model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -355,10 +380,17 @@ xds_setup_aquatic = function(Lname = "basicL",
                              MYoptions = list(),
                              model_name = "unnamed",
                              xds = 'xde'){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nHabitats=nHabitats,
+    model_name=model_name
+  )
   nPatches <- nHabitats
   membership <- 1:nPatches
   residence <- 1:nPatches
   xds_obj <- make_xds_object_template(xds, 'aquatic', nPatches, membership, residence)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_aquatic", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- Lname
@@ -381,6 +413,7 @@ xds_setup_aquatic = function(Lname = "basicL",
   xds_obj <- egg_laying_dynamics(0, y, xds_obj)
 
   xds_obj$model_name <- model_name
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -477,10 +510,20 @@ xds_setup_human = function(XHname = "SIS",
                            model_name = "unnamed",
                            xds = 'xde'
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nPatches=nPatches,
+    residence=residence,
+    searchB=searchB,
+    TSoptions=TSoptions,
+    model_name=model_name
+  )
   nStrata=length(residence)
   HPop = checkIt(HPop, nStrata)
   membership=1
   xds_obj <- make_xds_object_template(xds, 'human', nPatches, membership, residence)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_human", log_arguments, log_time)
 
   # Aquatic Mosquito Dynamics
   xds_obj$Lname <- "trivialL"
@@ -508,6 +551,7 @@ xds_setup_human = function(XHname = "SIS",
 
   xds_obj$model_name <- model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 
@@ -598,9 +642,25 @@ xds_setup_eir = function(eir=1/365,
                          xds = 'xde',
                          model_name = "unnamed"
 ){
+  log_time <- Sys.time()
+  log_arguments <- list(
+    xds=xds,
+    nStrata=length(HPop),
+    eir=eir,
+    F_season=F_season,
+    F_trend=F_trend,
+    F_shock=F_shock,
+    F_age=F_age,
+    season_par=season_par,
+    trend_par=trend_par,
+    shock_par=shock_par,
+    age_par=age_par,
+    model_name=model_name
+  )
   residence  = rep(1, length(HPop))
   membership = 1
   xds_obj <- make_xds_object_template(xds, 'eir', 1, membership, residence)
+  xds_obj <- .start_xds_log(xds_obj, "xds_setup_eir", log_arguments, log_time)
   xds_obj$forced_by = xds_obj$frame
 
   xds_obj$EIR_obj <- list()
@@ -637,6 +697,7 @@ xds_setup_eir = function(eir=1/365,
   xds_obj = make_indices(xds_obj)
   xds_obj$model_name = model_name
 
+  xds_obj <- .finish_xds_log(xds_obj)
   return(xds_obj)
 }
 

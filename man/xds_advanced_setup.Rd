@@ -7,6 +7,16 @@
 \description{
 Advanced setup implements \emph{progressive elaboration} after basic setup (see \link{xds_basic_setup})
 }
+\section{Setup log}{
+
+Advanced port setup records its function name, system time, evaluated
+arguments, and options in \code{xds_obj$log}. Internal setup and parameter changes
+are nested under the operation that called them. List-method redispatch is
+recorded only once, and aliases use the canonical function name.
+The model object itself is not copied into its log.
+Use \link{xds_setup_from_log} to replay the recorded operations.
+}
+
 \section{Humans / Hosts (\strong{XH})}{
 
 \itemize{

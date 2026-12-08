@@ -29,6 +29,11 @@
 #'
 #' @export
 setup_exposure <- function(EHname, xds_obj, options=list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_exposure")) {
+    return(.with_xds_log(
+      "setup_exposure", list(EHname=EHname, xds_obj=xds_obj, options=options, i=i), setup_exposure
+    ))
+  }
   class(EHname) <- EHname
   UseMethod("setup_exposure", EHname)
 }

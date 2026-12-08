@@ -31,7 +31,7 @@ test_that("trivialXH supports test positivity without inventing prevalence state
   model <- list(XH_obj = list(object, object),
                 outputs = list(time = 0:1, orbits = list(XH = list(list(), list()))))
   expect_identical(get_XH_pars(model, 2)$q, object$q)
-  expect_identical(change_XH_pars(model, list(), 2), model)
+  expect_identical(without_xds_log(change_XH_pars(model, list(), 2)), model)
   changed <- change_XH_pars(model, list(q = c(0.4, 0.7)), 2)
   expect_identical(changed$XH_obj[[1]], object)
   expect_identical(changed$XH_obj[[2]]$q, c(0.4, 0.7))

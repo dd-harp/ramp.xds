@@ -61,10 +61,13 @@ test_that("trivialL setup aliases preserve forcing and stateless behavior", {
                Loptions=list(Lambda=c(10, 20)))
   model <- do.call(xds_setup, c(list(Lname="trivialL"), args))
   expect_no_warning(compat <- do.call(xds_setup, c(list(Lname="trivial"), args)))
-  expect_identical(compat, model)
+  expect_identical(without_xds_log(compat), without_xds_log(model))
   expect_identical(model$Lname, "trivialL")
   expect_identical(get_skillset_L(model), get_skillset_L("trivialL"))
-  expect_identical(xds_solve(compat, Tmax=2), xds_solve(model, Tmax=2))
+  expect_identical(
+    without_xds_log(xds_solve(compat, Tmax=2)),
+    without_xds_log(xds_solve(model, Tmax=2))
+  )
 
   y <- get_inits(model, flatten=TRUE)
   expect_equal(F_emerge(0, y, model, 1), c(10, 20))
@@ -93,7 +96,7 @@ test_that("trivialL setup aliases preserve forcing and stateless behavior", {
     options <- list(Lambda=c(30, 50, 70))
     named <- setup_L_obj("trivialL", c(1, 1, 2), template, options, s)
     expect_no_warning(aliased <- setup_L_obj("trivial", c(1, 1, 2), template, options, s))
-    expect_identical(aliased, named)
+    expect_identical(without_xds_log(aliased), without_xds_log(named))
     expect_identical(class(aliased$L_obj[[s]]), "trivialL")
     expect_equal(aliased$L_obj[[s]]$Lambda, options$Lambda)
     expect_equal(aliased$nHabitats, 3)

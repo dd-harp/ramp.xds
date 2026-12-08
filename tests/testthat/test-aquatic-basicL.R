@@ -93,7 +93,10 @@ test_that("basicL parameter changes update ports and persist after evaluation", 
     expect_equal(partial$L_obj[[2]]$psi_t, rep(0.3, nHabitats))
     expect_equal(partial$L_obj[[2]]$psi_obj$psi, rep(0.3, nHabitats))
     expect_identical(get_L_pars(partial, s=2), get_L_pars(changed, s=2))
-    expect_identical(change_L_pars(changed, s=2), changed)
+    expect_identical(
+      without_xds_log(change_L_pars(changed, s=2)),
+      without_xds_log(changed)
+    )
   }
 })
 

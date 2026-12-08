@@ -32,6 +32,14 @@ the parameter names:
 \item Read the module documentation
 }
 }
+\section{Setup log}{
+
+Parameter changers record their function name, system time, evaluated
+arguments, and options in \code{xds_obj$log}. Calls made inside another logged
+operation are nested in that operation's \code{calls} list. Initial-condition
+changers and internal recalculations are not logged.
+}
+
 \seealso{
 \link{XH_module_list}, \link{MY_module_list}, \link{L_module_list}, \link{xds_basic_setup}
 }

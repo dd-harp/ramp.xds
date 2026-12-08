@@ -14,6 +14,11 @@
 #' @export
 #' @keywords internal
 setup_season = function(X, xds_obj, ix=1){
+  if (!.xds_log_active(xds_obj, "setup_season")) {
+    return(.with_xds_log(
+      "setup_season", list(X=X, xds_obj=xds_obj, ix=ix), setup_season
+    ))
+  }
   UseMethod("setup_season", xds_obj$forced_by)
 }
 

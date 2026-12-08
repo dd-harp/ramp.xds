@@ -84,6 +84,11 @@ check_sigma = function(xds_obj, s=1){
 #' 
 #' @export
 change_sigma = function(xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_sigma")) {
+    return(.with_xds_log(
+      "change_sigma", list(xds_obj=xds_obj, s=s), change_sigma
+    ))
+  }
   sigma <- check_sigma(xds_obj, s)
   xds_obj$MY_obj[[s]]$sigma_obj$sigma <- sigma
   xds_obj$MY_obj[[s]]$sigma <- sigma
@@ -107,6 +112,11 @@ change_sigma = function(xds_obj, s=1){
 #'
 #' @export
 setup_F_sigma = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_sigma")) {
+    return(.with_xds_log(
+      "setup_F_sigma", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_F_sigma
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_F_sigma", options)
@@ -283,6 +293,11 @@ make_F_sigma_type2 = function(nPatches, options=list(), sigX=.3, sigB=.1,
 #' @return an **`xds`** model object
 #' @export
 setup_sigma = function(name, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_sigma")) {
+    return(.with_xds_log(
+      "setup_sigma", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_sigma
+    ))
+  }
   xds_obj <- setup_F_sigma(name, xds_obj, options, s)
   xds_obj <- change_sigma(xds_obj, s)
   return(xds_obj)

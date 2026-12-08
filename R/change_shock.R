@@ -15,6 +15,11 @@
 #' @export
 #' @keywords internal
 change_shock = function(shock_par, xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_shock")) {
+    return(.with_xds_log(
+      "change_shock", list(shock_par=shock_par, xds_obj=xds_obj, s=s), change_shock
+    ))
+  }
   UseMethod("change_shock", xds_obj$forced_by)
 }
 
@@ -89,6 +94,11 @@ change_shock.eir = function(shock_par, xds_obj, s=1){
 #'
 #' @export
 change_F_shock = function(F, xds_obj, ix=1){
+  if (!.xds_log_active(xds_obj, "change_F_shock")) {
+    return(.with_xds_log(
+      "change_F_shock", list(F=F, xds_obj=xds_obj, ix=ix), change_F_shock
+    ))
+  }
   UseMethod("change_F_shock", xds_obj$forced_by)
 }
 

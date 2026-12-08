@@ -80,6 +80,11 @@ check_q = function(xds_obj, s=1){
 #' 
 #' @export
 change_q = function(xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_q")) {
+    return(.with_xds_log(
+      "change_q", list(xds_obj=xds_obj, s=s), change_q
+    ))
+  }
   q <- check_q(xds_obj, s)
   xds_obj$MY_obj[[s]]$q_obj$q <- q
   xds_obj$MY_obj[[s]]$q <- q
@@ -100,6 +105,11 @@ change_q = function(xds_obj, s=1){
 #' @return an **`xds`** model object
 #' @export
 setup_q = function(name, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_q")) {
+    return(.with_xds_log(
+      "setup_q", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_q
+    ))
+  }
   xds_obj <- setup_F_q(name, xds_obj, options, s)
   xds_obj <- change_q(xds_obj, s)
   return(xds_obj)
@@ -127,6 +137,11 @@ setup_human_fraction <- setup_q
 #'
 #' @export
 setup_F_q = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_q")) {
+    return(.with_xds_log(
+      "setup_F_q", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_F_q
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_F_q", options)

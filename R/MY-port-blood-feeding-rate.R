@@ -89,6 +89,11 @@ check_f = function(xds_obj, s=1){
 #' 
 #' @export
 change_f = function(xds_obj, s=1){
+  if (!.xds_log_active(xds_obj, "change_f")) {
+    return(.with_xds_log(
+      "change_f", list(xds_obj=xds_obj, s=s), change_f
+    ))
+  }
   f <- check_f(xds_obj, s)
   xds_obj$MY_obj[[s]]$f_obj$f <- f
   xds_obj$MY_obj[[s]]$f <- f
@@ -118,6 +123,11 @@ change_f = function(xds_obj, s=1){
 #' 
 #' @export
 setup_f = function(name, xds_obj, options=list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_f")) {
+    return(.with_xds_log(
+      "setup_f", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_f
+    ))
+  }
   xds_obj <- setup_F_f(name, xds_obj, options, s)
   xds_obj <- change_f(xds_obj, s)
   return(xds_obj)
@@ -140,6 +150,11 @@ setup_blood_feeding_rates <- setup_f
 #'
 #' @export
 setup_F_f = function(name, xds_obj, options = list(), s=1){
+  if (!.xds_log_active(xds_obj, "setup_F_f")) {
+    return(.with_xds_log(
+      "setup_F_f", list(name=name, xds_obj=xds_obj, options=options, s=s), setup_F_f
+    ))
+  }
   if(is.numeric(name)) class(options) = "as_is"
   if(is.character(name)) class(options) = name
   UseMethod("setup_F_f", options)

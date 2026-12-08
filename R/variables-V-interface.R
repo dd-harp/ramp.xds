@@ -30,6 +30,11 @@ dVdt <- function(t, y, xds_obj, i) {
 #'
 #' @export
 setup_V_obj = function(XHname, xds_obj, options=list(), i=1){
+  if (!.xds_log_active(xds_obj, "setup_V_obj")) {
+    return(.with_xds_log(
+      "setup_V_obj", list(XHname=XHname, xds_obj=xds_obj, options=options, i=i), setup_V_obj
+    ))
+  }
   class(XHname) <- XHname
   UseMethod("setup_V_obj", XHname)
 }
@@ -122,6 +127,11 @@ get_V_pars <- function(xds_obj, i=1) {
 #' @return an **`xds`** model object
 #' @export
 change_V_pars <- function(xds_obj, options=list(), i=1) {
+  if (!.xds_log_active(xds_obj, "change_V_pars")) {
+    return(.with_xds_log(
+      "change_V_pars", list(xds_obj=xds_obj, options=options, i=i), change_V_pars
+    ))
+  }
   UseMethod("change_V_pars", xds_obj$V_obj[[i]])
 }
 
