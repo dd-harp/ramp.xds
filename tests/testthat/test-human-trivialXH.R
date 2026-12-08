@@ -22,7 +22,7 @@ test_that("trivialXH retains only setup and skill-set compatibility methods", {
 })
 
 test_that("trivial compatibility setup produces canonical objects and solutions", {
-  args <- list(nPatches=2, membership=1:2, residence=1:2,
+  args <- list(nPatches=2, habitat_membership=1:2, residence=1:2,
                HPop=c(100, 200), XHoptions=list(kappa=c(0.1, 0.2)))
   canonical <- do.call(xds_setup, c(list(XHname="trivialXH"), args))
   expect_no_warning(compat <- do.call(xds_setup, c(list(XHname="trivial"), args)))
@@ -49,7 +49,7 @@ test_that("trivial compatibility setup produces canonical objects and solutions"
 
 test_that("trivialXH preserves forcing and stateless behavior", {
   model <- xds_setup(
-    XHname="trivialXH", nPatches=2, membership=1:2, residence=1:2,
+    XHname="trivialXH", nPatches=2, habitat_membership=1:2, residence=1:2,
     HPop=c(100, 200), XHoptions=list(kappa=c(0.1, 0.2))
   )
   y <- get_inits(model, flatten=TRUE)
@@ -81,7 +81,7 @@ test_that("trivialXH supports host strata that differ from patch counts", {
     H <- 100*seq_len(n)
     kappa <- 0.1*seq_len(n)
     model <- xds_setup(
-      XHname="trivialXH", nPatches=2, membership=1:2,
+      XHname="trivialXH", nPatches=2, habitat_membership=1:2,
       residence=residence, HPop=H, XHoptions=list(kappa=kappa)
     )
     y <- get_inits(model, flatten=TRUE)

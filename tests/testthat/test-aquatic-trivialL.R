@@ -57,7 +57,7 @@ test_that("trivialL retains its constructor and only two legacy dispatch methods
 })
 
 test_that("trivialL setup aliases preserve forcing and stateless behavior", {
-  args <- list(nPatches=2, membership=1:2, residence=1:2,
+  args <- list(nPatches=2, habitat_membership=1:2, residence=1:2,
                Loptions=list(Lambda=c(10, 20)))
   model <- do.call(xds_setup, c(list(Lname="trivialL"), args))
   expect_no_warning(compat <- do.call(xds_setup, c(list(Lname="trivial"), args)))
@@ -91,11 +91,11 @@ test_that("trivialL setup aliases preserve forcing and stateless behavior", {
   expect_identical(parse_L_orbits(matrix(y, nrow=1), model, 1), list())
   expect_identical(class(model$forced_by), "Lambda")
 
-  template <- make_xds_object_template(nPatches=2, membership=c(1, 1, 2), residence=1:2)
+  template <- make_xds_object_template(nPatches=2, habitat_membership=c(1, 1, 2), residence=1:2)
   for (s in 1:2) {
     options <- list(Lambda=c(30, 50, 70))
-    named <- setup_L_obj("trivialL", c(1, 1, 2), template, options, s)
-    expect_no_warning(aliased <- setup_L_obj("trivial", c(1, 1, 2), template, options, s))
+    named <- setup_L_obj("trivialL", template, options, s)
+    expect_no_warning(aliased <- setup_L_obj("trivial", template, options, s))
     expect_identical(without_xds_log(aliased), without_xds_log(named))
     expect_identical(class(aliased$L_obj[[s]]), "trivialL")
     expect_equal(aliased$L_obj[[s]]$Lambda, options$Lambda)

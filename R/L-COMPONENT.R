@@ -94,8 +94,14 @@ LEffectSizes <- function(t, y, xds_obj, s) {
 }
 
 #' @title Compute adult mosquito emergence (**L**)
-#' @description Return adult female mosquito emergence per habitat.
-#' This is a rate for differential equations or a number for discrete-time systems.
+#' @description
+#' 
+#' \describe{
+#' \item{\eqn{\alpha} or `alpha`}{the number of adults emerging from each aquatic habitat, per day}
+#' }
+#' Compute the number of emergent adults per aquatic habitat as:
+#' + a daily rate for differential equations 
+#' + a number for discrete-time systems
 #' @note Dispatch on the module object at `xds_obj$L_obj[[s]]`.
 #' @seealso [Emergence]
 #' @param t time
@@ -115,7 +121,7 @@ F_emerge <- function(t, y, xds_obj, s) {
 #' Set up the selected module and its interface ports for the
 #' \eqn{s^{th}} vector species in the **L** component.
 #'
-#' + Pass `membership`, `xds_obj`, `options`, and `s` to the selected setup method.
+#' + Pass `xds_obj`, `options`, and `s` to the selected setup method.
 #' + Let that method construct the module object and configure its
 #'   initial values and habitat interface as appropriate for the module.
 #' + Return the updated **`xds`** model object.
@@ -129,7 +135,6 @@ F_emerge <- function(t, y, xds_obj, s) {
 #' not on an existing module object.
 #'
 #' @param Lname the class name of the **L** module
-#' @param membership the habitats' patch membership vector
 #' @param xds_obj an **`xds`** model object
 #' @param options a named list to configure **`L_obj`**
 #' @param s the species index
@@ -137,10 +142,10 @@ F_emerge <- function(t, y, xds_obj, s) {
 #' @return an **`xds`** model object
 #' @keywords internal
 #' @export
-setup_L_obj = function(Lname, membership, xds_obj, options=list(), s=1){
+setup_L_obj = function(Lname, xds_obj, options=list(), s=1){
   if (!.xds_log_active(xds_obj, "setup_L_obj")) {
     return(.with_xds_log(
-      "setup_L_obj", list(Lname=Lname, membership=membership, xds_obj=xds_obj, options=options, s=s), setup_L_obj
+      "setup_L_obj", list(Lname=Lname, xds_obj=xds_obj, options=options, s=s), setup_L_obj
     ))
   }
   class(Lname) <- Lname

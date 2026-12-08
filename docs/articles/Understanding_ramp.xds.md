@@ -198,9 +198,8 @@ model:
   model. Additional information is needed to configure the model for
   *egg laying* (see below):
 
-  - a `membership` vector is required: the \\(i^{th}\\) element of the
-    membership matrix, \\(\cal N,\\) identifies the patch to which it
-    belongs.
+  - a `habitat_membership` vector is required: its \\(i^{th}\\) element
+    identifies the patch containing the \\(i^{th}\\) modeled habitat.
 
   - a `searchQ` vector is required: the \\(i^{th}\\) element gives the
     habitat *search weight* to compute the egg laying matrix, \\(\cal
@@ -314,8 +313,8 @@ supply some additional information to configure the mixing matrix,
 A description of the locations of aquatic habitats and a *model* for
 **egg laying** and **emergence.**
 
-- A *membership* vector must be provided: the \\(i^{th}\\) element is
-  the index of the patch where the habitat is found
+- A *habitat_membership* vector must be provided: the \\(i^{th}\\)
+  element is the index of the patch where the modeled habitat is found.
 
 - A *search* vector must be provided: the \\(i^{th}\\) element is the
   index of the patch where the habitat is found

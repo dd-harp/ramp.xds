@@ -65,7 +65,7 @@ test_that("configuration comparison detects actual changes independently of logs
     setup_visitors(1, model),
     setup_exposure("nb", model, list(sz=2)),
     xds_setup(Lname="trivialL"),
-    xds_setup(Lname="basicL", nPatches=2, residence=1:2, membership=1:2),
+    xds_setup(Lname="basicL", nPatches=2, residence=1:2, habitat_membership=1:2),
     setup_MY_obj("SI", model, s=2)
   )
   for (changed in changes) {

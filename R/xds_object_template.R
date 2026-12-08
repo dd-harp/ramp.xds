@@ -32,7 +32,7 @@
 #'
 #' @details Second, the function sets the values of the **structural parameters**:
 #' - **`nPatches`** or \eqn{N_p} is the number of patches
-#' - **`nHabitats`** or \eqn{N_q}, the number of aquatic habitats, is set to `length(membership)`
+#' - **`nHabitats`** or \eqn{N_q}, the number of modeled aquatic habitats, is set to `length(habitat_membership)`
 #' - **`nStrata`** or \eqn{N_h}, the number of human/host population strata, is set to `length(residence)`
 #' - **`nVectorSpecies`** or \eqn{N_s}, the number of vector species is set to 1;
 #' - **`nHostSpecies`** or \eqn{N_i}, the number of host species is set to 1;
@@ -55,8 +55,9 @@
 #' @param xds selects the solver: `xde` for ordinary or delay differential equations, or `dts` for discrete-time systems.
 #' @param frame model component subset
 #' @param nPatches is the number of patches
-#' @param membership the patch where each aquatic habitat is found
 #' @param residence the patch where each stratum resides
+#' @param habitat_membership the patch where each modeled aquatic habitat is found
+#' @param habitat_multiplicity the number of habitat replicates
 #'
 #' @keywords internal
 #'
@@ -66,13 +67,14 @@
 #'
 #' @export
 make_xds_object_template = function(xds='xde', frame='full',
-                           nPatches=1, membership=1, residence=1){
-
+                           nPatches=1, 
+                           residence=1,
+                           habitat_membership=1, 
+                           habitat_multiplicity=1){
   xds_obj = list()
-  xds_obj$membership=membership
   xds_obj$residence=residence
   xds_obj$nPatches = nPatches
-  xds_obj$nHabitats = length(membership)
+  xds_obj$nHabitats = length(habitat_membership)
   xds_obj$nStrata = length(residence)
   xds_obj$nVectorSpecies  = 1
   xds_obj$nHostSpecies    = 1
@@ -109,7 +111,8 @@ make_xds_object_template = function(xds='xde', frame='full',
   xds_obj$terms = list() 
 
   # Egg Laying Interface
-  xds_obj <- setup_habitats(xds_obj, membership)
+  xds_obj <- setup_habitats(xds_obj, 
+                habitat_membership, habitat_multiplicity)
   xds_obj <- setup_egg_laying_interface(xds_obj)
   
   # Blood Feeding Interface 

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Basic Setup</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Basic Setup</h1>
+
+
+
+<p>Previous: <a href="GettingStarted.html"><em>Getting Started</em></a>
+&amp; <a href="Working.html"><em>Working with Models</em></a></p>
+<p>Also, see <a href="https://faculty.washington.edu/smitdave/simba/index.html"><strong>SimBA</strong></a></p>
+<hr />
+<p>In the previous vignette, <a href="GettingStarted.html">Getting
+Started</a>, we introduced <a href="https://dd-harp.github.io/ramp.xds/reference/xds_setup.html">xds_setup</a>,
+the function that defines <strong>Basic Setup.</strong> Here, we take a
+deeper dive into <strong>Basic Setup.</strong></p>
+<p>Inline help is also available through:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>?xds_setup</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>?xds_info_basic_setup</span></code></pre></div>
+<p>The latter is viewable as <a href="https://dd-harp.github.io/ramp.xds/reference/xds_info_basic_setup.html">html</a>.</p>
+<p><strong><code>ramp.xds</code></strong> is based on a mathematical
+framework for model building that is modular, flexible and extensible.
+Using setup functions, it’s comparatively easy to build highly
+<em>realistic</em> models by starting simple and adding features one at
+a time. We call this <em>progressive elaboration.</em></p>
+<div id="overview-of-setup" class="section level2">
+<h2>Overview of Setup</h2>
+<p>Progressive elaboration starts with basic setup. To set up a model,
+the user needs to:</p>
+<ul>
+<li><p>Frame the study</p></li>
+<li><p>Set up the model structure</p></li>
+<li><p>Configure the dynamical components</p></li>
+</ul>
+<p>Other options we consider as an extension of basic setup are:</p>
+<ul>
+<li><p>Set up or modify forcing for any Trivial Components</p></li>
+<li><p>For spatial models, configure</p>
+<ul>
+<li><p>Mosquito Dispersal</p></li>
+<li><p>Time Spent / Time at Risk</p></li>
+</ul></li>
+<li><p>Scalable Complexity</p></li>
+</ul>
+<div id="the-xds-model-object" class="section level3">
+<h3>The <strong><code>xds</code></strong> Model Object</h3>
+<p>To use <strong><code>ramp.xds</code></strong>, a dynamical system is
+encoded in the <strong><code>xds</code></strong> object. Basic setup
+builds an <strong><code>xds</code></strong> object, or
+<code>xds_obj</code>:</p>
+<ul>
+<li><p><code>xds_obj</code> is a compound [list], and
+<code>class(xds_obj) = &quot;xds_obj&quot;</code></p></li>
+<li><p>Other objects are attached to <code>xds_obj</code>:</p>
+<ul>
+<li><p>objects that define the modules that make up the dynamical
+system, including parameter values, indices for the variables, and
+initial values of the variables</p></li>
+<li><p>objects that define the dynamical interfaces that pass
+information among components</p></li>
+<li><p>the dynamical terms computed by the interfaces</p></li>
+<li><p>the orbits and other outputs of solving the system</p></li>
+<li><p>ports and junctions to add new features</p></li>
+</ul></li>
+</ul>
+</div>
+<div id="build-a-model" class="section level3">
+<h3>Build a Model</h3>
+<p>To use <strong><code>ramp.xds</code></strong> at all, the <strong>xds
+object</strong> must be properly formatted and configured, but it was
+not feasible to write a setup function that could do everything all at
+once. Instead, the software was designed to support model building in
+two phases: basic and advanced.</p>
+<p><strong>Basic Setup</strong> is defined by <a href="https://dd-harp.github.io/ramp.xds/reference/xds_setup.html">xds_setup</a>,
+a function that builds a fully defined <strong><code>xds</code></strong>
+object and configures a minimal set of elements. Various partially
+defined models are also built through basic setup (see <a href="#framing-the-problem">Framing the Problem</a>).</p>
+<p><strong>Advanced Setup</strong> handles advanced features, including
+exogenous forcing, vector control, and other modes of malaria control,
+human demography and aging, and host population stratification.</p>
+</div>
+</div>
+<div id="framing-the-problem" class="section level2">
+<h2>Framing the Problem</h2>
+<p>The first step in any study is to frame the problem. When that
+problem involves building and solving a dynamical system, framing the
+problem involves an iterative process of asking and reasking a question
+until it is in a form that can actually be answered. The starting point
+is often a general question that could spark broad philosophical
+discussions. Framing involves refining the question until the shape of
+the answer is well-defined.</p>
+<p><strong><code>ramp.xds</code></strong> was designed to lower the
+costs of answering questions that would benefit from building and
+solving a dynamical system describing mosquito-borne pathogen dynamics
+in populations. To understand the process of translating a question into
+a basic setup algorithm, it’s useful to know a little about modular
+computation in <strong><code>ramp.xds</code></strong>, the concepts of
+<em>modularity</em> and <code>trivial</code> modules, and the
+<em>dynamical frame.</em></p>
+<div id="dynamical-components" class="section level3">
+<h3>Dynamical Components</h3>
+<p>Dynamical systems for malaria and other mosquito-borne diseases are
+made up of three core <strong>dynamical components</strong> that
+describe five core processes.</p>
+<ul>
+<li><p><strong>XH</strong> - a system of equations describing two
+inextricably linked processes:</p>
+<ul>
+<li><p><strong>X</strong> - the dynamics of host infection and
+immunity</p></li>
+<li><p><strong>H</strong> - human / host demography and
+behavior</p></li>
+</ul></li>
+<li><p><strong>MY</strong> - a system of equations describing two
+inextricably linked processes:</p>
+<ul>
+<li><p><strong>M</strong> - adult mosquito ecology</p></li>
+<li><p><strong>Y</strong> - parasite / pathogen infection dynamics in
+mosquitoes</p></li>
+</ul></li>
+<li><p><strong>L</strong> - a system of equations describing immature
+mosquito ecology</p></li>
+</ul>
+<p>A generic interface makes it possible to add other variables.</p>
+</div>
+<div id="dynamical-interfaces" class="section level3">
+<h3>Dynamical Interfaces</h3>
+<p>Information is passed among components by two interfaces:</p>
+<ul>
+<li><p>The <strong>X</strong> and <strong>Y</strong> components interact
+through the <strong>XY</strong> Interface. It handles:</p>
+<ul>
+<li><p>blood feeding,</p></li>
+<li><p>parasite transmission; and</p></li>
+<li><p>exposure.</p></li>
+</ul></li>
+<li><p>The <strong>M</strong> and <strong>L</strong> components interact
+through the <strong>ML</strong> Interface. It handles:</p>
+<ul>
+<li><p>the locations of the aquatic habitats,</p></li>
+<li><p>emergence of adult mosquitoes from aquatic habitats; and</p></li>
+<li><p>egg laying.</p></li>
+</ul></li>
+</ul>
+</div>
+<div id="trivial-modules" class="section level3">
+<h3>Trivial Modules</h3>
+<p>For each component, it is possible to choose the <code>trivial</code>
+module. The <code>trivial</code> modules ignore the inputs that come
+from other dynamical components, and they pass the component’s outputs
+from a <em>forcing function.</em> Using <code>trivial</code> modules, it
+is possible to develop models that isolate and study part of a full
+system.</p>
+<ul>
+<li><p>The trivial <strong>L</strong> module outputs the daily emergence
+rate of adult, female mosquitoes in each patch (<span class="math inline">\(\Lambda\)</span>)</p></li>
+<li><p>The trivial <strong>MY</strong> module outputs either:</p>
+<ul>
+<li><p>The egg laying rate by the mosquito population in each patch
+(<span class="math inline">\(G\)</span>); or</p></li>
+<li><p>The net human blood feeding rate of the adult mosquito population
+(<span class="math inline">\(fqZ\)</span>)</p></li>
+</ul></li>
+<li><p>The trivial <strong>XH</strong> module outputs net infectiousness
+(<span class="math inline">\(\kappa\)</span>) and/or human population
+density (<span class="math inline">\(H\)</span>)</p></li>
+</ul>
+<p>Using <code>xds_setup_eir()</code>, it is possible to set up a
+forcing function that passes the EIR to the <strong>XH</strong>
+component.</p>
+</div>
+<div id="forcing-functions" class="section level3">
+<h3>Forcing Functions</h3>
+<p>The functions that output these terms are <strong>composed time
+series functions,</strong> with four components:</p>
+<ul>
+<li><p>a mean (or scaling) parameter whose name depends on the forcing
+term</p></li>
+<li><p>a seasonality pattern, <code>F_season(t, V)</code></p></li>
+<li><p>a trend, <code>F_trend(t, V)</code></p></li>
+<li><p>a shock function, <code>F_shock(t, V)</code></p></li>
+</ul>
+<p>Each function requires a second argument, <code>V</code>, from the
+function <code>get_variables</code> that dispatches on
+<code>season_par</code>, <code>trend_par</code> or
+<code>shock_par</code>. By default, these are empty lists, and
+<code>get.variables.list</code> returns an empty list. The default
+functions <code>F_season</code>, <code>F_trend</code>, and
+<code>F_shock</code> ignore <code>V</code> and return a constant value
+<span class="math inline">\(1.\)</span> The packages
+<strong><code>ramp.func</code></strong> and
+<strong><code>ramp.forcing</code></strong> have utilities that make it
+easy to set up forcing using advanced setup.</p>
+</div>
+<div id="the-dynamical-frame" class="section level3">
+<h3>The Dynamical Frame</h3>
+<p>To decide whether it’s worth using one of the alternative versions of
+<code>xds_setup</code>, use the following diagram:</p>
+<hr />
+<div class="float">
+<embed src="data:text/html;charset=utf-8,%3C%21--%5Bif%20IE%5D%3E%3Cmeta%20http-equiv%3D%22X-UA-Compatible%22%20content%3D%22IE%3D5%2CIE%3D9%22%20%3E%3C%21%5Bendif%5D--%3E%0A%3C%21DOCTYPE%20html%3E%0A%3Chtml%3E%0A%3Chead%3E%0A%3Ctitle%3Exds_frame.drawio.html%3C%2Ftitle%3E%0A%3Cmeta%20charset%3D%22utf-8%22%2F%3E%0A%3C%2Fhead%3E%0A%3Cbody%3E%0A%3Cdiv%20class%3D%22mxgraph%22%20style%3D%22max-width%3A100%25%3Bborder%3A1px%20solid%20transparent%3B%22%20data-mxgraph%3D%22%7B%26quot%3Bhighlight%26quot%3B%3A%26quot%3B%230000ff%26quot%3B%2C%26quot%3Bnav%26quot%3B%3Atrue%2C%26quot%3Bresize%26quot%3B%3Atrue%2C%26quot%3Bxml%26quot%3B%3A%26quot%3B%26lt%3Bmxfile%20host%3D%5C%26quot%3BElectron%5C%26quot%3B%26gt%3B%26lt%3Bdiagram%20name%3D%5C%26quot%3BPage-1%5C%26quot%3B%20id%3D%5C%26quot%3B9aTpd3j6Q4bKIZRisp-d%5C%26quot%3B%26gt%3B%26lt%3BmxGraphModel%20dx%3D%5C%26quot%3B837%5C%26quot%3B%20dy%3D%5C%26quot%3B688%5C%26quot%3B%20grid%3D%5C%26quot%3B1%5C%26quot%3B%20gridSize%3D%5C%26quot%3B10%5C%26quot%3B%20guides%3D%5C%26quot%3B1%5C%26quot%3B%20tooltips%3D%5C%26quot%3B1%5C%26quot%3B%20connect%3D%5C%26quot%3B1%5C%26quot%3B%20arrows%3D%5C%26quot%3B1%5C%26quot%3B%20fold%3D%5C%26quot%3B1%5C%26quot%3B%20page%3D%5C%26quot%3B1%5C%26quot%3B%20pageScale%3D%5C%26quot%3B1%5C%26quot%3B%20pageWidth%3D%5C%26quot%3B1100%5C%26quot%3B%20pageHeight%3D%5C%26quot%3B850%5C%26quot%3B%20math%3D%5C%26quot%3B1%5C%26quot%3B%20shadow%3D%5C%26quot%3B0%5C%26quot%3B%26gt%3B%26lt%3Broot%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B0%5C%26quot%3B%2F%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B0%5C%26quot%3B%2F%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3B%26amp%3Blt%3Bb%26amp%3Bgt%3BXH%20%26amp%3Blt%3B%2Fb%26amp%3Bgt%3Bis%20%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Btrivial%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B150%5C%26quot%3B%20x%3D%5C%26quot%3B55%5C%26quot%3B%20y%3D%5C%26quot%3B220%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-9%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BinnerLoopWaypoints%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3B%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B445%5C%26quot%3B%20y%3D%5C%26quot%3B260%5C%26quot%3B%20as%3D%5C%26quot%3BsourcePoint%5C%26quot%3B%2F%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B445%5C%26quot%3B%20y%3D%5C%26quot%3B260%5C%26quot%3B%20as%3D%5C%26quot%3BtargetPoint%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxGeometry%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bxds_setup_aquatic%28%29%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.xds%2Freference%2Fxds_setup_aquatic.html%5C%26quot%3B%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-15%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Bellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3BfontStyle%3D1%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B160%5C%26quot%3B%20x%3D%5C%26quot%3B50%5C%26quot%3B%20y%3D%5C%26quot%3B325%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-23%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-16%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-20%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-16%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BForced%20by%20%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3BEIR%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B110%5C%26quot%3B%20x%3D%5C%26quot%3B320%5C%26quot%3B%20y%3D%5C%26quot%3B180%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-31%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-18%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-21%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-18%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BForced%20by%20%26amp%3Blt%3Bb%26amp%3Bgt%3BMY%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B110%5C%26quot%3B%20x%3D%5C%26quot%3B320%5C%26quot%3B%20y%3D%5C%26quot%3B260%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bxds_setup_eir%28%29%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.xds%2Freference%2Fxds_setup_eir.html%5C%26quot%3B%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-20%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Bellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3BfontStyle%3D1%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B160%5C%26quot%3B%20x%3D%5C%26quot%3B492%5C%26quot%3B%20y%3D%5C%26quot%3B180%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bxds_setup_human%28%29%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.xds%2Freference%2Fxds_setup_human.html%5C%26quot%3B%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-21%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Bellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3BfontStyle%3D1%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B160%5C%26quot%3B%20x%3D%5C%26quot%3B492%5C%26quot%3B%20y%3D%5C%26quot%3B260%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-36%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-33%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0.5%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B130%5C%26quot%3B%20y%3D%5C%26quot%3B141%5C%26quot%3B%20as%3D%5C%26quot%3BsourcePoint%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxGeometry%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-24%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3B%26amp%3Blt%3Bb%26amp%3Bgt%3BMY%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Fb%26amp%3Bgt%3Bis%20%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Btrivial%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B150%5C%26quot%3B%20x%3D%5C%26quot%3B55%5C%26quot%3B%20y%3D%5C%26quot%3B40%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bxds_setup%28%29%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.xds%2Freference%2Fxds_setup.html%5C%26quot%3B%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-26%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Bellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3BfontStyle%3D1%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B160%5C%26quot%3B%20x%3D%5C%26quot%3B492%5C%26quot%3B%20y%3D%5C%26quot%3B40%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-60%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-34%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-53%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-61%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-34%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-50%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-34%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brhombus%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BNO%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B50%5C%26quot%3B%20x%3D%5C%26quot%3B205%5C%26quot%3B%20y%3D%5C%26quot%3B40%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-41%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-40%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D0%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-16%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-42%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-40%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-18%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-40%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brhombus%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BNO%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B50%5C%26quot%3B%20x%3D%5C%26quot%3B205%5C%26quot%3B%20y%3D%5C%26quot%3B220%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-43%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-24%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0.5%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-33%5C%26quot%3B%20value%3D%5C%26quot%3B%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B130%5C%26quot%3B%20y%3D%5C%26quot%3B80%5C%26quot%3B%20as%3D%5C%26quot%3BsourcePoint%5C%26quot%3B%2F%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B130%5C%26quot%3B%20y%3D%5C%26quot%3B155%5C%26quot%3B%20as%3D%5C%26quot%3BtargetPoint%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxGeometry%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-33%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brhombus%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BYES%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B50%5C%26quot%3B%20x%3D%5C%26quot%3B105%5C%26quot%3B%20y%3D%5C%26quot%3B80%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-48%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-44%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0.5%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-15%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-44%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brhombus%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BYES%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B50%5C%26quot%3B%20x%3D%5C%26quot%3B105%5C%26quot%3B%20y%3D%5C%26quot%3B260%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-52%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-50%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-26%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-50%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BPathogen%20Transmission%26amp%3Bamp%3Bnbsp%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B170%5C%26quot%3B%20x%3D%5C%26quot%3B290%5C%26quot%3B%20y%3D%5C%26quot%3B40%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-56%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-53%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-55%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-53%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%5C%26quot%3B%20value%3D%5C%26quot%3BMosquito%20Ecology%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%28No%20Pathogens%29%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B50%5C%26quot%3B%20width%3D%5C%26quot%3B130%5C%26quot%3B%20x%3D%5C%26quot%3B310%5C%26quot%3B%20y%3D%5C%26quot%3B100%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bxds_setup_mosy%28%29%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.xds%2Freference%2Fxds_setup_mosy.html%5C%26quot%3B%20id%3D%5C%26quot%3B12Q0rxxQu-aXv3idukiV-55%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Bellipse%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BshapeInside%3D1%3BfontStyle%3D1%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B40%5C%26quot%3B%20width%3D%5C%26quot%3B160%5C%26quot%3B%20x%3D%5C%26quot%3B492%5C%26quot%3B%20y%3D%5C%26quot%3B105%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3B%2Froot%26gt%3B%26lt%3B%2FmxGraphModel%26gt%3B%26lt%3B%2Fdiagram%26gt%3B%26lt%3B%2Fmxfile%26gt%3B%26quot%3B%2C%26quot%3Btoolbar%26quot%3B%3A%26quot%3Bpages%20zoom%20layers%20lightbox%26quot%3B%2C%26quot%3Bpage%26quot%3B%3A0%7D%22%3E%3C%2Fdiv%3E%0A%3Cscript%20type%3D%22text%2Fjavascript%22%20src%3D%22https%3A%2F%2Fapp.diagrams.net%2Fjs%2Fviewer-static.min.js%22%3E%3C%2Fscript%3E%0A%3C%2Fbody%3E%0A%3C%2Fhtml%3E%0A" width="624" height="380"></embed>
+<div class="figcaption">A flowchart to determine which version of
+<code>xds_setup</code> to use.</div>
+</div>
+<hr />
+<p>If the <strong>MY</strong> component is not trivial, then it will
+need inputs from the other two components, so a full system will need to
+be configured. If, on the other hand, the <strong>M</strong> or
+<strong>Y</strong> component is <code>trivial</code> or unnecessary,
+then either the <strong>L</strong> Component or the <strong>XH</strong>
+component is completely redundant.</p>
+<p>To set up and solve partial systems, the
+<strong><code>xds</code></strong> object defines a <code>frame</code>,
+and <code>class(frame)</code> dispatches functions that solve the
+systems and parse the outputs.</p>
+<p>All <code>xds_setup_*</code> functions define
+<code>xds_obj$frame</code> and the functions used to solve and parse
+differential equations use the <code>S3</code> system, with methods that
+dispatch on <code>class(xds_obj$frame)</code>.</p>
+<ul>
+<li><p><code>xds_setup</code> (<code>frame=&quot;full&quot;</code>) sets up all
+three components.</p></li>
+<li><p><code>xds_setup_mosy</code> (<code>frame=&quot;mosy&quot;</code>) sets up
+models for mosquito ecology:</p>
+<ul>
+<li>the model includes an <strong>L</strong> component</li>
+<li>the model has an <strong>M</strong> component but no
+<strong>Y</strong> component (<em>e.g.</em>, <a href="https://dd-harp.github.io/ramp.xds/reference/basicM.html">basicM</a>)</li>
+<li>a trivial <strong>H</strong> module can be configured</li>
+<li>the <strong>X</strong> component is not used</li>
+</ul></li>
+<li><p><code>xds_setup_aquatic</code> (<code>frame=&quot;aquatic&quot;</code>)
+sets up models of aquatic mosquito ecology:</p>
+<ul>
+<li>a trivial <strong>MY</strong> component is configured for egg
+laying</li>
+<li>the <strong>XH</strong> component is not used</li>
+</ul></li>
+<li><p><code>xds_setup_human</code> (<code>frame=&quot;human&quot;</code>) sets up
+models to study epidemiology</p>
+<ul>
+<li>a trivial <strong>MY</strong> component is configured for infectious
+biting in patches</li>
+<li>the <strong>L</strong> component is not used</li>
+</ul></li>
+<li><p><code>xds_setup_eir</code> (<code>frame=&quot;eir&quot;</code>) sets up
+models to study epidemiology</p>
+<ul>
+<li>a forcing function computes the EIR, denoted </li>
+<li>the <strong>MY</strong> component is not used</li>
+<li>the <strong>XH</strong> component is not used</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="structural-parameters" class="section level2">
+<h2>Structural Parameters</h2>
+<p>Model structure has two main parts:</p>
+<ul>
+<li><p><strong>Malaria Landscapes</strong> — a spatial domain is
+subdivided into patches that define adult mosquito populations and the
+aquatic habitats to handle ecological heterogeneity and parasite
+transmission</p></li>
+<li><p><strong>Stratification</strong> — the process of segmenting a
+human population into strata to handle epidemiological heterogeneity.
+Some degree of stratification is made necessary to deal with features of
+the malaria landscape.</p></li>
+</ul>
+<p>The model <em>structure</em> is characterized by several core
+parameters. The values of these parameters are set during basic
+setup:</p>
+<ul>
+<li><p><strong><code>nPatches</code></strong> or <span class="math inline">\(n_p\)</span> — the number of patches in the
+model.</p></li>
+<li><p><strong><code>habitat_membership</code></strong> — a vector
+describing the patch location of each modeled habitat</p></li>
+<li><p><strong><code>habitat_multiplicity</code></strong> — a positive
+integer or vector giving the number of identical physical habitats
+represented by each modeled habitat; a scalar is repeated for all
+modeled habitats</p></li>
+<li><p><strong><code>nHabitats</code></strong> or <span class="math inline">\(n_q\)</span>
+(<code>=length(habitat_membership)</code>) — the number of habitats in
+the model</p></li>
+<li><p><strong><code>residence</code></strong> — a vector describing the
+index of the patch where a stratum resides</p></li>
+<li><p><strong><code>nStrata</code></strong> or <span class="math inline">\(n_h\)</span> (<code>=length(residence)</code>) —
+is the number of human / host population strata</p></li>
+<li><p><strong><code>nVectorSpecies</code></strong> — the number of
+vector species</p></li>
+<li><p><strong><code>nHostSpecies</code></strong> — the number of host
+species</p></li>
+</ul>
+<p>The following discusses how these are configured during setup.</p>
+</div>
+<div id="dynamical-components-1" class="section level2">
+<h2>Dynamical Components</h2>
+<p>The modules for the dynamical components are assigned by three
+arguments:</p>
+<ul>
+<li><p><code>XHname</code> — the name of an <strong>X</strong> module
+(see <a href="https://dd-harp.github.io/ramp.xds/reference/XH_module_list.html">XH_module_list</a>)</p></li>
+<li><p><code>MYname</code> — the name of an <strong>MY</strong> module
+(see <a href="https://dd-harp.github.io/ramp.xds/reference/MY_module_list.html">MY_module_list</a>)</p></li>
+<li><p><code>Lname</code> — the name of an <strong>L</strong> module
+(see <a href="https://dd-harp.github.io/ramp.xds/reference/L_module_list.html">L_module_list</a>)</p></li>
+</ul>
+<div id="xh-component" class="section level3">
+<h3>XH Component</h3>
+<p>The <strong>XH</strong> component handles both the <strong>X</strong>
+and <strong>H</strong> components. They are designed to handle different
+processes, so they are handled differently.</p>
+<div id="x" class="section level4">
+<h4><strong>X</strong></h4>
+<p>The <strong>X</strong> component defines a set of state variables to
+model disease dynamics: the base model is developed for a single
+homogeneous population.</p>
+<ul>
+<li><p><code>XHname</code> dispatches setup functions that configure the
+<strong>XH</strong> component (see <a href="https://dd-harp.github.io/ramp.xds/reference/XH_module_list.html">XH_module_list</a>
+for a list of modules).</p></li>
+<li><p>the default is <code>XHname = &quot;SIS&quot;</code></p></li>
+<li><p><code>HPop</code> is a required argument</p></li>
+<li><p>If <code>nPatches&gt;1</code>, a <code>residence</code> vector
+should be passed:</p>
+<ul>
+<li><p><code>length(HPop) = length(residence)</code></p></li>
+<li><p>a time spent matrix should be set up</p></li>
+<li><p>blood search weights can be set by argument .</p></li>
+</ul></li>
+</ul>
+</div>
+<div id="h" class="section level4">
+<h4><strong>H</strong></h4>
+<p>The <strong>H</strong> Component is defined by two ports:</p>
+<ul>
+<li><p><code>Births</code> – a function that adds individuals to the
+population, based on simulation time and the current state vector
+<code>y</code>.</p></li>
+<li><p><code>Deaths</code> – a function that handles mortality and other
+demographic changes, including flows among strata</p></li>
+</ul>
+<p>Basic Setup sets up <em>no change</em> models by default (birth and
+death rates are set to <span class="math inline">\(0\)</span>), and
+trivial forcing.</p>
+<p>Complexity and realism can be added through a process called
+<em>progressive stratification.</em> The state variable vector is
+replicated across multiple strata to handle:</p>
+<ul>
+<li><p>epidemiologically relevant heterogeneity</p></li>
+<li><p>human age and cohort dynamics</p></li>
+<li><p>migration</p></li>
+</ul>
+<p>Advanced setup options for the <strong>H</strong> component,
+including <em>progressive stratification</em>, are in <a href="https://dd-harp.github.io/ramp.demog/"><strong><code>ramp.demog</code></strong></a>.</p>
+</div>
+</div>
+<div id="my-component" class="section level3">
+<h3>MY Component</h3>
+<p>Basic setup for the <strong>MY</strong> component:</p>
+<ul>
+<li><p><code>MYname</code> dispatches setup functions that configure the
+<strong>MY</strong> component (see <a href="https://dd-harp.github.io/ramp.xds/reference/MY_module_list.html">MY_module_list</a>
+for a list of modules).</p></li>
+<li><p>the default is <code>MYname = &quot;SI&quot;</code></p></li>
+</ul>
+</div>
+<div id="l-component" class="section level3">
+<h3>L Component</h3>
+<p>Basic setup for the <strong>L</strong> component:</p>
+<ul>
+<li><p><code>Lname</code> dispatches setup functions that configure the
+<strong>L</strong> component (see <a href="https://dd-harp.github.io/ramp.xds/reference/L_module_list.html">L_module_list</a>
+for a list of modules).</p></li>
+<li><p>the default is <code>Lname = &quot;trivialL&quot;</code></p></li>
+</ul>
+</div>
+<div id="trivial-modules-1" class="section level3">
+<h3>Trivial Modules</h3>
+<p>The trivial modules configure <em>forcing functions</em> to pass
+outputs. The forcing functions are designed around the concept of a
+<em>constructed time series</em> with the form: <span class="math display">\[m\; F_S(t)\;  F_T(t) \; F_K(t)\]</span> where</p>
+<ul>
+<li><p><span class="math inline">\(m\)</span> - is the mean</p></li>
+<li><p><span class="math inline">\(F_S(t)\)</span> or
+<code>F_season</code> outputs a seasonal pattern</p></li>
+<li><p><span class="math inline">\(F_T(t)\)</span> or
+<code>F_trend</code> outputs a trend</p></li>
+<li><p><span class="math inline">\(F_K(t)\)</span> or
+<code>F_shock</code> outputs a perturbation</p></li>
+</ul>
+<p>For a longer introduction, see <a href="https://faculty.washington.edu/smitdave/simba/trace.html"><strong>SimBA</strong>:
+Forcing functions</a>.</p>
+</div>
+</div>
+<div id="spatial-dynamics" class="section level2">
+<h2>Spatial Dynamics</h2>
+<ul>
+<li><p>If <code>nPatches &gt;1</code>, then other setup-configurable
+options are to pass:</p>
+<ul>
+<li><p>Values for the search weights (see <a href="https://dd-harp.github.io/ramp.xds/reference/search_weights.html">search_weights</a>)</p></li>
+<li><p>Options to set up the mosquito dispersal matrix, <span class="math inline">\(K\)</span> (see <a href="https://dd-harp.github.io/ramp.xds/reference/mosquito_dispersal.html">mosquito_dispersal</a>)</p></li>
+<li><p>Options to set up a time spent matrix, <span class="math inline">\(\Theta\)</span> (see <a href="https://dd-harp.github.io/ramp.xds/reference/time_spent.html">time_spent</a>)</p></li>
+</ul></li>
+</ul>
+<p>To learn more, we suggest taking a look at the <a href="https://faculty.washington.edu/smitdave/simba/model534.html">5-3-4
+Vignette</a>, a model with 5 aquatic habitats, 3 patches, and 4 human
+population strata.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

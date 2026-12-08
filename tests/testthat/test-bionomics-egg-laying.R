@@ -1,6 +1,6 @@
 test_that("static egg batch setup accepts numeric values and options", {
   for (nPatches in c(1, 3)) {
-    model <- make_xds_object_template(nPatches=nPatches, membership=seq_len(nPatches),
+    model <- make_xds_object_template(nPatches=nPatches, habitat_membership=seq_len(nPatches),
                                      residence=seq_len(nPatches))
     model$MY_obj <- list(setup_nu_obj(rep(0.2, nPatches), list()),
                          setup_nu_obj(rep(0.4, nPatches), list()))
@@ -52,7 +52,7 @@ test_that("static egg batch setup reports missing and invalid inputs", {
 test_that("random egg batch setup uses the configured generator and species", {
   generator <- function(n, p1, p2) seq_len(n)*p1+p2
   for (nPatches in c(1, 3)) {
-    model <- make_xds_object_template(nPatches=nPatches, membership=seq_len(nPatches),
+    model <- make_xds_object_template(nPatches=nPatches, habitat_membership=seq_len(nPatches),
                                      residence=seq_len(nPatches))
     model$MY_obj <- list(setup_nu_obj(rep(0.2, nPatches), list()),
                          setup_nu_obj(rep(0.4, nPatches), list()))

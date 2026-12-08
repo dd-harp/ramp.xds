@@ -11,10 +11,13 @@ the adult mosquitoes in each patch among the aquatic habitats in that
 patch by relative availability.
 
 The algorithm is motivated by *searching* for aquatic habitat. Each
-habitat is assigned a *search weight* \\((w).\\) Habitat availability
-\\((Q)\\) sums the search weights by patch. Of the eggs laid in
-productive habitats in the \\(j^{th}\\) patch, the fraction laid in the
-\\(i^{th}\\) habitat is \\(w_i / Q_j.\\)
+modeled habitat is assigned a per-copy *search weight* \\((w)\\) and a
+multiplicity \\((m)\\), the number of habitat replicates.
+
+Habitat availability \\((Q)\\) sums multiplicity-weighted search weights
+by patch. Of the eggs laid in productive habitats in the \\(j^{th}\\)
+patch, the fraction laid in each physical copy of the \\(i^{th}\\)
+modeled habitat is \\(w_i / Q_j.\\)
 
 This is computed by constructing the laying matrix, \\(\mathbf U\\), an
 `nHabitats` \\(\times\\) `nPatches` matrix. To avoid division-by-zero

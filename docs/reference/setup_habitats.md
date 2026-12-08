@@ -6,7 +6,7 @@ laying.
 ## Usage
 
 ``` r
-setup_habitats(xds_obj, membership)
+setup_habitats(xds_obj, habitat_membership, habitat_multiplicity)
 ```
 
 ## Arguments
@@ -15,9 +15,13 @@ setup_habitats(xds_obj, membership)
 
   an **`xds`** model object
 
-- membership:
+- habitat_membership:
 
-  a vector of counting numbers
+  a vector of positive integer patch indices
+
+- habitat_multiplicity:
+
+  the number of habitat replicates
 
 ## Value
 
@@ -25,13 +29,13 @@ an **`xds`** model object
 
 ## Details
 
-Store the habitat vector, set up the habitat matrix, and initialize the
-laying matrix list.
+Store habitat membership and multiplicity, set up the habitat matrix,
+and initialize the laying matrix list.
 
 ## Habitat Vector
 
-A habitat vector \\((V)\\) indexes the patches where each aquatic
-habitat can be found.
+A `habitat_membership` vector \\((V)\\) indexes the patches where each
+modeled aquatic habitat can be found.
 
 If the \\(i^{th}\\) habitat is located in the \\(j^{th}\\) patch, then
 \\(V_i = j.\\)

@@ -48,8 +48,8 @@ L\_{t-1})} L\_{t-1}\$\$
 
 ## Emergence
 
-The emergence rate of adult female mosquitoes from each habitat is
-computed by
+The per-copy emergence rate of adult female mosquitoes from each modeled
+habitat is computed by
 [F_emerge.basicL](https://dd-harp.github.io/ramp.xds/reference/F_emerge.basicL.md):
 \$\$\alpha = \psi e^{-\xi L} L\$\$
 

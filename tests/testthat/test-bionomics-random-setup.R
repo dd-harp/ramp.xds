@@ -31,7 +31,7 @@ test_that("random bionomics draws once and dispatches to static values", {
       expect_identical(calls, 2L)
 
       model <- make_xds_object_template(nPatches=nPatches,
-                                       membership=seq_len(nPatches),
+                                       habitat_membership=seq_len(nPatches),
                                        residence=seq_len(nPatches))
       model$MY_obj <- list(initialize(rep(0.2, nPatches), list()),
                            initialize(rep(0.4, nPatches), list()))
@@ -100,7 +100,7 @@ test_that("MBionomics reuses all random setup values without drawing again", {
   parameters <- c("f", "q", "g", "sigma", "mu", "nu", "eip")
   nPatches <- 3
   model <- make_xds_object_template(nPatches=nPatches,
-                                   membership=seq_len(nPatches),
+                                   habitat_membership=seq_len(nPatches),
                                    residence=seq_len(nPatches))
   adult <- list()
   for (parameter in parameters) {

@@ -19,21 +19,32 @@ require(ramp.xds)
 
 # The Habitat Matrix 
 
-The **ML**-interface handles aquatic habitats, including egg laying by adult mosquitoes and emergence from aquatic habitats. During basic setup, the interface is configured by passing a habitat membership vector, which gives the index of the patch in which each habitat is found.
+The **ML**-interface handles aquatic habitats, including egg laying by adult mosquitoes and emergence from aquatic habitats. During basic setup, the interface is configured by passing a `habitat_membership` vector, which gives the index of the patch in which each modeled habitat is found. `habitat_multiplicity` optionally specifies how many identical physical habitats each modeled habitat represents.
 
-From the membership vector, the software creates and stores the *habitat matrix* $\mathbf N$: if the $i^{th}$ habitat is in the $j^{th}$ patch then the $i,j^{th}$ element of $\textbf{N}$ is 1, and otherwise it is zero.
+For example, one modeled habitat in patch 1 can represent three identical
+physical habitats, while a second modeled habitat in patch 2 represents one:
+
+```{r habitat-multiplicity}
+model <- xds_setup(
+  nPatches = 2,
+  habitat_membership = c(1, 2),
+  habitat_multiplicity = c(3, 1)
+)
+```
+
+From the habitat_membership vector, the software creates and stores the *habitat matrix* $\mathbf N$: if the $i^{th}$ habitat is in the $j^{th}$ patch then the $i,j^{th}$ element of $\textbf{N}$ is 1, and otherwise it is zero.
 
 For example: 
 
 ```{r}
-membership <- c(1,1,1,2,2)
-ramp.xds::make_habitat_matrix(3, membership) -> N
+habitat_membership <- c(1,1,1,2,2)
+ramp.xds::make_habitat_matrix(3, habitat_membership) -> N
 N
 ```
 Sums are done as dot products: for example, 
 emerging adults from the habitats ($\alpha$) are aggregated by patch and added to the adult mosquito population.
 $$
-    \Lambda = \mathbf{N} \cdot \alpha
+    \Lambda = \mathbf{N} \cdot (m \odot \alpha)
 $$
 The **MY** component uses $\Lambda$ to model recruitment. 
 
@@ -86,3 +97,25 @@ $$U = \left(N \cdot \left<w\right>\right)^T \cdot \left<\frac 1 {Q+ \epsilon} \r
 ramp.xds::make_U_matrix(weights, N, Q)
 ```
 
+## Habitat Multiplicity
+
+To test habitat multiplicity, we set up a simple model with two identical habitats in patch 1, computed independently and two identical habitats in patch 2, computed as a class with multiplicity 2.  
+
+```{r}
+hm <- c(1,1,2)
+mod <- xds_setup_mosy(Lname="basicL", MYname = "SI", nPatches = 2, habitat_membership = c(1,1,2), habitat_multiplicity = hm, searchQ = c(1, 1, 1))
+mod <- xds_solve(mod)
+```
+
+We set G to an arbitrary number and use $\mathbf U$ to distribute them, and we see that they all get the same number of eggs:  
+```{r}
+G <- rep(10, 2)
+U <- mod$habitats$laying_matrix[[1]]
+eta <- U %*% G
+eta
+```
+the sum of eggs laid in the patches is the sum of the eggs laid in the habitats. 
+
+```{r}
+abs(sum(G) - sum(eta*hm)) < 1e-6
+```

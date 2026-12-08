@@ -1,6 +1,7 @@
 # Pull L Terms
 
-Pull the stored values of the alpha and eta.
+Pull the stored values of alpha and eta per modeled habitat. Both terms
+are per physical copy.
 
 ## Usage
 

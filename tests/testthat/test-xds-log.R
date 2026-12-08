@@ -8,7 +8,7 @@ test_that("component setup calls are nested under xds_setup", {
     XHoptions=list(r=0.02),
     nPatches=2,
     residence=c(1, 2),
-    membership=c(1, 2)
+    habitat_membership=c(1, 2)
   )
 
   expect_length(model$log, 1)
@@ -18,7 +18,8 @@ test_that("component setup calls are nested under xds_setup", {
     xds="xde",
     nPatches=2,
     residence=c(1, 2),
-    membership=c(1, 2),
+    habitat_membership=c(1, 2),
+    habitat_multiplicity=1,
     searchB=list(),
     TSoptions=list(),
     searchQ=list(),
@@ -69,7 +70,7 @@ test_that("other xds_setup functions each have one parent log entry", {
 })
 
 test_that("standalone component setup calls append readable log entries", {
-  model <- make_xds_object_template(nPatches=2, membership=1:2, residence=1:2)
+  model <- make_xds_object_template(nPatches=2, habitat_membership=1:2, residence=1:2)
   options <- list(f=0.4)
 
   model <- setup_MY_obj("SI", model, options=options, s=1)
@@ -104,7 +105,7 @@ test_that("constructor replay preserves non-default setup arguments", {
   dispersal <- matrix(c(-1, 1, 1, -1), 2)
   model <- xds_setup(
     nPatches=2,
-    membership=1:2,
+    habitat_membership=1:2,
     residence=1:2,
     searchQ=c(1, 2),
     searchB=c(1, 2),
@@ -130,4 +131,37 @@ test_that("setup replay rejects an empty log", {
     xds_setup_from_log("not an xds object"),
     "must be an"
   )
+})
+
+test_that("habitat structure and multiplicity changes are logged and replayed", {
+  for (constructor in list(xds_setup, xds_setup_mosy)) {
+    model <- constructor(
+      nPatches=2,
+      habitat_membership=c(1, 1, 2),
+      habitat_multiplicity=c(2, 3, 4)
+    )
+    entry <- model$log[[1]]
+    expect_identical(entry$arguments$habitat_membership, c(1, 1, 2))
+    expect_identical(entry$arguments$habitat_multiplicity, c(2, 3, 4))
+    expect_false("membership" %in% names(entry$arguments))
+    expect_identical(entry$calls[[1]]$arguments, list(Lname=model$Lname, s=1))
+    expect_true(xds_identical_configuration(model, xds_setup_from_log(model)))
+
+    original <- model
+    model <- change_habitat_multiplicity(c(5, 6, 7), model)
+    expect_identical(model$log[[2]]$name, "change_habitat_multiplicity")
+    expect_identical(
+      model$log[[2]]$arguments,
+      list(habitat_multiplicity=c(5, 6, 7))
+    )
+    expect_true(xds_identical_configuration(model, xds_setup_from_log(model)))
+    expect_false(xds_identical_configuration(model, original))
+    expect_null(model$.log_context)
+  }
+
+  model <- make_xds_object_template(
+    nPatches=2, habitat_membership=c(1, 1, 2), habitat_multiplicity=c(2, 3, 4)
+  )
+  model <- setup_L_obj("basicL", model)
+  expect_true(xds_identical_configuration(model, xds_setup_from_log(model)))
 })

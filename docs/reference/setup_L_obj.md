@@ -3,8 +3,7 @@
 Set up the selected module and its interface ports for the \\(s^{th}\\)
 vector species in the **L** component.
 
-- Pass `membership`, `xds_obj`, `options`, and `s` to the selected setup
-  method.
+- Pass `xds_obj`, `options`, and `s` to the selected setup method.
 
 - Let that method construct the module object and configure its initial
   values and habitat interface as appropriate for the module.
@@ -18,7 +17,7 @@ but it is also used to add vector species.
 ## Usage
 
 ``` r
-setup_L_obj(Lname, membership, xds_obj, options = list(), s = 1)
+setup_L_obj(Lname, xds_obj, options = list(), s = 1)
 ```
 
 ## Arguments
@@ -26,10 +25,6 @@ setup_L_obj(Lname, membership, xds_obj, options = list(), s = 1)
 - Lname:
 
   the class name of the **L** module
-
-- membership:
-
-  the habitats' patch membership vector
 
 - xds_obj:
 

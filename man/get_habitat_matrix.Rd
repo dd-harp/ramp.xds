@@ -4,10 +4,12 @@
 \alias{get_habitat_matrix}
 \title{Get habitat matrix, \eqn{N}}
 \usage{
-get_habitat_matrix(xds_obj)
+get_habitat_matrix(xds_obj, multiplicity = FALSE)
 }
 \arguments{
 \item{xds_obj}{an \strong{\code{xds}} model object}
+
+\item{multiplicity}{report with habitat multiplicity}
 }
 \value{
 a \link{matrix}

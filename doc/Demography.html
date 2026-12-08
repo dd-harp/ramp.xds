@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Human Demography</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Human Demography</h1>
+
+
+
+<p>This vignette describes how <strong><code>ramp.xds</code></strong>
+handles human demography:</p>
+<ul>
+<li><p><strong>Demographic Change</strong> describes the policy for
+computing <span class="math inline">\(dH/dt\)</span> for most models,
+including:</p>
+<ul>
+<li><p>Death Rates; and</p></li>
+<li><p>Birth Rates</p></li>
+</ul></li>
+<li><p>Models with <strong>Cohort Dynamics</strong> are the
+exception.</p></li>
+<li><p>The variable <span class="math inline">\(H\)</span> gets special
+treatment in the <code>trivial</code> <strong>XH</strong>
+module</p></li>
+<li><p>In <strong>Etcetera,</strong> we discuss some interesting special
+cases and point to documentation where they are relevant.</p></li>
+</ul>
+<p>Of interest, an advanced setup option
+<code>ramp.demog::stratify_by_age</code> can be used to create an
+age-structured population model. (See <a href="https://dd-harp.github.io/ramp.demog/"><strong><code>ramp.demog</code></strong></a>.)</p>
+<div id="demographic-change" class="section level2">
+<h2>Demographic Change</h2>
+<p>Many <strong>XH</strong> modules are compartmental models: a
+population <span class="math inline">\((H)\)</span> is subdivided into a
+set of dependent variables that represent mutually exclusive and
+collectively exhaustive states, denoted <span class="math inline">\(\mathbf{X}\)</span>, and <span class="math display">\[H= \sum {\mathbf X}.\]</span> One of these
+states, called <span class="math inline">\(X_1,\)</span> is for
+newborns. In <strong><code>ramp.xds</code></strong> modules, the
+implementation computes <span class="math inline">\(dH/dt\)</span> and
+<span class="math inline">\(dX_i/dt\)</span> for all the state variables
+except <span class="math inline">\(X_1.\)</span> The value of <span class="math inline">\(X_1\)</span> is computed and stored as <span class="math display">\[X_1 = H-\sum{\mathbf X}_{-1}.\]</span></p>
+<p>For most models, human population dynamics are modeled directly
+as:</p>
+<p><span class="math display">\[\frac{dH}{dt} = F_B(t, H) - F_D({\mathbf
+X}) - \mathbf{D} \cdot H,\]</span></p>
+<p>where</p>
+<ul>
+<li><p><span class="math inline">\(F_B\)</span> describes
+births</p></li>
+<li><p><span class="math inline">\(\mathbf D\)</span> is the mortality
+matrix.</p></li>
+<li><p><span class="math inline">\(F_D({\mathbf X})\)</span> describes
+disease induced mortality terms.</p></li>
+</ul>
+<p>The mortality function is applied to each one of the dependent state
+variables:</p>
+<p><span class="math display">\[\frac{dX_i}{dt} = F_i\left(h, {\mathbf
+X} \right) - \mathbf{D} \cdot X_i\]</span></p>
+<p><strong>Defaults</strong> — During basic setup, <span class="math inline">\(F_B = \mathbf{D} = 0,\)</span> a model with <em>no
+demographic change.</em></p>
+<div id="death-rates" class="section level3">
+<h3>Death Rates</h3>
+<p>The advanced setup option for deaths is <code>setup_deaths</code></p>
+<p>The <strong><code>ramp.xds</code></strong> methods are:</p>
+<ul>
+<li><p>“zero” sets all the death rates to zero</p></li>
+<li><p>“constant” sets the death rates to
+<code>options$death_rates</code></p></li>
+<li><p>“cohort”</p></li>
+</ul>
+<p><strong><code>ramp.forcing</code></strong> includes the methods:</p>
+<ul>
+<li>“func”</li>
+</ul>
+</div>
+<div id="birth-rates" class="section level3">
+<h3>Birth Rates</h3>
+<p>The advanced setup option for births is <code>setup_births</code></p>
+<p>The <strong><code>ramp.xds</code></strong> methods are:</p>
+<ul>
+<li><p>“zero” sets all the death rates to zero</p></li>
+<li><p>“constant” sets the birth rates to
+<code>options$death_rates</code></p></li>
+</ul>
+<p><strong><code>ramp.forcing</code></strong> includes the methods:</p>
+<ul>
+<li>“func”</li>
+</ul>
+</div>
+</div>
+<div id="cohort-dynamics" class="section level2">
+<h2>Cohort Dynamics</h2>
+<p>The notable exception is for <code>xds_solve_cohort</code> where
+mortality can be an age specific function <span class="math inline">\(F_\mu(a),\)</span> in which case <span class="math display">\[\frac{dH}{da} = F_B(t, H) - F_D({\mathbf X}) -
+F_\mu(a) H\]</span></p>
+</div>
+<div id="trivial-h" class="section level2">
+<h2>Trivial <strong>H</strong></h2>
+</div>
+<div id="etcetera" class="section level2">
+<h2>Etcetera</h2>
+<ul>
+<li>For some model families, the state space includes . These
+non-compartmental state variables must include functions that are
+analogous to the demographic matrix <strong>D.</strong></li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

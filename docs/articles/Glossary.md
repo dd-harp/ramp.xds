@@ -52,11 +52,12 @@ are grouped by theme. For functions related to a given concept, see
 - **Habitat**:
 
   The basic unit for immature mosquito ecology. A model has `nHabitats`
-  habitats, which are distributed across patches according to a habitat
-  membership matrix. Immature mosquito populations develop in aquatic
-  habitats: eggs are laid by adults that hatch into the first larval
-  instar; there are four distinct instars before pupation; and aduls
-  emerge from the pupae.
+  modeled habitats, distributed across patches according to
+  `habitat_membership`. `habitat_multiplicity` allows each modeled
+  habitat to represent identical physical habitats. Immature mosquito
+  populations develop in aquatic habitats: eggs are laid by adults that
+  hatch into the first larval instar; there are four distinct instars
+  before pupation; and adults emerge from the pupae.
 
 ------------------------------------------------------------------------
 

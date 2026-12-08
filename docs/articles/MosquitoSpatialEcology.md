@@ -12,13 +12,13 @@ habitats in patch 2; 3 habitats in patch 3; and 4 habitats in patch 4;
 and 2 habitats in patch 5.
 
 \
-`membership`` ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``,``5``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``3``, ``3``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``4``,``5``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``5``,``2``)``)`\
-`membership`
+`habitat_membership`` ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(``1``,``5``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``3``, ``3``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``4``,``5``)``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``5``,``2``)``)`\
+`habitat_membership`
 
     ##  [1] 1 1 1 1 1 3 3 3 4 4 4 4 4 5 5
 
 \
-`N`` ``=`` `[`make_habitat_matrix`](https://dd-harp.github.io/ramp.xds/reference/make_habitat_matrix.md)`(``5``, ``membership``)`
+`N`` ``=`` `[`make_habitat_matrix`](https://dd-harp.github.io/ramp.xds/reference/make_habitat_matrix.md)`(``5``, ``habitat_membership``)`
 
 The model for egg-laying is motivated by the notion of mosquito
 searching. Each habitat is assigned a *search weight* that is related to
@@ -36,8 +36,14 @@ weights.
     ##  [8] 1.6987614 0.5280192 3.3127820 0.6497283 0.1424179 0.3536054 0.8911105
     ## [15] 0.1161586
 
+Another argument is the *multiplicity* of each habitats, which we won’t
+be using but we’ll need:
+
 \
-`Q`` ``<-`` `[`F_available_habitat`](https://dd-harp.github.io/ramp.xds/reference/F_available_habitat.md)`(``N``, ``searchQ``)`
+`habitat_multiplicity`` ``=`` ``habitat_membership``*``0``+``1`
+
+\
+`Q`` ``<-`` `[`F_available_habitat`](https://dd-harp.github.io/ramp.xds/reference/F_available_habitat.md)`(``N``, ``searchQ``, ``habitat_multiplicity``)`
 
 \
 `sigma`` ``<-`` `[`exp`](https://rdrr.io/r/base/Log.html)`(``-``Q``/``2``)`
@@ -57,7 +63,7 @@ weights.
     ## 5  0.1559399  0.4918137  0.1163413  0.1191831 -1.0000000
 
 \
-`model5`` ``<-`` `[`xds_setup`](https://dd-harp.github.io/ramp.xds/reference/xds_setup.md)`(``Lname ``=`` ``"basicL"``, nPatches``=``5``, membership``=``membership``, searchQ``=``searchQ``, Koptions``=``K_matrix``)`
+`model5`` ``<-`` `[`xds_setup`](https://dd-harp.github.io/ramp.xds/reference/xds_setup.md)`(``Lname ``=`` ``"basicL"``, nPatches``=``5``, habitat_membership``=``habitat_membership``, searchQ``=``searchQ``, Koptions``=``K_matrix``)`
 
 \
 [`round`](https://rdrr.io/r/base/Round.html)`(``model5``$``habitats``$``laying_matrix``[[``1``]``]``*``1000``)``/``1000`

@@ -20,7 +20,8 @@ xds_setup(
   Loptions = list(),
   nPatches = 1,
   residence = 1,
-  membership = 1,
+  habitat_membership = 1,
+  habitat_multiplicity = 1,
   HPop = 1000,
   searchB = list(),
   TSoptions = list(),
@@ -73,10 +74,14 @@ xds_setup(
   (see
   [residence_vector](https://dd-harp.github.io/ramp.xds/reference/residence_vector.md))
 
-- membership:
+- habitat_membership:
 
   the habitat membership vector or
   [habitat_vector](https://dd-harp.github.io/ramp.xds/reference/habitat_vector.md)
+
+- habitat_multiplicity:
+
+  the number of habitat replicates
 
 - HPop:
 
@@ -177,16 +182,19 @@ Set up the model structure:
   and
   [residence_matrix](https://dd-harp.github.io/ramp.xds/reference/residence_matrix.md))
 
-- `membership` - the habitat membership vector (see
+- `habitat_membership` - the habitat membership vector (see
   [xds_info_aquatic_habitats](https://dd-harp.github.io/ramp.xds/reference/xds_info_aquatic_habitats.md))
+
+- `habitat_multiplicity` - the number of replicated habitats
 
 During setup:
 
 - The structural parameter `nStrata` is set to `length(residence)`
 
-- The structural parameter `nHabitats` is set to `length(membership)`
+- The structural parameter `nHabitats` is set to
+  `length(habitat_membership)`
 
-- `nPatches` is checked and set to `max(membership, nPatches)`
+- `nPatches` is checked and set to `max(habitat_membership, nPatches)`
 
 - `nVectorSpecies`\\(=1\\)
 
@@ -198,7 +206,7 @@ If `nPatches`\\(\>1\\), set up some basic aspects of egg laying, blood
 feeding, mosquito spatial dynamics, and exposure:
 
 - `searchQ` the habitat search weights (see
-  [xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_habitat.md))
+  [xds_info_search_weights_habitat](https://dd-harp.github.io/ramp.xds/reference/habitat_search_weights.md))
 
 - `searchB` the blood feeding search weights (see
   [xds_info_search_weights_blood](https://dd-harp.github.io/ramp.xds/reference/xds_info_search_weights_blood.md)

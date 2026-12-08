@@ -5,7 +5,7 @@ Inspect the habitat membership matrix.
 ## Usage
 
 ``` r
-get_habitat_matrix(xds_obj)
+get_habitat_matrix(xds_obj, multiplicity = FALSE)
 ```
 
 ## Arguments
@@ -13,6 +13,10 @@ get_habitat_matrix(xds_obj)
 - xds_obj:
 
   an **`xds`** model object
+
+- multiplicity:
+
+  report with habitat multiplicity
 
 ## Value
 

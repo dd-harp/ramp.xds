@@ -95,6 +95,7 @@
   "setup_F_eip", "setup_F_f", "setup_F_g", "setup_F_mu", "setup_F_nu",
   "setup_F_q", "setup_F_sigma", "setup_F_circadian",
   "change_K_matrix", "setup_K_matrix",
+  "change_habitat_multiplicity",
   "change_habitat_search_weights", "setup_habitat_search_weights",
   "change_blood_search_weights", "setup_blood_search_weights",
   "change_bad_habitats", "setup_bad_habitats",

@@ -73,7 +73,8 @@
     xds=unclass(xds_obj$xds),
     frame=unclass(xds_obj$frame),
     nPatches=xds_obj$nPatches,
-    membership=xds_obj$membership,
+    habitat_membership=get_habitat_membership(xds_obj),
+    habitat_multiplicity=get_habitat_multiplicity(xds_obj),
     residence=xds_obj$residence
   )
 }

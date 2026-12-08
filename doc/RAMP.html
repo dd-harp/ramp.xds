@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>RAMP and SimBA</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">RAMP and SimBA</h1>
+<h3 class="subtitle">Robust, Simulation-Based Analytics for Malaria
+Policy</h3>
+
+
+
+<p><strong>R</strong>obust <strong>A</strong>nalytics for
+<strong>M</strong>alaria <strong>P</strong>olicy (RAMP) was developed as
+an inferential system bespoke for malaria policy. Managing malaria is
+challenging because it is a set of loosely coupled, locally peculiar,
+complex adaptive systems. Mathematical models are a useful way of
+understanding the non-linear interactions among humans, mosquitoes,
+parasites, and malaria managers that make up these malaria systems. The
+goal of <strong>Sim</strong>ulation-<strong>B</strong>ased
+<strong>A</strong>nalytics (<strong>SimBA</strong>) is to use dynamical
+systems describing malaria in populations well enough to develop policy
+advice to help managers make effective policies. The goal of RAMP is to
+develop advice that is robust to uncertainty — in practical terms, this
+involves going to great lengths to characterize and quantify uncertainty
+and then to propagate the uncertainty through analytics pipelines.</p>
+<p>The stem name <strong><code>ramp</code></strong> was adopted for a
+suite of <strong>R</strong> packages:</p>
+<ul>
+<li><p><strong>SimBA</strong> is a suite of packages designed to support
+robust, simulation-based analytics. Core computation is handled in
+<strong><code>ramp.xds</code></strong>, but it is supported by six
+satellite packages.</p></li>
+<li><p>Two packages that take deep dives.</p></li>
+</ul>
+<p><a href="https://dd-harp.github.io/ramp.func/"><strong><code>ramp.func</code></strong></a>
+— a function library — supports SimBA and both deep dive packages.</p>
+<hr />
+<div class="float">
+<embed src="data:text/html;charset=utf-8,%3C%21--%5Bif%20IE%5D%3E%3Cmeta%20http-equiv%3D%22X-UA-Compatible%22%20content%3D%22IE%3D5%2CIE%3D9%22%20%3E%3C%21%5Bendif%5D--%3E%0A%3C%21DOCTYPE%20html%3E%0A%3Chtml%3E%0A%3Chead%3E%0A%3Ctitle%3Eramp_packages.html%3C%2Ftitle%3E%0A%3Cmeta%20charset%3D%22utf-8%22%2F%3E%0A%3C%2Fhead%3E%0A%3Cbody%3E%0A%3Cdiv%20class%3D%22mxgraph%22%20style%3D%22max-width%3A100%25%3Bborder%3A1px%20solid%20transparent%3B%22%20data-mxgraph%3D%22%7B%26quot%3Bhighlight%26quot%3B%3A%26quot%3B%230000ff%26quot%3B%2C%26quot%3Bnav%26quot%3B%3Atrue%2C%26quot%3Bresize%26quot%3B%3Atrue%2C%26quot%3Bxml%26quot%3B%3A%26quot%3B%26lt%3Bmxfile%20host%3D%5C%26quot%3BElectron%5C%26quot%3B%26gt%3B%26lt%3Bdiagram%20name%3D%5C%26quot%3BPage-1%5C%26quot%3B%20id%3D%5C%26quot%3B4rKJ01IoAi1252AKKnkX%5C%26quot%3B%26gt%3B%26lt%3BmxGraphModel%20dx%3D%5C%26quot%3B1341%5C%26quot%3B%20dy%3D%5C%26quot%3B917%5C%26quot%3B%20grid%3D%5C%26quot%3B0%5C%26quot%3B%20gridSize%3D%5C%26quot%3B10%5C%26quot%3B%20guides%3D%5C%26quot%3B1%5C%26quot%3B%20tooltips%3D%5C%26quot%3B1%5C%26quot%3B%20connect%3D%5C%26quot%3B1%5C%26quot%3B%20arrows%3D%5C%26quot%3B1%5C%26quot%3B%20fold%3D%5C%26quot%3B1%5C%26quot%3B%20page%3D%5C%26quot%3B1%5C%26quot%3B%20pageScale%3D%5C%26quot%3B1%5C%26quot%3B%20pageWidth%3D%5C%26quot%3B1100%5C%26quot%3B%20pageHeight%3D%5C%26quot%3B850%5C%26quot%3B%20math%3D%5C%26quot%3B0%5C%26quot%3B%20shadow%3D%5C%26quot%3B0%5C%26quot%3B%26gt%3B%26lt%3Broot%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B0%5C%26quot%3B%2F%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B0%5C%26quot%3B%2F%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-6%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0%3BexitY%3D0%3BexitDx%3D80%3BexitDy%3D40%3BexitPerimeter%3D0%3BentryX%3D0%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D15%3BentryPerimeter%3D0%3B%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B270%5C%26quot%3B%20y%3D%5C%26quot%3B320%5C%26quot%3B%20as%3D%5C%26quot%3BsourcePoint%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxGeometry%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-8%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0%3BexitY%3D0%3BexitDx%3D65%3BexitDy%3D40%3BexitPerimeter%3D0%3BentryX%3D0%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D15%3BentryPerimeter%3D0%3B%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B440%5C%26quot%3B%20y%3D%5C%26quot%3B395%5C%26quot%3B%20as%3D%5C%26quot%3BtargetPoint%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxGeometry%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-105%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-11%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-14%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-106%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-11%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.25%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-20%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-107%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-11%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.25%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-65%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bdiv%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bb%20style%3D%26amp%3Bquot%3Bbackground-color%3A%20transparent%3B%20color%3A%20light-dark%28rgb%280%2C%200%2C%200%29%2C%20rgb%28255%2C%20255%2C%20255%29%29%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bramp.xds%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bspan%20style%3D%26amp%3Bquot%3Bfont-size%3A%2014px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%26amp%3Bgt%3Bmodular%2C%20spatial%20dynamics%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fspan%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.xds%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-11%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D4%3BverticalAlign%3Dmiddle%3Balign%3Dcenter%3BarcSize%3D0%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B280%5C%26quot%3B%20x%3D%5C%26quot%3B23%5C%26quot%3B%20y%3D%5C%26quot%3B94%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3Bfont-weight%3A%20bold%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bramp.library%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bi%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bmodule%20library%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.library%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-14%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D2%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B320%5C%26quot%3B%20x%3D%5C%26quot%3B477%5C%26quot%3B%20y%3D%5C%26quot%3B27%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bb%26amp%3Bgt%3Bramp.falciparum%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BHelvetica%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bfalciparum%20malaria%20epidemiology%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.falciparum%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-16%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D4%3BarcSize%3D0%3BstrokeColor%3D%23666666%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B320%5C%26quot%3B%20x%3D%5C%26quot%3B477%5C%26quot%3B%20y%3D%5C%26quot%3B484%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BIeqRJIiLzyUBnTFkOEzZ-1%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-20%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0.5%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-65%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3Bfont-weight%3A%20bold%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bramp.forcing%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bspan%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%26amp%3Bgt%3Bnon-autonomous%20systems%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fspan%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.forcing%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-20%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D2%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B320%5C%26quot%3B%20x%3D%5C%26quot%3B477%5C%26quot%3B%20y%3D%5C%26quot%3B163%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bb%26amp%3Bgt%3Bramp.micro%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bmicrosimulation%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.micro%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-33%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D4%3BarcSize%3D0%3BstrokeColor%3D%23666666%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B320%5C%26quot%3B%20x%3D%5C%26quot%3B477%5C%26quot%3B%20y%3D%5C%26quot%3B593%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-58%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3BendArrow%3Dnone%3Bdashed%3D1%3Bhtml%3D1%3Brounded%3D0%3BstrokeWidth%3D3%3B%5C%26quot%3B%20value%3D%5C%26quot%3B%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B50%5C%26quot%3B%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20width%3D%5C%26quot%3B50%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B431.65%5C%26quot%3B%20y%3D%5C%26quot%3B451.88%5C%26quot%3B%20as%3D%5C%26quot%3BsourcePoint%5C%26quot%3B%2F%26gt%3B%26lt%3BmxPoint%20x%3D%5C%26quot%3B1281.65%5C%26quot%3B%20y%3D%5C%26quot%3B448.35%5C%26quot%3B%20as%3D%5C%26quot%3BtargetPoint%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxGeometry%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-69%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-65%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D0.5%3BexitY%3D1%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0.5%3BentryY%3D0%3BentryDx%3D0%3BentryDy%3D0%3Bshape%3Dlink%3BendArrow%3Dnone%3BendFill%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-16%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bb%26amp%3Bgt%3Bramp.demog%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BHelvetica%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bdemography%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3Bbackground-color%3A%20transparent%3B%20color%3A%20light-dark%28rgb%280%2C%200%2C%200%29%2C%20rgb%28255%2C%20255%2C%20255%29%29%3B%20font-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Bamp%3Bamp%3B%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3Bspan%20style%3D%26amp%3Bquot%3Bbackground-color%3A%20transparent%3B%20color%3A%20light-dark%28rgb%280%2C%200%2C%200%29%2C%20rgb%28255%2C%20255%2C%20255%29%29%3B%20font-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Fspan%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%20background-color%3A%20transparent%3B%20color%3A%20light-dark%28rgb%280%2C%200%2C%200%29%2C%20rgb%28255%2C%20255%2C%20255%29%29%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bstratification%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.demog%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-65%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D2%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B320%5C%26quot%3B%20x%3D%5C%26quot%3B477%5C%26quot%3B%20y%3D%5C%26quot%3B292%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-108%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-12%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.75%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3BstrokeColor%3D%23999999%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-20%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-109%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-12%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.75%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3BstrokeColor%3D%23999999%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-65%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-110%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-12%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3BstrokeColor%3D%23999999%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-16%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-111%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-12%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3BstrokeColor%3D%23999999%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-33%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3Bl8ufSC2XDUSFmRiCSQOB-2%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-12%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0%3BentryY%3D0.5%3BentryDx%3D0%3BentryDy%3D0%3B%5C%26quot%3B%20target%3D%5C%26quot%3Bl8ufSC2XDUSFmRiCSQOB-1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3Bfont-weight%3A%20bold%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bramp.func%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BHelvetica%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bfunction%20factory%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.func%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-12%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D2%3BstrokeColor%3D%23999999%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B219%5C%26quot%3B%20x%3D%5C%26quot%3B122%5C%26quot%3B%20y%3D%5C%26quot%3B403%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-104%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BstrokeColor%3D%23000000%3BstrokeWidth%3D2%3B%5C%26quot%3B%20value%3D%5C%26quot%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B376%5C%26quot%3B%20width%3D%5C%26quot%3B327%5C%26quot%3B%20x%3D%5C%26quot%3B957%5C%26quot%3B%20y%3D%5C%26quot%3B35%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bb%26amp%3Bgt%3Bramp.work%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%20face%3D%26amp%3Bquot%3BHelvetica%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bfitting%20%26amp%3Bamp%3Bamp%3B%20inference%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.work%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-24%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D2%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B250%5C%26quot%3B%20x%3D%5C%26quot%3B995.5%5C%26quot%3B%20y%3D%5C%26quot%3B104%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bb%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3Bramp.qa%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BHelvetica%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BHelvetica%26amp%3Bquot%3B%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bi%26amp%3Bgt%3Bqualitative%20analysis%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.qa%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-23%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D2%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B250%5C%26quot%3B%20x%3D%5C%26quot%3B995.5%5C%26quot%3B%20y%3D%5C%26quot%3B244%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-103%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-23%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BentryX%3D0.5%3BentryY%3D1%3BentryDx%3D0%3BentryDy%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-24%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2030px%3B%26amp%3Bquot%3B%26amp%3Bgt%3BSimBA%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bbr%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3Bfont-size%3A%2014px%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bwebsite%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Ffaculty.washington.edu%2Fsmitdave%2Fsimba%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3Blx5VQVrHX6gTsa8ECXlC-1%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Bshape%3Dnote%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BbackgroundOutline%3D1%3BdarkOpacity%3D0.05%3BstrokeWidth%3D4%3Bsize%3D47%3BfillColor%3D%23f5f5f5%3BfontColor%3D%23333333%3BstrokeColor%3D%23666666%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B280%5C%26quot%3B%20x%3D%5C%26quot%3B30%5C%26quot%3B%20y%3D%5C%26quot%3B244%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3Blx5VQVrHX6gTsa8ECXlC-2%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-14%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D-0.005%3BentryY%3D0.114%3BentryDx%3D0%3BentryDy%3D0%3BentryPerimeter%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-104%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3Blx5VQVrHX6gTsa8ECXlC-3%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-20%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D0.005%3BentryY%3D0.474%3BentryDx%3D0%3BentryDy%3D0%3BentryPerimeter%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-104%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3Blx5VQVrHX6gTsa8ECXlC-4%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-11%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D-0.005%3BentryY%3D0.289%3BentryDx%3D0%3BentryDy%3D0%3BentryPerimeter%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-104%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BmxCell%20id%3D%5C%26quot%3Blx5VQVrHX6gTsa8ECXlC-5%5C%26quot%3B%20edge%3D%5C%26quot%3B1%5C%26quot%3B%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20source%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-65%5C%26quot%3B%20style%3D%5C%26quot%3BedgeStyle%3DorthogonalEdgeStyle%3Brounded%3D0%3BorthogonalLoop%3D1%3BjettySize%3Dauto%3Bhtml%3D1%3BexitX%3D1%3BexitY%3D0.5%3BexitDx%3D0%3BexitDy%3D0%3BentryX%3D-0.005%3BentryY%3D0.818%3BentryDx%3D0%3BentryDy%3D0%3BentryPerimeter%3D0%3BstrokeWidth%3D2%3B%5C%26quot%3B%20target%3D%5C%26quot%3BX4PNwy1Bf8PeqOIurKE8-104%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20relative%3D%5C%26quot%3B1%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3BUserObject%20label%3D%5C%26quot%3B%26amp%3Blt%3Bfont%20face%3D%26amp%3Bquot%3BCourier%20New%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bb%26amp%3Bgt%3Bramp.mosquito%26amp%3Blt%3B%2Fb%26amp%3Bgt%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3Bdiv%26amp%3Bgt%3B%26amp%3Blt%3Bi%20style%3D%26amp%3Bquot%3B%26amp%3Bquot%3B%26amp%3Bgt%3B%26amp%3Blt%3Bfont%20style%3D%26amp%3Bquot%3Bfont-size%3A%2015px%3B%26amp%3Bquot%3B%26amp%3Bgt%3Bmosquito%20ecology%26amp%3Bamp%3Bnbsp%3B%26amp%3Blt%3B%2Ffont%26amp%3Bgt%3B%26amp%3Blt%3B%2Fi%26amp%3Bgt%3B%26amp%3Blt%3B%2Fdiv%26amp%3Bgt%3B%5C%26quot%3B%20link%3D%5C%26quot%3Bhttps%3A%2F%2Fdd-harp.github.io%2Framp.mosquito%2F%5C%26quot%3B%20linkTarget%3D%5C%26quot%3B_blank%5C%26quot%3B%20id%3D%5C%26quot%3Bl8ufSC2XDUSFmRiCSQOB-1%5C%26quot%3B%26gt%3B%26lt%3BmxCell%20parent%3D%5C%26quot%3B1%5C%26quot%3B%20style%3D%5C%26quot%3Brounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3BfontSize%3D25%3BstrokeWidth%3D4%3BarcSize%3D0%3BstrokeColor%3D%23666666%3B%5C%26quot%3B%20vertex%3D%5C%26quot%3B1%5C%26quot%3B%26gt%3B%26lt%3BmxGeometry%20height%3D%5C%26quot%3B100%5C%26quot%3B%20width%3D%5C%26quot%3B320%5C%26quot%3B%20x%3D%5C%26quot%3B477%5C%26quot%3B%20y%3D%5C%26quot%3B702%5C%26quot%3B%20as%3D%5C%26quot%3Bgeometry%5C%26quot%3B%2F%26gt%3B%26lt%3B%2FmxCell%26gt%3B%26lt%3B%2FUserObject%26gt%3B%26lt%3B%2Froot%26gt%3B%26lt%3B%2FmxGraphModel%26gt%3B%26lt%3B%2Fdiagram%26gt%3B%26lt%3B%2Fmxfile%26gt%3B%26quot%3B%2C%26quot%3Btoolbar%26quot%3B%3A%26quot%3Bpages%20zoom%20layers%20lightbox%26quot%3B%2C%26quot%3Bpage%26quot%3B%3A0%7D%22%3E%3C%2Fdiv%3E%0A%3Cscript%20type%3D%22text%2Fjavascript%22%20src%3D%22https%3A%2F%2Fapp.diagrams.net%2Fjs%2Fviewer-static.min.js%22%3E%3C%2Fscript%3E%0A%3C%2Fbody%3E%0A%3C%2Fhtml%3E%0A" width="624" height="410"></embed>
+<div class="figcaption">A diagram of the R packages and their
+dependencies. Clicking on the package icon takes you to its
+<code>github.io</code> page. SimBA is also a website (grey) with
+material to support model building.</div>
+</div>
+<hr />
+<div id="simba" class="section level1">
+<h1>SimBA</h1>
+<p>To support development of professional analytics in malaria-endemic
+countries, we developed a new mathematical framework that would
+facilitate <em>nimble model building</em> by analysts embedded in
+malaria programs in endemic countries.</p>
+<p>To be nimble:</p>
+<ul>
+<li><p>The software would need to be capable of building models with
+arbitrary levels of <em>realism</em> and <em>complexity,</em> a feature
+called <em>scalable complexity.</em></p></li>
+<li><p>It should be possible for a malaria analyst to solve most models
+in a reasonable amount of time using their work computer.</p></li>
+<li><p>It should be straightforward to modify a model — to make it
+simpler or more elaborate — or to build a new model, as needed, to suit
+the changing needs of a malaria program.</p></li>
+<li><p>All analysis should be transparent and replicable.</p></li>
+</ul>
+<p>The software implements a mathematical framework that was developed
+in two phases. In the first phase, we developed a mathematical framework
+for modular, spatial dynamics with a focus on <em>autonomous</em>
+systems. In the second phase, we extended the framework to handle
+<em>non-autonomous</em> systems with exogenous forcing by weather,
+vector control, and mass health interventions.</p>
+<p>SimBA is the set of <strong>seven R packages</strong></p>
+<ul>
+<li><p><strong><code>ramp.xds</code></strong> handles all core
+computation, but its utility is extended by several satellite
+packages:</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.library/"><strong><code>ramp.library</code></strong></a>
+is a <strong>dynamic module library.</strong> Each module implements a
+dynamical system describing the epidemiology of malaria or another
+mosquito-transmitted pathogen, adult mosquito ecology and infection
+dynamics, or aquatic mosquito ecology. It includes a large set of model
+families published in the peer-reviewed literature that are not included
+in <strong><code>ramp.xds</code></strong>. The ability to reuse code
+reduces the costs of replicating studies. Through this library,
+<strong><code>ramp.xds</code></strong> also supports nimble model
+building and analytics for other mosquito-borne pathogens.</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.func/"><strong><code>ramp.func</code></strong></a>
+is a <strong>function</strong> library for
+<strong>RAMP</strong>.</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.forcing/"><strong><code>ramp.forcing</code></strong></a>
+is a collection of utilities to model <strong>exogenous forcing</strong>
+by weather, vector control, and or mass health interventions.</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.demog/"><strong><code>ramp.demog</code></strong></a>
+handles <strong>human demography and stratification</strong>, including
+vital dynamics and age structure.</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.work/"><strong><code>ramp.work</code></strong></a>
+includes algorithms to apply the framework, including code to
+<strong>fit models</strong> to data.</p></li>
+<li><p><a href="https://dd-harp.github.io/ramp.qa/"><strong><code>ramp.qa</code></strong></a>
+has method for <strong>qualitative analysis</strong>, including
+thresholds, scaling relationships, and connectivity.</p></li>
+</ul>
+<p><strong>Also See</strong></p>
+<ul>
+<li>Wu SL, Henry JM, Citron DT, Mbabazi Ssebuliba D, Nakakawa Nsumba J,
+Sánchez C. HM, et al. (2023) Spatial dynamics of malaria transmission.
+PLoS Comput Biol 19(6): e1010684. <a href="https://doi.org/10.1371/journal.pcbi.1010684" class="uri">https://doi.org/10.1371/journal.pcbi.1010684</a>.</li>
+</ul>
+</div>
+<div id="deep-dives" class="section level1">
+<h1>Deep Dives</h1>
+<p>Two packages take deep dives into malaria epidemiology and mosquito
+ecology.</p>
+<div id="ramp.falciparum-falciparm-malaria-epidemiology" class="section level2">
+<h2><a href="https://dd-harp.github.io/ramp.falciparum/"><strong><code>ramp.falciparum</code></strong></a>
+— Falciparm Malaria Epidemiology</h2>
+<p>Falciparum malaria epidemiology is extremely complex, even without
+considering transmission. Models must handle exposure, the complex time
+course of an infection (including parasite densities), superinfection,
+infectiousness, disease, treatment and chemoprotection with antimalarial
+drugs, immunity, and diagnostics and detection. This is a sandbox for
+falciparum malaria epidemiology with a mix of old and new models,
+including a probabilistic approach to falciparum malaria epidemiology,
+several queueing models describing malaria superinfection dynamics,
+development of hybrid variables and enhanced compartmental models, and
+some new models.</p>
+<p><strong>Also See</strong></p>
+<ul>
+<li>Henry JM, Carter AR, Wu SL, Smith DL (2025). A Probabilistic
+Synthesis of Malaria Epidemiology: Exposure, Infection, Parasite
+Densities, and Detection. medRxiv. <a href="https://www.medrxiv.org/content/10.1101/2025.03.24.25324561v1" class="uri">https://www.medrxiv.org/content/10.1101/2025.03.24.25324561v1</a></li>
+</ul>
+</div>
+<div id="ramp.micro-microsimulation" class="section level2">
+<h2><a href="https://dd-harp.github.io/ramp.micro/"><strong><code>ramp.micro</code></strong></a>
+— Microsimulation</h2>
+<p>While <strong><code>ramp.xds</code></strong> was developed to handle
+patchy spatial (<em>i.e.</em> metapopulations), we developed <a href="https://dd-harp.github.io/ramp.micro/"><strong><code>ramp.micro</code></strong></a>
+to explore models for mosquito ecology and pathogen transmission
+dynamics on point sets.</p>
+<p><strong>Also See</strong></p>
+<ul>
+<li><p>Perkins TA, Scott TW, Le Menach A, Smith DL (2013) Heterogeneity,
+Mixing, and the Spatial Scales of Mosquito-Borne Pathogen Transmission.
+PLoS Comput Biol 9(12): e1003327. <a href="https://doi.org/10.1371/journal.pcbi.1003327" class="uri">https://doi.org/10.1371/journal.pcbi.1003327</a></p></li>
+<li><p>Sánchez C HM, Wu SL, Henry JM, Guerra CA, Galick DS, Garcia GA,
+et al. (2026) Mosquito dispersal in context. PLOS Complex Syst 3(6):
+e0000108. <a href="https://doi.org/10.1371/journal.pcsy.0000108" class="uri">https://doi.org/10.1371/journal.pcsy.0000108</a></p></li>
+</ul>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

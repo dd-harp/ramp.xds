@@ -38,7 +38,9 @@ given by:
 \$\$\zeta = \frac{\textstyle{Q}}{\textstyle{Q+W+O}}\$\$
 
 **Laying in Habitats** — eggs laid in habitats are distributed by the
-laying matrix \\((\mathbf{U})\\).
+laying matrix \\((\mathbf{U})\\). Each modeled habitat receives the eggs
+for one physical copy; its total contribution across all copies is its
+multiplicity times that per-copy amount.
 
 \$\$\eta = \mathbf{U} \cdot \zeta G \$\$
 

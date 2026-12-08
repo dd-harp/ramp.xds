@@ -6,13 +6,14 @@
 \title{Available habitats}
 \description{
 \describe{
-\item{\eqn{w}}{habitat search weights}
 \item{\eqn{Q}}{habitat availability}
+\item{\eqn{w}}{habitat search weights}
+\item{\eqn{m}}{habitat multiplicity}
 }
 }
 \note{
 \itemize{
-\item \eqn{\left|w\right| =}\code{nHabitats}
+\item \eqn{\left|w\right| = \left|m\right| =}\code{nHabitats}
 \item \eqn{\left|Q\right| =}\code{nPatches}
 }
 }
@@ -22,15 +23,16 @@
 Egg laying by adult mosquitoes was modeled as the outcome of
 \emph{searching} for aquatic habitats.
 
-Each habitat is assigned a \emph{search weight} \eqn{(w).}
+Each modeled habitat is assigned a per-copy \emph{search weight} \eqn{(w)}
+and a multiplicity \eqn{(m).}
 
 Habitat availability in a patch is the sum of
-the search weights of all the habitats in that patch.
+the multiplicity-weighted search weights of all modeled habitats in that patch.
 
 Habitat availability \eqn{(Q)} is computed
 using the habitat matrix \eqn{(\mathbf{N})}:
 
-\deqn{Q = \mathbf{N}\cdot w}
+\deqn{Q = \mathbf{N}\cdot (m \odot w)}
 \itemize{
 \item Patch emigration rates
 and egg laying rates by adult mosquitoes

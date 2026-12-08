@@ -5,26 +5,19 @@ Computes egg distribution for the aquatic habitats.
 ## Usage
 
 ``` r
-F_eta(eggs_laid, U_matrix, Q, Qall)
+F_eta(eggs_laid, U_matrix)
 ```
 
 ## Arguments
 
 - eggs_laid:
 
-  the number of eggs laid in each patch, a vector of length `nPatches`
+  the number of eggs laid in habitats in each patch, a vector of length
+  `nPatches`
 
 - U_matrix:
 
   the egg laying matrix
-
-- Q:
-
-  larval habitat availability
-
-- Qall:
-
-  total availability
 
 ## Value
 

@@ -17,8 +17,8 @@ EggLaying(t, y, xds_obj)
 an \strong{\code{xds}} model object
 }
 \description{
-Compute the number of
-eggs laid at time \eqn{t} in each habitat.
+Compute the number of eggs laid at time \eqn{t} in each
+modeled habitat, per physical copy.
 }
 \section{Habitat Matrix}{
 

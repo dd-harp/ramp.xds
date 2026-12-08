@@ -5,12 +5,25 @@
 #' @title Habitat Search Weights
 #'
 #' @description
-#' Each aquatic habitat is assigned a search weight that contributes to its
-#' availability to mosquitoes and the allocation of eggs among habitats.
-#' See [setup_habitat_search_weights] for configuration.
+#' \describe{
+#'   \item{\eqn{w} or `search_weights`}{the search weights for aquatic habitats}
+#' }
+#' 
+#' Habitat search weights are used to model egg laying behaviors by adult 
+#' mosquitoes and *heterogeneous* egg laying among patches. This parameter
+#' is configured as a [port][xds_info_port] to model habitat dynamics 
+#' or effects of larval source management. 
+#' 
+#' If [habitat multiplicity][habitat_multiplicity] \eqn{(m)} is greater than one, 
+#' then \eqn{w} is the search weight for each member of a set of \eqn{m} habitats.
+#' 
+#' @note Use [setup_habitat_search_weights] for configuration. 
 #'
-#' @seealso [xds_info_blood_feeding], [xds_info_transmission], and [xds_info_egg_laying]
-#' @name xds_info_search_weights_habitat
+#' @seealso 
+#' + [get_habitat_search_weights], [setup_habitat_search_weights] 
+#' + [habitat_availability], [egg_laying]
+#' @name habitat_search_weights
+#' @aliases xds_info_search_weights_habitat
 NULL
 
 #' @title Check habitat search weights
@@ -116,10 +129,8 @@ setup_habitat_search_weights.list = function(name, xds_obj, options=list(), s=1)
 #' @keywords internal
 #' @export
 setup_habitat_search_weights.setup = function(name, xds_obj, options = list(), s=1){
-  stopifnot(with(options, exists("membership")))
-  membership = options$membership
-  xds_obj$L_obj[[s]]$membership = membership
-  wts <- 0*membership+1
+  nHabitats <- length(get_habitat_membership(xds_obj))
+  wts <- rep(1, nHabitats)
   xds_obj <- change_habitat_search_weights(wts, xds_obj, s)
   return(xds_obj)
 }
