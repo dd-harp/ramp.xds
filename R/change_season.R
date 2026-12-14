@@ -9,6 +9,12 @@
 #' @param xds_obj an **`xds`** model object
 #' @param ix the vector species index
 #'
+#' @details
+#' Retrieves the current parameter object with [get_season], updates it with
+#' [ramp.func::change_function_par], then installs it and rebuilds the seasonal
+#' function. `ix` selects the model component, not elements within the parameter
+#' object. With `forced_by = "none"`, the model is returned unchanged.
+#'
 #' @return an **`xds`** model object
 #'
 #' @export
@@ -19,7 +25,28 @@ change_season = function(X, xds_obj, ix=1){
       "change_season", list(X=X, xds_obj=xds_obj, ix=ix), change_season
     ))
   }
-  UseMethod("change_season", xds_obj$forced_by)
+  if(inherits(xds_obj$forced_by, "none")) return(xds_obj)
+  F_obj <- get_season(xds_obj, s=ix)
+  F_obj <- ramp.func::change_function_par(X, F_obj)
+  .install_season_par(F_obj, xds_obj, ix)
+}
+
+.install_season_par = function(F_obj, xds_obj, ix=1){
+  UseMethod(".install_season_par", xds_obj$forced_by)
+}
+
+.install_season_par.Lambda = function(F_obj, xds_obj, ix=1){
+  F <- make_function(F_obj)
+  xds_obj$L_obj[[ix]]$season_par <- F_obj
+  xds_obj$L_obj[[ix]]$F_season <- F
+  xds_obj
+}
+
+.install_season_par.eir = function(F_obj, xds_obj, ix=1){
+  F <- make_function(F_obj)
+  xds_obj$EIR_obj$season_par <- F_obj
+  xds_obj$EIR_obj$F_season <- F
+  xds_obj
 }
 
 #' @title Change season parameters
@@ -37,53 +64,6 @@ change_season = function(X, xds_obj, ix=1){
 change_season.none = function(X, xds_obj, ix=1){
   return(xds_obj)
 }
-
-#' @title Change season parameters
-#'
-#' @description
-#' Change parameters for the seasonality function
-#' when `forced_by = "Lambda"`.
-#' @inheritParams change_season
-#'
-#' @importFrom ramp.func make_function
-#'
-#' @return an **`xds`** model object
-#'
-#' @keywords internal
-#' @export
-change_season.Lambda = function(X, xds_obj, ix=1){
-  with(xds_obj$L_obj[[ix]]$season_par,
-    with(X,{
-      xds_obj$L_obj[[ix]]$season_par$pw = pw
-      xds_obj$L_obj[[ix]]$season_par$bottom = bottom
-      xds_obj$L_obj[[ix]]$season_par$phase = phase
-      xds_obj$L_obj[[ix]]$F_season = make_function(xds_obj$L_obj[[ix]]$season_par)
-  return(xds_obj)
-}))}
-
-#' @title Change season parameters
-#'
-#' @description
-#' Change parameters for the seasonality function
-#' when `forced_by = "eir"`.
-#'
-#' @inheritParams change_season
-#'
-#' @importFrom ramp.func make_function
-#'
-#' @return an **`xds`** model object
-#'
-#' @keywords internal
-#' @export
-change_season.eir = function(X, xds_obj, ix=1){
-  with(xds_obj$EIR_obj$season_par,
-       with(X,{
-         xds_obj$EIR_obj$season_par$pw = pw
-         xds_obj$EIR_obj$season_par$bottom = bottom
-         xds_obj$EIR_obj$season_par$phase = phase
-         xds_obj$EIR_obj$F_season = make_function(xds_obj$EIR_obj$season_par)
-         return(xds_obj)
-}))}
 
 # X
 

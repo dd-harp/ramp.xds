@@ -2,12 +2,12 @@
 % Please edit documentation in R/change_trend.R
 \name{change_trend}
 \alias{change_trend}
-\title{Set the interpolating points}
+\title{Change trend parameters}
 \usage{
 change_trend(X, xds_obj, s = 1)
 }
 \arguments{
-\item{X}{the new interpolating points}
+\item{X}{a named list of trend parameter updates in model units}
 
 \item{xds_obj}{an \strong{\code{xds}} model object}
 
@@ -17,6 +17,14 @@ change_trend(X, xds_obj, s = 1)
 an \strong{\code{xds}} model object
 }
 \description{
-Set the interpolating points for F_trend.
+Change parameters for the trend function.
+}
+\details{
+Retrieves the current parameter object with \link{get_trend}, updates it with
+\link[ramp.func:change_function_par]{ramp.func::change_function_par}, then installs it and rebuilds \code{F_trend}.
+\code{s} selects the model component, not nodes within the parameter object.
+For spline families, updates may contain \code{yy} and \code{c}; \code{tt} remains fixed.
+Use \link{change_spline} to replace interpolation points, including \code{tt}.
+With \code{forced_by = "none"}, the model is returned unchanged.
 }
 \keyword{internal}

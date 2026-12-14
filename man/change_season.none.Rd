@@ -4,7 +4,7 @@
 \alias{change_season.none}
 \title{Change season parameters}
 \usage{
-\method{change_season}{none}(X, xds_obj, ix = 1)
+change_season.none(X, xds_obj, ix = 1)
 }
 \arguments{
 \item{X}{a list with new parameters for bottom, phase, and pw}

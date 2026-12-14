@@ -118,7 +118,7 @@ test_that("forcing changes record functions and parameter objects", {
     change_F_age=list(F=F_one),
     change_age=list(X=constant),
     change_shock=list(shock_par=constant),
-    change_trend=list(X=list(tt=0:2, yy=c(2, 3, 2))),
+    change_trend=list(X=list(yy=c(2, 3, 2))),
     change_spline=list(X=list(tt=0:2, yy=c(2, 3, 2))),
     change_spline_y=list(yy=c(2, 3, 2))
   )

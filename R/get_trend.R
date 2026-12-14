@@ -3,8 +3,7 @@
 #' @title Get the trend parameters
 #'
 #' @description
-#' Get the interpolating points
-#' for a spline function.
+#' Get the full parameter object for the trend function forcing the model.
 #'
 #' @param xds_obj an **`xds`** model object
 #' @param s the vector species index

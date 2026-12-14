@@ -19,4 +19,10 @@ an \strong{\code{xds}} model object
 \description{
 Change parameters for the seasonality function.
 }
+\details{
+Retrieves the current parameter object with \link{get_season}, updates it with
+\link[ramp.func:change_function_par]{ramp.func::change_function_par}, then installs it and rebuilds the seasonal
+function. \code{ix} selects the model component, not elements within the parameter
+object. With \code{forced_by = "none"}, the model is returned unchanged.
+}
 \keyword{internal}

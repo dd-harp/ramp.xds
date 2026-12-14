@@ -1,13 +1,21 @@
 # X
 
-#' @title Set the interpolating points
+#' @title Change trend parameters
 #'
 #' @description
-#' Set the interpolating points for F_trend.
+#' Change parameters for the trend function.
 #'
-#' @param X the new interpolating points
+#' @param X a named list of trend parameter updates in model units
 #' @param xds_obj an **`xds`** model object
 #' @param s the vector species index
+#'
+#' @details
+#' Retrieves the current parameter object with [get_trend], updates it with
+#' [ramp.func::change_function_par], then installs it and rebuilds `F_trend`.
+#' `s` selects the model component, not nodes within the parameter object.
+#' For spline families, updates may contain `yy` and `c`; `tt` remains fixed.
+#' Use [change_spline] to replace interpolation points, including `tt`.
+#' With `forced_by = "none"`, the model is returned unchanged.
 #'
 #' @return an **`xds`** model object
 #'
@@ -19,7 +27,28 @@ change_trend = function(X, xds_obj, s=1){
       "change_trend", list(X=X, xds_obj=xds_obj, s=s), change_trend
     ))
   }
-  change_spline(X, xds_obj, s)
+  if(inherits(xds_obj$forced_by, "none")) return(xds_obj)
+  F_obj <- get_trend(xds_obj, s=s)
+  F_obj <- ramp.func::change_function_par(X, F_obj)
+  .install_trend_par(F_obj, xds_obj, s)
+}
+
+.install_trend_par = function(F_obj, xds_obj, s=1){
+  UseMethod(".install_trend_par", xds_obj$forced_by)
+}
+
+.install_trend_par.Lambda = function(F_obj, xds_obj, s=1){
+  F <- make_function(F_obj)
+  xds_obj$L_obj[[s]]$trend_par <- F_obj
+  xds_obj$L_obj[[s]]$F_trend <- F
+  xds_obj
+}
+
+.install_trend_par.eir = function(F_obj, xds_obj, s=1){
+  F <- make_function(F_obj)
+  xds_obj$EIR_obj$trend_par <- F_obj
+  xds_obj$EIR_obj$F_trend <- F
+  xds_obj
 }
 
 #' @title Change spline interpolation points
