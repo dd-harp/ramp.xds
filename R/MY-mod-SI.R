@@ -41,7 +41,7 @@
 #'   \item{`P`}{density of parous adult mosquitoes}
 #'   \item{`Y`}{density of infected adult mosquitoes}
 #' }
-#' 
+#'
 #' 
 #' @section Dynamical Terms: 
 #' 
@@ -229,7 +229,8 @@ NULL
 #' 
 #' @inheritParams dMYdt
 #' @seealso [SI], [F_fqZ.SI], [F_eggs.SI]
-#' @note Derivatives are returned in blocks for `M`, `P`, and `Y`, each in patch order.
+#' @note Derivatives are returned in blocks for `M`, `P`, and `Y`, each in patch order,
+#' followed by `cum_fqZ` when [set_fqZ_accumulation] enables accumulation.
 #' @return a [numeric] vector of derivatives in the module's state-variable order
 #' @keywords internal
 #' @export
@@ -244,7 +245,7 @@ dMYdt.SI <- function(t, y, xds_obj, s) {
       dP <- f*q*(M-P) - (Omega %*% P)
       dY <- f*q*kappa*(M-Y) - (Omega %*% Y)
       
-      return(c(dM, dP, dY))
+      return(c(dM, dP, dY, fqZ(t, y, xds_obj, s)))
     })
   })
 }
@@ -276,7 +277,8 @@ Update_MYt.SI <- function(t, y, xds_obj, s) {
       Mt <- Lambda + Omega %*% M
       Pt <- Omega%*%((1-exp(-f*q))*(M-P)) + (Omega %*% P)
       Yt <- Omega%*%((1-exp(-f*q*kappa))*(M-Y)) + (Omega %*% Y)
-      return(c(Mt, Pt, Yt))
+      fqZt <- fqZt + fqZ(t, y, xds_obj, s)
+      return(c(Mt, Pt, Yt, fqZt))
     })
   })
 }
@@ -293,12 +295,9 @@ Update_MYt.SI <- function(t, y, xds_obj, s) {
 #' @export
 #' @note Variable indices are stored at `xds_obj$MY_obj[[s]]$ix`.
 get_MY_vars.SI <- function(y, xds_obj, s){
-  with(xds_obj$MY_obj[[s]]$ix,
-       return(list(
-         M = y[M_ix],
-         P = y[P_ix],
-         Y = y[Y_ix]
-       )))
+  ix <- xds_obj$MY_obj[[s]]$ix
+  vars <- list(M=y[ix$M_ix], P=y[ix$P_ix], Y=y[ix$Y_ix], fqZt=y[ix$vc_ix])
+  vars
 }
 
 
@@ -658,7 +657,9 @@ make_MY_inits_SI = function(nPatches, options = list(),
 #' @note Initial values are stored at `xds_obj$MY_obj[[s]]$inits`.
 #' @seealso [get_MY_inits]
 setup_MY_inits.SI = function(xds_obj, options=list(), s=1){
-  xds_obj$MY_obj[[s]]$inits = make_MY_inits_SI(xds_obj$nPatches, options)
+  xds_obj$MY_obj[[s]]$inits = c(
+    make_MY_inits_SI(xds_obj$nPatches, options), fqZ_inits(xds_obj, s)
+  )
   return(xds_obj)
 }
 
@@ -679,7 +680,7 @@ setup_MY_inits.SI = function(xds_obj, options=list(), s=1){
 change_MY_inits.SI = function(xds_obj, options=list(), s=1){
   inits =  with(get_MY_inits(xds_obj, s), with(options,{
     list(M=M, P=P, Y=Y)}))
-  xds_obj$MY_obj[[s]]$inits=inits
+  xds_obj$MY_obj[[s]]$inits=c(inits, fqZ_inits(xds_obj, s))
   return(xds_obj)
 }
 
@@ -734,8 +735,10 @@ setup_MY_ix.SI <- function(xds_obj, s) {with(xds_obj,{
   Y_ix <- seq(from = max_ix+1, length.out=nPatches)
   max_ix <- tail(Y_ix, 1)
 
-  xds_obj$max_ix = max_ix
-  xds_obj$MY_obj[[s]]$ix = list(M_ix=M_ix, P_ix=P_ix, Y_ix=Y_ix)
+  vc_ix <- .fqZ_indices(xds_obj, s, max_ix)
+  xds_obj$max_ix = max(c(max_ix, vc_ix))
+  
+  xds_obj$MY_obj[[s]]$ix = list(M_ix=M_ix, P_ix=P_ix, Y_ix=Y_ix, vc_ix=vc_ix)
   return(xds_obj)
 })}
 
@@ -761,7 +764,8 @@ parse_MY_orbits.SI <- function(outputs, xds_obj, s) {
     Z = t(Upsilon %*% t(Y))
     y = Y/M
     z = Z/M
-    return(list(M=M, P=P, Y=Y, Z=Z, y=y, z=z, parity = P/M))
+    orbits <- list(M=M, P=P, Y=Y, Z=Z, y=y, z=z, parity = P/M)
+    return(orbits)
 })}
 
 #' @title Check `SI` (**MY**)
@@ -806,51 +810,3 @@ get_skillset_MY.SI = function(xds_obj, s){
   )
   return(skills)
 }
-
-#' @title Compute steady states for `SI` (**MY**)
-#' @description Compute steady-state mosquito densities for the `SI` module
-#' given adult mosquito emergence `Lambda` and net infectiousness `kappa`.
-#' @note Delegate to [steady_state_MY_SI], which dispatches on `xds_obj$xds`.
-#' @inheritParams steady_state_MY
-#' @return a named [list] with elements `M`, `P`, and `Y`, each
-#' containing one value per patch
-#' @seealso [steady_state_MY_SI]
-#' @keywords internal
-#' @export
-steady_state_MY.SI = function(Lambda, kappa, xds_obj, s=1){
-  steady_state_MY_SI(Lambda, kappa, xds_obj, s)
-}
-
-#' @title Compute steady states for `SI` (**MY**)
-#' @description Compute steady-state mosquito densities for the `SI` module
-#' given adult mosquito emergence `Lambda` and net infectiousness `kappa`.
-#' Only the differential-equation calculation is currently implemented.
-#' @note Dispatch on `xds_obj$xds`; only the `xde` method is implemented.
-#' @inheritParams steady_state_MY
-#' @return a named [list] with elements `M`, `P`, and `Y`, each
-#' containing one value per patch
-#' @keywords internal
-#' @export
-steady_state_MY_SI = function(Lambda, kappa, xds_obj, s=1){
-  UseMethod("steady_state_MY_SI", xds_obj$xds)
-}
-
-#' @title Compute steady states for `SI` (**MY**)
-#' @description Compute steady-state mosquito densities for the `SI` module
-#' given adult mosquito emergence `Lambda` and net infectiousness `kappa`
-#' for the differential-equation system.
-#' @inheritSection SI ODE
-#' @inheritParams steady_state_MY_SI
-#' @return a named [list] with elements `M`, `P`, and `Y`, each
-#' containing one value per patch
-#' @seealso [SI], [dMYdt.SI]
-#' @keywords internal
-#' @export
-steady_state_MY_SI.xde = function(Lambda, kappa, xds_obj, s=1){
-  with(xds_obj$MY_obj[[s]],{
-    Omega_inv <- solve(Omega)
-    M_eq <- as.vector(Omega_inv %*% Lambda)
-    P_eq <- as.vector(solve(diag(f*q, nPatches) + Omega) %*% diag(f*q, nPatches) %*% M_eq)
-    Y_eq <- as.vector(ginv(diag(f*q*kappa, nPatches) + Omega) %*% diag(f*q*kappa, nPatches) %*% M_eq)
-    return(list(M=M_eq, P=P_eq, Y=Y_eq))
-})}

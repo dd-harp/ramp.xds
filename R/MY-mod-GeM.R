@@ -734,29 +734,3 @@ get_skillset_MY.GeM = function(xds_obj, s){
   )
   return(skills)
 }
-
-
-
-
-#' @title Compute steady states for `GeM` (**MY**)
-#' @description Compute steady-state mosquito densities for the `GeM` module
-#' given adult mosquito emergence `Lambda` and net infectiousness `kappa`
-#' for the differential-equation system.
-#' @inheritSection GeM State Variables
-#' @inheritSection GeM Parameters
-#' @inheritSection GeM Dynamics
-#' @inheritParams steady_state_MY
-#' @seealso [GeM]
-#' @return a named [list]
-#' @importFrom MASS ginv
-#' @keywords internal
-#' @export
-steady_state_MY.GeM = function(Lambda, kappa, xds_obj, s=1){with(xds_obj$MY_obj[[s]],{
-  kappa = as.vector(kappa); Lambda = as.vector(Lambda)
-  Omega_inv <- ginv(Omega)
-  M_eq <- as.vector(Omega_inv %*% Lambda)
-  P_eq <- as.vector(ginv(diag(f, nPatches) + Omega) %*% diag(f, nPatches) %*% M_eq)
-  Y_eq <- as.vector(ginv(diag(f*q*kappa, nPatches) + Omega) %*% diag(f*q*kappa, nPatches) %*% M_eq)
-  Z_eq <- as.vector(Omega_inv %*% Upsilon %*% diag(f*q*kappa, nPatches) %*% (M_eq - Y_eq))
-  return(list(M=M_eq, P=P_eq, Y=Y_eq, Z=Z_eq))
-})}

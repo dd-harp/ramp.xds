@@ -30,7 +30,8 @@ dY/dt = & f q \kappa (M-Y) - \Omega \cdot Y
 }
 }
 \note{
-Derivatives are returned in blocks for \code{M}, \code{P}, and \code{Y}, each in patch order.
+Derivatives are returned in blocks for \code{M}, \code{P}, and \code{Y}, each in patch order,
+followed by \code{cum_fqZ} when \link{set_fqZ_accumulation} enables accumulation.
 }
 \section{State Variables}{
 

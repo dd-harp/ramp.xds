@@ -328,18 +328,6 @@ F_ni <- function(vars, XH_obj) {
   UseMethod("F_ni", XH_obj)
 }
 
-
-#' @title Compute the human transmitting capacity
-#' @note This method dispatches on the type of `xds_obj$XH_obj[[i]]`.
-#' @param xds_obj an **`xds`** model object
-#' @param i the host species index
-#' @return a [list]
-#' @keywords internal
-#' @export
-get_HTC <- function(xds_obj, i) {
-  UseMethod("get_HTC", xds_obj$XH_obj[[i]])
-}
-
 #' @title Compute observed prevalence
 #' @description Translate the state variables into predicted observed prevalence.
 #' @note Dispatch on the class of `XH_obj`.
@@ -418,49 +406,6 @@ get_skillset_XH = function(xds_obj, i=1){
     name <- xds_obj$XH_obj[[i]]
   }
   UseMethod("get_skillset_XH", name)
-}
-
-#' @title Compute steady states (**X**)
-#'
-#' @description Compute steady-state infection densities for the selected **X**
-#' component given daily FoI `foi` and fixed host population density `H`.
-#' @note Dispatch on the module object at `xds_obj$XH_obj[[i]]`.
-#' Modules with equation-system-specific calculations delegate to a second
-#' generic that dispatches on `xds_obj$xds`, selecting `xde` or `dts`.
-#' Supported calculations and assumptions depend on the module.
-#' Return values are not stored on the model object.
-#'
-#' @param foi the daily FoI
-#' @param H human / host population density
-#' @param xds_obj an **`xds`** model object
-#' @param i the host species index
-#'
-#' @return module-specific steady-state values as a named [list] or [numeric]
-#' vector; see the selected method for state names
-#' @keywords internal
-#' @export
-steady_state_X = function(foi, H, xds_obj, i=1){
-  UseMethod("steady_state_X", xds_obj$XH_obj[[i]])
-}
-
-#' @title Compute steady states (**XH**)
-#'
-#' @description Compute steady-state host and infection densities for the
-#' selected **XH** module given daily FoI `foi`.
-#' @note Dispatch on the module object at `xds_obj$XH_obj[[i]]`.
-#' A module-specific method must be supplied to use this generic.
-#' Return values are not stored on the model object.
-#'
-#' @param foi the daily FoI
-#' @param xds_obj an **`xds`** model object
-#' @param i the host species index
-#'
-#' @return module-specific steady-state values; see the selected method for
-#' the return type and state names
-#' @keywords internal
-#' @export
-steady_state_XH = function(foi, xds_obj, i=1){
-  UseMethod("steady_state_XH", xds_obj$XH_obj[[i]])
 }
 
 #' @title Default plotting for epidemiology (**X**)

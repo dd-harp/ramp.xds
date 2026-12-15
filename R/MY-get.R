@@ -1,5 +1,17 @@
 # X
 
+#' @title Get the extrinsic incubation period (**MY**)
+#' @description Return the stored realized EIP in days for the selected species.
+#' This function does not evaluate ports or modify the model object.
+#' @seealso [F_eip], [get_Upsilon]
+#' @param xds_obj an **`xds`** model object
+#' @param s the vector species index
+#' @return a numeric vector of EIP values, or `NULL` if no EIP is stored
+#' @export
+get_eip = function(xds_obj, s=1){
+  return(xds_obj$MY_obj[[s]]$eip)
+}
+
 #' @title Get the mosquito demographic matrix (**MY**)
 #' 
 #' @description Return the stored mosquito demographic matrix, \eqn{\Omega},

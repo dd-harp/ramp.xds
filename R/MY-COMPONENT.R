@@ -238,9 +238,11 @@ get_sigma = function(xds_obj, s=1){
 #' @export
 setup_MY_obj = function(MYname, xds_obj, options=list(), s=1){
   if (!.xds_log_active(xds_obj, "setup_MY_obj")) {
-    return(.with_xds_log(
+    xds_obj <- .with_xds_log(
       "setup_MY_obj", list(MYname=MYname, xds_obj=xds_obj, options=options, s=s), setup_MY_obj
-    ))
+    )
+    xds_obj$MY_obj[[s]]$accumulate_fqZ <- .make_accumulate_fqZ()
+    return(xds_obj)
   }
   class(MYname) <- MYname
   UseMethod("setup_MY_obj", MYname)
@@ -460,64 +462,4 @@ get_skillset_MY = function(xds_obj, s=1){
     name <- xds_obj$MY_obj[[s]]
   }
   UseMethod("get_skillset_MY", name)
-}
-
-#' @title Compute steady states (**M**)
-#'
-#' @description Compute steady-state mosquito densities for the selected **M**
-#' component given adult mosquito emergence `Lambda`.
-#' @note Dispatch on the module object at `xds_obj$MY_obj[[s]]`.
-#' Equation-system selection and supported steady-state calculations depend
-#' on the module. Return values are not stored on the model object.
-#'
-#' @param Lambda the daily emergence rate of adult mosquitoes
-#' @param xds_obj an **`xds`** model object
-#' @param s the vector species index
-#'
-#' @return module-specific steady-state values; see the selected method for
-#' the return type and state names
-#'
-#' @export
-steady_state_M = function(Lambda, xds_obj, s=1){
-  UseMethod("steady_state_M", xds_obj$MY_obj[[s]])
-}
-
-#' @title Compute steady states (**MY**)
-#'
-#' @description Compute steady-state mosquito densities for the selected **MY**
-#' module given adult mosquito emergence `Lambda` and net infectiousness `kappa`.
-#' @note Dispatch on the module object at `xds_obj$MY_obj[[s]]`.
-#' Equation-system selection and supported steady-state calculations depend
-#' on the module. Return values are not stored on the model object.
-#'
-#' @param Lambda the daily emergence rate of adult mosquitoes
-#' @param kappa net infectiousness
-#' @param xds_obj an **`xds`** model object
-#' @param s the vector species index
-#'
-#' @return module-specific steady-state values; see the selected method for
-#' the return type and state names
-#' @export
-steady_state_MY = function(Lambda, kappa, xds_obj, s=1){
-  UseMethod("steady_state_MY", xds_obj$MY_obj[[s]])
-}
-
-#' @title Compute steady states (**Y**)
-#'
-#' @description Compute steady-state infection densities for the selected **Y**
-#' component given adult mosquito density `M` and net infectiousness `kappa`.
-#' @note Dispatch on the module object at `xds_obj$MY_obj[[s]]`.
-#' A module-specific method must be supplied to use this generic.
-#' Return values are not stored on the model object.
-#'
-#' @param M adult mosquito population density
-#' @param kappa net infectiousness
-#' @param xds_obj an **`xds`** model object
-#' @param s the vector species index
-#'
-#' @return module-specific steady-state values; see the selected method for
-#' the return type and state names
-#' @export
-steady_state_Y = function(M, kappa, xds_obj, s=1){
-  UseMethod("steady_state_Y", xds_obj$MY_obj[[s]])
 }

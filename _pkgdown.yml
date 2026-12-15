@@ -170,9 +170,9 @@ reference:
   contents:
   - xds_solve
   - xds_solve_cohort
-  - xds_steady
-  - xds_stable_orbit
   - burnin
+  - set_fqZ_accumulation
+  - fqZ
   - xds_info_parsing
 - subtitle: Change Variables 
   desc: |
@@ -188,17 +188,6 @@ reference:
   - get_L_orbits
   - get_EIR 
   - get_PR
-- title: Qualitative Analysis 
-- subtitle: Compute Steady States   
-  contents:
-  - xds_steady
-  - xds_stable_orbit
-  - steady_state_X
-  - steady_state_XH
-  - steady_state_M
-  - steady_state_MY
-  - steady_state_Y
-  - steady_state_L
 - title: Plot  
 - subtitle: PR & EIR 
   desc: | 
@@ -273,6 +262,7 @@ reference:
   - get_vis_kappa
   - get_visitors
   - get_MY_pars 
+  - get_eip
   - get_f 
   - get_g 
   - get_q 
@@ -408,10 +398,7 @@ reference:
   - change_XH_inits
   - get_XH_pars
   - change_XH_pars
-  - get_HTC
   - xds_plot_X
-  - steady_state_X
-  - steady_state_XH
 - subtitle: Exposure 
   desc: |
     Compute the FoI from local EIR and travel

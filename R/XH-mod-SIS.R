@@ -606,17 +606,6 @@ F_prevalence.SIS <- function(vars, XH_obj) {
 F_ni.SIS <- function(vars, XH_obj) {
   return(with(vars,with(XH_obj, c*I/H)))}
 
-#' @title Compute the get_HTC for the `SIS` model
-#' @description Implements \code{get_HTC} for the `SIS` model 
-#' with no demography. 
-#' @inheritParams get_HTC
-#' @return a [numeric] vector
-#' @keywords internal
-#' @seealso [SIS]
-#' @export
-get_HTC.SIS <- function(xds_obj, i) {
-  with(xds_obj$XH_obj[[i]], return(c*(1-rho)/(r + sigma)))}
-
 #' @title Compute observed prevalence
 #' @description Return observed prevalence for the `SIS` module as `q * I / H`,
 #' where `q` is test positivity.
@@ -705,24 +694,6 @@ get_skillset_XH.SIS = function(xds_obj, i){
     )
   return(skills)
 }
-
-
-
-#' @title Compute steady states for `SIS` (**XH**)
-#' @description Compute steady-state infection densities for the `SIS` module
-#' given daily FoI `foi` and fixed host population density `H`,
-#' with no mortality and no mass-treatment events.
-#' @inheritParams steady_state_X
-#' @return a named [list] with elements `S` and `I`
-#' @keywords internal
-#' @seealso [SIS]
-#' @export
-steady_state_X.SIS = function(foi, H, xds_obj, i=1){
-  with(xds_obj$XH_obj[[i]],{
-    Ieq = foi*(1-rho)/(foi*(1-rho) + r + rho*foi+sigma)*H
-    Seq = H-Ieq
-    return(list(S=Seq, I=Ieq))
-})}
 
 #' Plot the density of infected individuals for the `SIS` model
 #'

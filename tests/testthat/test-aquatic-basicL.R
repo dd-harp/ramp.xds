@@ -1,44 +1,4 @@
-test_that("basicL steady states satisfy the differential equations", {
-  for (nHabitats in c(1, 3)) {
-    for (xi in c(0, 0.01)) {
-      model <- xds_setup_aquatic(nHabitats=nHabitats, Loptions=list(xi=xi))
-      eta <- seq_len(nHabitats)
-      equilibrium <- steady_state_L(eta, model)
-      expect_named(equilibrium, "L")
-      expect_length(equilibrium$L, nHabitats)
-      expect_true(all(is.finite(equilibrium$L)))
-      expect_true(all(equilibrium$L >= 0))
 
-      y <- get_inits(model, flatten=TRUE)
-      y[model$L_obj[[1]]$ix$L_ix] <- equilibrium$L
-      model$terms$eta[[1]] <- eta
-      residual <- dLdt(0, y, model, s=1)
-      expect_lt(max(abs(residual)), 1e-5)
-    }
-  }
-})
-
-test_that("basicL discrete steady states satisfy the one-day update", {
-  for (nHabitats in c(1, 3)) {
-    for (xi in c(0, 0.01)) {
-      model <- xds_setup_aquatic(nHabitats=nHabitats, Loptions=list(xi=xi))
-      model$xds <- structure("dts", class="dts")
-      eta <- seq_len(nHabitats)
-      equilibrium <- steady_state_L(eta, model)
-      expect_identical(equilibrium, steady_state_L_basicL.dts(eta, model))
-      expect_named(equilibrium, "L")
-      expect_length(equilibrium$L, nHabitats)
-      expect_true(all(is.finite(equilibrium$L)))
-      expect_true(all(equilibrium$L >= 0))
-
-      y <- get_inits(model, flatten=TRUE)
-      y[model$L_obj[[1]]$ix$L_ix] <- equilibrium$L
-      model$terms$eta[[1]] <- eta
-      residual <- Update_Lt(0, y, model, s=1) - equilibrium$L
-      expect_lt(max(abs(residual)), 1e-5)
-    }
-  }
-})
 
 test_that("basicL parameter getters return evaluated values for the selected species", {
   getters <- list(psi=get_psi, phi=get_phi, xi=get_xi, theta=get_theta)

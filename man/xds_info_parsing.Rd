@@ -22,6 +22,9 @@ The parsed outputs are attached to \code{xds_obj$outputs}.
 \itemize{
 \item \code{time} is stored as \code{xds_obj$outputs$time}
 \item the full output matrix is stored as \code{xds_obj$outputs$deout}
+alongside index maps stored at \verb{outputs$orbits$<component>[[i]]$ix}.
+Keep the matrix and parsed outputs together when saving a trajectory.
+These maps do not snapshot parameters or module implementations.
 \item the last state of the system is stored as \code{xds_obj$outputs$last_y}
 \item several dynamical terms (\code{EIR}, \code{HBR}, \code{PR}, \code{fqZ}, \code{fqM}, \code{kappa}) are computed and attached as orbits
 \item the state variables are extracted from the output matrix by name

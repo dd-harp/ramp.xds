@@ -204,7 +204,7 @@ Each module must output a few key quantities:
 
 + `F_ni.XHname` - computes net infectiousness (NI) for each stratum. The method is called after solving, and NI is attached to the parsed outputs. The formula is module-specific.
 
-+ `get_HTC.XHname` - computes human transmitting capacity, used by downstream analyses that compute threshold conditions.
++ `ramp.qa::get_HTC` methods compute human transmitting capacity for threshold analysis; implement them in ramp.qa, not in this simulation interface.
 
 ### Diagnostic Outputs
 
@@ -252,7 +252,11 @@ The **XH** interface also sets up `S3` methods for optional functions, but these
 
 ### Steady States
 
-Methods can be defined to compute steady states under static parameter values.
+Steady-state methods should be written when the corresponding calculation
+is defined for the model. The generics and methods belong in **ramp.qa**,
+including methods for modules defined in ramp.library. Put them and their
+tests in the matching module source and test files in ramp.qa, not alongside
+the simulation equations in ramp.xds or ramp.library.
 
 + `steady_state_X.XHname` :: computes steady states for the **X** component as a function of FoI and H, if appropriate.
 
@@ -274,6 +278,13 @@ The X generic takes `foi` and fixed host density `H`; the
 XH generic takes `foi` and requires a module-specific method.
 These calculations return values without storing them on the model object.
 Flag implementation discrepancies separately.
+
+### Human transmitting capacity
+
+Implement `ramp.qa::get_HTC` methods whenever HTC is defined for the model.
+These methods and their tests also belong in ramp.qa. Document assumptions,
+supported equation systems, units, and return values. HTC computation is not
+required to set up or solve an ordinary simulation.
 
 ### Visualization 
 

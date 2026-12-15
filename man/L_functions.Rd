@@ -24,7 +24,7 @@ A list of functions for the L component
 \item \code{\link{get_L_orbits}} -- get saved orbits
 \item \code{\link{xds_plot_L}} -- plot aquatic mosquito population density
 \item \code{\link{xds_lines_L}} -- add lines for aquatic mosquito population density
-\item \code{\link{steady_state_L}} -- compute steady states
+\item \code{\link[ramp.qa:steady_state_L]{steady_state_L}} -- compute steady states
 \item \code{\link{check_L}} -- run consistency checks
 \item \code{\link{get_skillset_L}} -- return module skill set
 }

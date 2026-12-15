@@ -343,6 +343,17 @@ setup_XH_inits.trivialXH = function(xds_obj, options=list(), i=1){
   return(xds_obj)
 }
 
+#' @title Change initial values for `trivialXH` (**XH**)
+#' @description There are no dynamical variables requiring initial values.
+#' Return the unmodified **`xds`** object; `options` is unused.
+#' @inheritParams change_XH_inits
+#' @return an **`xds`** model object
+#' @keywords internal
+#' @export
+change_XH_inits.trivialXH = function(xds_obj, options=list(), i=1){
+  return(xds_obj)
+}
+
 #' @title Add indices for human population to parameter list
 #' @description Implements [setup_XH_ix] for the trivial model.
 #' @inheritParams setup_XH_ix

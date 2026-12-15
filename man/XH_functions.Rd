@@ -18,7 +18,7 @@ The functions that define \strong{XH}:
 \item \code{\link{F_pfpr_by_lm}} -- compute prevalence by light microscopy
 \item \code{\link{F_pfpr_by_rdt}} -- compute prevalence by RDT
 \item \code{\link{F_pfpr_by_pcr}} -- compute prevalence by PCR
-\item \code{\link{get_HTC}} -- compute human transmitting capacity
+\item \code{\link[ramp.qa:get_HTC]{get_HTC}} -- compute human transmitting capacity
 \item \code{\link{setup_XH_obj}} -- set up the XH module object
 \item \code{\link{setup_XH_ix}} -- set index values
 \item \code{\link{setup_XH_inits}} -- set up initial values
@@ -32,8 +32,8 @@ The functions that define \strong{XH}:
 \item \code{\link{parse_XH_orbits}} -- parse outputs
 \item \code{\link{get_XH_orbits}} -- get saved orbits
 \item \code{\link{get_PR}} -- get prevalence from orbits
-\item \code{\link{steady_state_X}} -- compute X steady state given FoI and H
-\item \code{\link{steady_state_XH}} -- compute XH steady state given FoI
+\item \code{\link[ramp.qa:steady_state_X]{steady_state_X}} -- compute X steady state given FoI and H
+\item \code{\link[ramp.qa:steady_state_XH]{steady_state_XH}} -- compute XH steady state given FoI
 \item \code{\link{xds_plot_X}} -- plot X outputs
 \item \code{\link{check_XH}} -- run consistency checks
 \item \code{\link{get_skillset_XH}} -- return module skill set

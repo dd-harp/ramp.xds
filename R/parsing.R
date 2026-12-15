@@ -20,6 +20,9 @@
 #' 3. Outputs are parsed and stored on the xds object as `xds_obj$outputs` 
 #'     + `time` is stored as `xds_obj$outputs$time` 
 #'     + the full output matrix is stored as `xds_obj$outputs$deout`
+#'       alongside index maps stored at `outputs$orbits$<component>[[i]]$ix`.
+#'       Keep the matrix and parsed outputs together when saving a trajectory.
+#'       These maps do not snapshot parameters or module implementations.
 #'     + the last state of the system is stored as `xds_obj$outputs$last_y`
 #'     + several dynamical terms (`EIR`, `HBR`, `PR`, `fqZ`, `fqM`, `kappa`) are computed and attached as orbits
 #'     + the state variables are extracted from the output matrix by name 
@@ -33,7 +36,6 @@
 NULL
 
 # X 
-
 
 #' @title Parse a state variable vector 
 #' @param y dependent variables
@@ -80,29 +82,37 @@ parse_orbits <- function(outputs, xds_obj){
   s = length(xds_obj$L_obj)
   if(s>0){
     varslist$L = list()
-    for(ix in 1:s)
+    for(ix in 1:s){
       varslist$L[[ix]] = parse_L_orbits(outputs, xds_obj, ix)
-  }
+      varslist$L[[ix]]$ix = xds_obj$L_obj[[ix]]$ix
+    }}
+  
 
   s = length(xds_obj$MY_obj)
   if(s>0){
     varslist$MY = list()
-    for(ix in 1:s)
+    for(ix in 1:s){
       varslist$MY[[ix]]= parse_MY_orbits(outputs, xds_obj, ix)
+      varslist$MY[[ix]]$ix = xds_obj$MY_obj[[ix]]$ix
+    }
   }
 
   s = length(xds_obj$XH_obj)
   if(s>0){
     varslist$XH = list()
-    for(ix in 1:s)
+    for(ix in 1:s){
       varslist$XH[[ix]] = parse_XH_orbits(outputs, xds_obj, ix)
+      varslist$XH[[ix]]$ix = xds_obj$XH_obj[[ix]]$ix
+    }
   }
 
   s = length(xds_obj$V_obj)
   if(s>0){
     varslist$V = list()
-    for(ix in 1:s)
+    for(ix in 1:s){
       varslist$V[[ix]] = parse_V_orbits(outputs, xds_obj, ix)
+      varslist$V[[ix]]$ix = xds_obj$V_obj[[ix]]$ix
+    }
   }
 
   return(varslist)
@@ -128,7 +138,6 @@ parse_outputs = function(xds_obj, de_vars, tm){
 parse_outputs.full = function(xds_obj, de_vars, tm){
   xds_obj$outputs$time <- tm
   xds_obj$outputs$last_y <- tail(de_vars, 1)
-  #  xds_obj$outputs$bionomics <- get_bionomics(tm, de_vars, xds_obj)
   xds_obj$outputs$orbits <- parse_orbits(de_vars, xds_obj)
   for(i in 1:xds_obj$nHostSpecies) xds_obj = parse_XH_terms(xds_obj, i)
   for(s in 1:xds_obj$nVectorSpecies) xds_obj = parse_MY_terms(xds_obj, s)
@@ -144,7 +153,6 @@ parse_outputs.full = function(xds_obj, de_vars, tm){
 parse_outputs.mosy = function(xds_obj, de_vars, tm){
   xds_obj$outputs$time <- tm
   xds_obj$outputs$last_y <- tail(de_vars, 1)
-  #xds_obj$outputs$bionomics <- get_bionomics(tm, de_vars, xds_obj)
   xds_obj$outputs$orbits <- parse_orbits(de_vars, xds_obj)
   for(s in 1:xds_obj$nVectorSpecies) xds_obj = parse_MY_terms(xds_obj, s)
   for(s in 1:xds_obj$nVectorSpecies) xds_obj = parse_L_terms(xds_obj, s)

@@ -19,6 +19,7 @@ xds_solve(xds_obj, Tmax = 365, dt = 1, times = NULL)
 Besides solving, this function does several housekeeping tasks:
 \itemize{
 \item runs \link{check_models}
+\item rebuilds all state-variable indices using \link{make_indices}
 \item sets up the vector of times when outputs are wanted: see \link{make_times_xde} or \link{make_times_dts}
 \item sets up \eqn{y_0,} the initial values vector (see \link{get_inits})
 \item solves the system

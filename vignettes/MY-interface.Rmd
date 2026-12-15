@@ -333,7 +333,12 @@ Optional methods should be implemented only when they are meaningful for the mod
 
 ### Steady States
 
-The interface provides optional methods for steady states under static parameter values.
+Steady-state and vectorial-capacity methods should be written whenever the
+corresponding calculation is defined for the model. These analysis methods,
+their generics, and their tests belong in **ramp.qa**, not in ramp.xds or
+ramp.library. Keep model equations, setup, and simulation state machinery in
+the package defining the module. Place the analysis methods in the matching
+module source file in ramp.qa.
 
 + `steady_state_M.MYname` :: pass the emergence rate of adult mosquitoes and compute steady states for the **M** component. 
 
@@ -355,6 +360,14 @@ it returns a list with `M`, `P`, and `Y`. GeM and macdonald return lists
 with `M`, `P`, `Y`, and `Z`. These functions return values without storing
 them on the model object. The SEI calculation currently references undefined
 `M_eq` and requires repair before use.
+
+### Vectorial capacity
+
+Implement `ramp.qa::get_VC` methods for models with a defined autonomous VC.
+Document supported equation systems, source/destination patch orientation,
+units, and return values. Reuse shared formulas where their assumptions hold.
+Optional cumulative infectious-bite state machinery remains in ramp.xds;
+enabling it for analysis and extracting cohort responses belong in ramp.qa.
 
 ### Visualization
 

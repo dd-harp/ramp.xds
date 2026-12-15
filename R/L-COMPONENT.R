@@ -365,22 +365,3 @@ get_skillset_L = function(xds_obj, s=1){
   }
   UseMethod("get_skillset_L", name)
 }
-
-#' @title Compute steady states (**L**)
-#'
-#' @description Compute steady-state aquatic mosquito densities for the selected
-#' **L** module given the daily egg input `eta` in each habitat.
-#' @note Dispatch on the module object at `xds_obj$L_obj[[s]]`.
-#' Equation-system selection and supported steady-state calculations depend
-#' on the module. Return values are not stored on the model object.
-#'
-#' @param eta the number of eggs laid in each habitat, per day
-#' @param xds_obj an **`xds`** model object
-#' @param s the species index
-#'
-#' @return a named [list]: values of the state variables at the steady state
-#' @keywords internal
-#' @export
-steady_state_L = function(eta, xds_obj, s=1){
-  UseMethod("steady_state_L", xds_obj$L_obj[[s]])
-}

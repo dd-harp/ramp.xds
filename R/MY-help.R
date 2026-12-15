@@ -31,9 +31,9 @@
 #'   \item \code{\link{get_Z}} -- get infective mosquito density
 #'   \item \code{\link{parse_MY_orbits}} -- parse outputs
 #'   \item \code{\link{get_MY_orbits}} -- get saved orbits
-#'   \item \code{\link{steady_state_MY}} -- compute full MY steady state
-#'   \item \code{\link{steady_state_M}} -- compute M steady state
-#'   \item \code{\link{steady_state_Y}} -- compute Y steady state
+#'   \item \code{\link[ramp.qa:steady_state_MY]{steady_state_MY}} -- compute full MY steady state
+#'   \item \code{\link[ramp.qa:steady_state_M]{steady_state_M}} -- compute M steady state
+#'   \item \code{\link[ramp.qa:steady_state_Y]{steady_state_Y}} -- compute Y steady state
 #'   \item \code{\link{check_MY}} -- run consistency checks
 #'   \item \code{\link{get_skillset_MY}} -- return module skill set
 #' }

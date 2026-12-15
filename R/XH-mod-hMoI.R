@@ -436,20 +436,6 @@ F_ni.hMoI<- function(vars, XH_obj) {with(XH_obj,{
   return(ni)
 })}
 
-
-#' @title Compute the get_HTC for the `hMoI` model
-#' @description Implements \code{get_HTC} for the `hMoI` model without demographic change.
-#' @inheritParams get_HTC
-#' @return a [numeric] vector
-#' @keywords internal
-#' @seealso [hMoI]
-#' @export
-get_HTC.hMoI <- function(xds_obj, i) {
-  with(xds_obj$XH_obj[[i]],
-       return(c2/r2 + c1*(1/r1 - 1/r2))
-  )
-}
-
 #' @title Compute observed prevalence
 #' @description Return apparent prevalence for the `hMoI` module as
 #' `1 - exp(-m2)`, where `m2` is the mean MoI for apparent infections.
@@ -545,20 +531,3 @@ get_skillset_XH.hMoI = function(xds_obj, i){
   )
   return(skills)
 }
-
-#' @title Compute steady states for `hMoI` (**XH**)
-#'
-#' @description Compute steady-state infection values for the `hMoI` module
-#' given daily FoI `foi` for the differential-equation system.
-#' The fixed population input `H` is not used in this calculation.
-#' @inheritParams steady_state_X
-#' @return a named [numeric] vector containing `m1` followed by `m2`
-#' @keywords internal
-#' @seealso [hMoI]
-#' @export
-steady_state_X.hMoI = function(foi, H, xds_obj, i=1){
-  with(xds_obj$XH_obj[[i]],{
-    m1 = foi/r1
-    m2 = foi/r2
-    return(c(m1=m1, m2=m2))
-})}

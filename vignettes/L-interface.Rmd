@@ -136,13 +136,17 @@ The corresponding habitat-level adult emergence rate is
 \]
 
 Setting \(\xi=0\) recovers the model described by Smith *et al.* (2013).
-`basicL` also implements `Update_Lt.basicL` and a numerical steady-state
-method, `steady_state_L.basicL_ode`.
+`basicL` also implements `Update_Lt.basicL`. Its steady-state methods,
+`steady_state_L_basicL.xde` and `steady_state_L_basicL.dts`, live in ramp.qa.
 
 ## Solving and visualization
 
-`steady_state_L.Lname` is an optional method for computing a model's
-steady state from habitat-level egg input \(\eta\). `get_L_orbits` retrieves
+`steady_state_L.Lname` should be implemented when a model's steady state
+can be computed from habitat-level egg input \(\eta\). The generic and all
+L-module steady-state methods, including basicL and stages, belong in
+**ramp.qa**, together with their tests. Use the matching module filename
+there; retain setup and dynamics in the package defining the model.
+`get_L_orbits` retrieves
 the parsed L output from a solved **`xds`** object. The shared
 `xds_plot_L` and `xds_lines_L` functions plot aquatic mosquito population
 density; modules do not need to implement L-specific plotting generics.

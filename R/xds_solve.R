@@ -5,6 +5,7 @@
 #' @description
 #' Besides solving, this function does several housekeeping tasks:
 #' + runs [check_models]
+#' + rebuilds all state-variable indices using [make_indices]
 #' + sets up the vector of times when outputs are wanted: see [make_times_xde] or [make_times_dts]
 #' + sets up \eqn{y_0,} the initial values vector (see [get_inits])
 #' + solves the system
@@ -40,6 +41,7 @@ xds_solve = function(xds_obj, Tmax=365, dt=1, times=NULL){
 #' @keywords internal
 #' @export
 xds_solve.ode = function(xds_obj, Tmax=365, dt=1, times=NULL){
+  xds_obj <- make_indices(xds_obj)
  
   tms <- make_times_xde(Tmax, dt, times)
   xds_obj <- check_models(xds_obj, tms)
@@ -71,6 +73,7 @@ xds_solve.ode = function(xds_obj, Tmax=365, dt=1, times=NULL){
 #' @keywords internal
 #' @export
 xds_solve.dde = function(xds_obj, Tmax=365, dt=1, times=NULL){
+  xds_obj <- make_indices(xds_obj)
 
   tms <- make_times_xde(Tmax, dt, times)
   xds_obj <- check_models(xds_obj, tms)
@@ -104,7 +107,7 @@ xds_solve.dde = function(xds_obj, Tmax=365, dt=1, times=NULL){
 #' @keywords internal
 #' @export
 xds_solve.dts = function(xds_obj, Tmax=365, dt=1, times=NULL){
-
+  xds_obj <- make_indices(xds_obj)
   
   tm <- make_times_dts(Tmax, dt, times)
   yt = get_inits(xds_obj, flatten=TRUE)

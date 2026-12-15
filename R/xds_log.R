@@ -85,6 +85,7 @@
 }
 
 .xds_logged_operations <- c(
+  "set_fqZ_accumulation",
   "setup_L_obj", "setup_MY_obj", "setup_XH_obj", "setup_V_obj",
   "change_L_pars", "change_MY_pars", "change_XH_pars", "change_V_pars",
   "change_psi", "change_phi", "change_xi", "change_theta",

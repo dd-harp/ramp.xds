@@ -6,7 +6,7 @@ test_that("trivialXH retains only setup and skill-set compatibility methods", {
     "dXHdt", "Update_XHt", "F_prevalence", "F_ni",
     "F_pfpr_by_lm", "F_pfpr_by_rdt", "F_pfpr_by_pcr", "setup_XH_obj",
     "setup_XH_inits", "setup_XH_ix", "parse_XH_orbits", "get_XH_vars",
-    "get_XH_pars", "change_XH_pars"
+    "get_XH_pars", "change_XH_pars", "change_XH_inits"
   )
   for (generic in generics) {
     expect_true(is.function(getS3method(generic, "trivialXH")))
@@ -60,6 +60,7 @@ test_that("trivialXH preserves forcing and stateless behavior", {
   expect_equal(F_infectivity(y, model, 1), 1)
   expect_identical(check_XH(model, c(0, 2), 1), model)
   expect_identical(setup_XH_inits(model), model)
+  expect_identical(change_XH_inits(model, list(H=999, I=10)), model)
   expect_identical(setup_XH_ix(model, 1), model)
   expect_identical(dXHdt(0, y, model, 1), numeric())
   expect_identical(Update_XHt(0, y, model, 1), numeric())
